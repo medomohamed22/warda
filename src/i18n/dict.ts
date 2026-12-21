@@ -413,5 +413,6 @@ const en: Dict = {
 };
 
 const DICTS: Record<Lang, Dict> = { ar, en };
-export const getDict = (l: Lang) => DICTS[l];
+// Unknown segments (e.g. a stray /robots.txt) fall back to Arabic; the layout still answers them with a 404.
+export const getDict = (l: Lang) => DICTS[l] ?? DICTS.ar;
 export type { Dict };
