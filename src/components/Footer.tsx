@@ -5,10 +5,10 @@ import { getDict } from "@/i18n/dict";
 export default function Footer({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   return (
-    <footer className="mt-20 bg-nile text-sm text-white/75">
+    <footer className="mt-20 bg-ink pb-20 text-sm text-white/75 md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="font-script text-4xl text-white">{t.brand}</p>
+          <p className="text-3xl font-extrabold text-white">{t.brand}</p>
           <p className="mt-3 max-w-xs leading-7">{t.footer.about}</p>
         </div>
         <div className="flex flex-col gap-2">

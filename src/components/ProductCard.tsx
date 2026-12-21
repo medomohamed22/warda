@@ -8,9 +8,9 @@ export default function ProductCard({ p, lang, today, priority = false }: { p: P
   const badge = tr(lang, p, "badge");
   return (
     <Link href={`/${lang}/p/${p.slug}`} className="group flex min-w-0 flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-stone">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-tile">
         {badge && (
-          <span className="absolute start-3 top-3 z-10 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-petal shadow-sm">{badge}</span>
+          <span className="absolute start-3 top-3 z-10 rounded-full bg-white px-2.5 py-1 text-xs font-medium text-primary shadow-sm">{badge}</span>
         )}
         <Image
           src={img(p.image)}
@@ -26,7 +26,7 @@ export default function ProductCard({ p, lang, today, priority = false }: { p: P
         <span className="shrink-0 text-[15px] font-semibold sm:text-base">{money(lang, p.base_price)}</span>
       </div>
       <p className="mt-0.5 line-clamp-1 text-[13px] text-mute sm:text-sm">{tr(lang, p, "description")}</p>
-      <p className="mt-1 text-xs font-medium text-nile-2">{today}</p>
+      <p className="mt-1 text-xs font-semibold text-good">{today}</p>
     </Link>
   );
 }

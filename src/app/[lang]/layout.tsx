@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Aref_Ruqaa, Readex_Pro } from "next/font/google";
+import { Cairo } from "next/font/google";
+import BottomNav from "@/components/BottomNav";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { LOCALES, dirOf, isLang } from "@/i18n/config";
 import "../globals.css";
 
-const readex = Readex_Pro({ variable: "--font-readex", subsets: ["arabic", "latin"], display: "swap" });
-const ruqaa = Aref_Ruqaa({ variable: "--font-ruqaa", subsets: ["arabic", "latin"], weight: ["700"], display: "swap", preload: false });
+const cairo = Cairo({ variable: "--font-cairo", subsets: ["arabic", "latin"], display: "swap" });
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -25,17 +25,18 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#123a2c" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#9e2a4a" };
 
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   return (
-    <html lang={lang} dir={dirOf(lang)} className={`${readex.variable} ${ruqaa.variable} antialiased`}>
+    <html lang={lang} dir={dirOf(lang)} className={`${cairo.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <Header lang={lang} />
         <main className="flex-1">{children}</main>
         <Footer lang={lang} />
+        <BottomNav lang={lang} />
       </body>
     </html>
   );

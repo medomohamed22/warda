@@ -13,14 +13,14 @@ export default async function Header({ lang }: { lang: Lang }) {
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <p className="bg-nile px-4 py-1.5 text-center text-[13px] text-white/85 sm:text-sm">{t.strip}</p>
+      <p className="bg-primary px-4 py-1.5 text-center text-[13px] font-semibold text-white sm:text-sm">{t.strip}</p>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={`/${lang}`} className={`font-script leading-none text-nile ${lang === "ar" ? "text-[2.6rem]" : "text-[2rem]"}`} aria-label={t.nav.home}>
+        <Link href={`/${lang}`} className="text-[1.9rem] font-extrabold leading-none tracking-tight text-primary" aria-label={t.nav.home}>
           {t.brand}
         </Link>
         <nav aria-label={t.nav.occasions} className="hidden items-center gap-1 lg:flex">
           {links.map(([href, label]) => (
-            <Link key={href} href={href} className="rounded-full px-3 py-2 text-[15px] text-mute hover:bg-stone hover:text-ink">
+            <Link key={href} href={href} className="rounded-full px-3 py-2 text-[15px] text-mute hover:bg-tile hover:text-ink">
               {label}
             </Link>
           ))}
@@ -29,7 +29,7 @@ export default async function Header({ lang }: { lang: Lang }) {
       </div>
       <nav aria-label={t.nav.occasions} className="no-scrollbar flex gap-1 overflow-x-auto border-b border-line px-3 pb-2 lg:hidden">
         {links.map(([href, label]) => (
-          <Link key={href} href={href} className="shrink-0 rounded-full px-3 py-1.5 text-sm text-mute hover:bg-stone hover:text-ink">
+          <Link key={href} href={href} className="shrink-0 rounded-full px-3 py-1.5 text-sm text-mute hover:bg-tile hover:text-ink">
             {label}
           </Link>
         ))}

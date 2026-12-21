@@ -9,7 +9,7 @@ import { getDict } from "@/i18n/dict";
 
 type Props = { lang: Lang; product: Product; options: { sizes: Size[]; addons: Addon[]; cards: CardDesign[] } };
 
-const picked = "border-nile ring-1 ring-nile";
+const picked = "border-primary ring-1 ring-primary";
 
 function Section({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
   return (
@@ -52,7 +52,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
     setShot(Math.round(Math.abs(r.scrollLeft) / r.clientWidth));
   };
 
-  const field = "w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base outline-none focus:border-nile";
+  const field = "w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base outline-none focus:border-primary";
 
   return (
     <div className="mt-4 grid items-start gap-6 pb-24 md:grid-cols-2 md:gap-10 md:pb-0">
@@ -65,7 +65,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
           aria-label={name}
         >
           {gallery.map((g, i) => (
-            <div key={g + i} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-stone">
+            <div key={g + i} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-tile">
               <Image
                 src={img(g)}
                 alt={i === 0 ? name : ""}
@@ -81,7 +81,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
         <div className="mt-3 flex justify-center gap-1.5 md:hidden">
           {gallery.map((_, i) => (
             <button key={i} type="button" aria-label={t.product.photo(num(lang, i + 1))} onClick={() => goTo(i)} className="grid size-6 place-items-center">
-              <span className={`block h-1.5 rounded-full transition-all ${i === shot ? "w-5 bg-nile" : "w-1.5 bg-line"}`} />
+              <span className={`block h-1.5 rounded-full transition-all ${i === shot ? "w-5 bg-primary" : "w-1.5 bg-line"}`} />
             </button>
           ))}
         </div>
@@ -95,20 +95,20 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
                 aria-pressed={i === shot}
                 aria-label={t.product.photo(num(lang, i + 1))}
                 onClick={() => setShot(i)}
-                className={`relative aspect-square overflow-hidden rounded-xl border bg-stone ${i === shot ? picked : "border-transparent"}`}
+                className={`relative aspect-square overflow-hidden rounded-xl border bg-tile ${i === shot ? picked : "border-transparent"}`}
               >
                 <Image src={img(g)} alt="" fill sizes="76px" className={isPhoto(g) ? "object-cover" : "object-contain p-1.5"} />
               </button>
             ))}
           </div>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-stone">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-tile">
             <Image src={img(gallery[shot])} alt={name} fill sizes="(max-width: 1200px) 45vw, 520px" className={isPhoto(gallery[shot]) ? "object-cover" : "object-contain p-[6%]"} />
           </div>
         </div>
       </div>
 
       <div className="min-w-0">
-        {tr(lang, p, "badge") && <span className="mb-2 inline-block rounded-full bg-blush px-3 py-1 text-xs font-medium text-petal">{tr(lang, p, "badge")}</span>}
+        {tr(lang, p, "badge") && <span className="mb-2 inline-block rounded-full bg-blush px-3 py-1 text-xs font-medium text-primary">{tr(lang, p, "badge")}</span>}
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{name}</h1>
         <p className="mt-2 leading-7 text-mute">{tr(lang, p, "description")}</p>
         <p className="mt-4 text-2xl font-semibold">{money(lang, total)}</p>
@@ -144,7 +144,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
                   onClick={() => setCard(c.slug)}
                   className={`flex min-w-0 flex-col gap-1 rounded-2xl border bg-white p-2 text-start transition-colors ${card === c.slug ? picked : "border-line hover:border-ink"}`}
                 >
-                  <span className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-stone">
+                  <span className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-tile">
                     {c.image ? (
                       <Image src={img(c.image)} alt="" fill sizes="140px" className="object-contain p-2" />
                     ) : (
@@ -193,7 +193,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
                   onClick={() => setAddons((x) => (on ? x.filter((y) => y !== a.slug) : [...x, a.slug]))}
                   className={`flex min-w-0 flex-col gap-0.5 rounded-2xl border bg-white p-2 text-start transition-colors ${on ? picked : "border-line hover:border-ink"}`}
                 >
-                  <span className="relative aspect-square overflow-hidden rounded-xl bg-stone">
+                  <span className="relative aspect-square overflow-hidden rounded-xl bg-tile">
                     <Image src={img(a.image)} alt="" fill sizes="140px" className={isPhoto(a.image) ? "object-cover" : "object-contain p-2"} />
                   </span>
                   <b className="mt-1 text-[13px] font-medium">{tr(lang, a, "name")}</b>
@@ -209,7 +209,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
             <small className="text-sm text-mute">{t.product.total}</small>
             <p className="text-2xl font-semibold">{money(lang, total)}</p>
           </div>
-          <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-nile px-6 font-medium text-white/80 opacity-70">
+          <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-primary px-6 font-medium text-white/80 opacity-70">
             {t.product.soon}
           </button>
         </div>
@@ -244,7 +244,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
           <small className="block text-xs text-mute">{t.product.total}</small>
           <b className="text-lg font-semibold">{money(lang, total)}</b>
         </div>
-        <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-nile px-4 text-sm font-medium text-white/80 opacity-70">
+        <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-primary px-4 text-sm font-medium text-white/80 opacity-70">
           {t.product.soon}
         </button>
       </div>

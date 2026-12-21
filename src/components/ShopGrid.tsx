@@ -14,7 +14,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition-colors ${on ? "border-nile bg-nile text-white" : "border-line bg-white hover:border-ink"}`}
+      className={`min-h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition-colors ${on ? "border-primary bg-primary text-white" : "border-line bg-white hover:border-ink"}`}
     >
       {children}
     </button>
@@ -107,10 +107,10 @@ export default function ShopGrid({ lang, products, occasions, types, fixedOccasi
             ))}
           </div>
         ) : (
-          <div className="rounded-3xl bg-stone p-10 text-center">
+          <div className="rounded-3xl bg-tile p-10 text-center">
             <p className="text-mute">{t.shop.empty}</p>
             {dirty && (
-              <button type="button" onClick={clear} className="mt-4 min-h-11 rounded-full bg-nile px-5 text-sm font-medium text-white">
+              <button type="button" onClick={clear} className="mt-4 min-h-11 rounded-full bg-primary px-5 text-sm font-medium text-white">
                 {t.shop.clear}
               </button>
             )}

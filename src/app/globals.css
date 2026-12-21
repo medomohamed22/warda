@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Warda palette: Nile green leads (actions, header strip, footer), petal pink is a small accent,
-   blush and stone are calm grounds so the flower photos carry the colour. */
+/* "Powder" palette: raspberry leads (actions, strip, prices), powder pink and tile are calm grounds,
+   a soft green marks delivery, and a deep ink grounds the footer. */
 @theme {
-  --color-nile: #123a2c;
-  --color-nile-2: #1d5240;
-  --color-petal: #e0456a;
-  --color-blush: #fbeef0;
-  --color-stone: #f5f2ef;
-  --color-ink: #1c1a18;
-  --color-mute: #6f6a66;
-  --color-line: #ece7e3;
-  --font-sans: var(--font-readex), system-ui, sans-serif;
-  --font-script: var(--font-ruqaa), var(--font-readex), serif;
+  --color-primary: #9e2a4a;
+  --color-primary-hover: #84203c;
+  --color-blush: #fbeef1;
+  --color-tile: #f8f0f2;
+  --color-ring: #f1d6dd;
+  --color-good: #4f7a5a;
+  --color-ink: #2a1e22;
+  --color-mute: #7a6a6e;
+  --color-line: #efe3e6;
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
 }
 
 html {
@@ -29,7 +29,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-petal);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
   border-radius: 6px;
 }
