@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { isLang, money, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
 import { getDelivery } from "@/lib/catalog";
@@ -25,7 +26,7 @@ const TEXT = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/delivery">): Promise<Metadata> {
   const { lang } = await params;
   const l = isLang(lang) ? lang : "ar";
-  return { title: getDict(l).pages.delivery, description: TEXT[l].intro };
+  return pageMeta(l, "/delivery", { title: getDict(l).pages.delivery, description: TEXT[l].intro });
 }
 
 export default async function DeliveryPage({ params }: PageProps<"/[lang]/delivery">) {

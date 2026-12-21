@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { isLang, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
@@ -26,7 +27,7 @@ const TEXT = {
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   const l = isLang(lang) ? lang : "ar";
-  return { title: getDict(l).pages.contact, description: TEXT[l].intro };
+  return pageMeta(l, "/contact", { title: getDict(l).pages.contact, description: TEXT[l].intro });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {

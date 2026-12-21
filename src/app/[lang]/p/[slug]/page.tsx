@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { ogImage, pageMeta, SITE } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Crumbs from "@/components/Crumbs";
 import ProductCard from "@/components/ProductCard";
 import ProductBuy from "@/components/ProductBuy";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { getOptions, getProduct, getProducts } from "@/lib/catalog";
-import { isLang, tr, type Lang } from "@/i18n/config";
+import { isLang, money, tr, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
 
 export async function generateStaticParams() {
@@ -16,7 +17,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/p/[slug]">
   const { lang, slug } = await params;
   const l = isLang(lang) ? lang : "ar";
   const p = await getProduct(slug);
-  return p ? { title: tr(l, p, "name"), description: tr(l, p, "description"), openGraph: { images: [`/images/${p.image}.webp`] } } : {};
+  if (!p) return {};
+  const name = tr(l, p, "name");
+  const price = money(l, p.base_price);
+  const description = `${tr(l, p, "description")} — ${l === "ar" ? `من ${price}، توصيل نفس اليوم` : `from ${price}, same-day delivery`}`;
+  return pageMeta(l, `/p/${p.slug}`, { title: name, description, image: ogImage(p.image) });
 }
 
 export default async function ProductPage({ params }: PageProps<"/[lang]/p/[slug]">) {
@@ -26,8 +31,28 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/p/[slug
   const [p, all, options] = await Promise.all([getProduct(slug), getProducts(), getOptions()]);
   if (!p) notFound();
   const related = all.filter((x) => x.slug !== p.slug && x.occasions.some((o) => p.occasions.includes(o))).slice(0, 4);
+  // Product details for search engines (name, photos, starting price in EGP).
+  const abs = (i: string) => (i.startsWith("https://") ? i : `${SITE}/images/${i}.webp`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: tr(lang, p, "name"),
+    description: tr(lang, p, "description"),
+    image: [p.image, ...p.images].map(abs),
+    sku: p.slug,
+    brand: { "@type": "Brand", name: lang === "ar" ? "وردة" : "Warda" },
+    offers: {
+      "@type": "Offer",
+      url: `${SITE}/${lang}/p/${p.slug}`,
+      priceCurrency: "EGP",
+      price: p.base_price,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+  };
   return (
     <div className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Crumbs items={[[t.crumbs.home, `/${lang}`], [t.crumbs.shop, `/${lang}/shop`], [tr(lang, p, "name"), null]]} />
       <ProductBuy lang={lang} product={p} options={options} />
       {related.length > 0 && (

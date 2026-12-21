@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Crumbs from "@/components/Crumbs";
 import Builder from "@/components/Builder";
 import { getBuildOptions, getOptions } from "@/lib/catalog";
@@ -7,7 +8,8 @@ import { getDict } from "@/i18n/dict";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/build">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: getDict(isLang(lang) ? lang : "ar").build.title };
+  const l = isLang(lang) ? lang : "ar";
+  return pageMeta(l, "/build", { title: getDict(l).build.title });
 }
 
 export default async function BuildPage({ params }: PageProps<"/[lang]/build">) {

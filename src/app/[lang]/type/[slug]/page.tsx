@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Crumbs from "@/components/Crumbs";
 import ShopGrid from "@/components/ShopGrid";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/type/[slug
   const { lang, slug } = await params;
   const l = isLang(lang) ? lang : "ar";
   const x = (await getFlowerTypes()).find((y) => y.slug === slug);
-  return { title: x ? getDict(l).shop.forType(tr(l, x, "name")) : undefined };
+  return x ? pageMeta(l, `/type/${slug}`, { title: getDict(l).shop.forType(tr(l, x, "name")) }) : {};
 }
 
 export default async function TypePage({ params }: PageProps<"/[lang]/type/[slug]">) {

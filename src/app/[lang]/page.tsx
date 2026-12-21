@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import HeroCarousel from "@/components/HeroCarousel";
@@ -6,8 +7,17 @@ import Rail from "@/components/Rail";
 import RecentlyViewed from "@/components/RecentlyViewed";
 import { getFlowerTypes, getOccasions, getProducts } from "@/lib/catalog";
 import { img, isPhoto } from "@/lib/format";
-import { num, tr, type Lang } from "@/i18n/config";
+import { isLang, num, tr, type Lang } from "@/i18n/config";
+import { pageMeta } from "@/lib/seo";
 import { getDict } from "@/i18n/dict";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  const l = isLang(lang) ? lang : "ar";
+  return l === "ar"
+    ? pageMeta(l, "", { absoluteTitle: "وردة — ورد بتوصيل نفس اليوم في القاهرة والجيزة", description: "بوكيهات ورد طبيعي متنسّقة بإيد، توصيل نفس اليوم في القاهرة والجيزة، وصورة البوكيه قبل ما يخرج." })
+    : pageMeta(l, "", { absoluteTitle: "Warda — same-day flower delivery in Cairo & Giza", description: "Hand-tied fresh bouquets with same-day delivery in Cairo and Giza, and a photo before it leaves." });
+}
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Lang;

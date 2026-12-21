@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Crumbs from "@/components/Crumbs";
 import ShopGrid from "@/components/ShopGrid";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/occasion/[
   const { lang, slug } = await params;
   const l = isLang(lang) ? lang : "ar";
   const o = (await getOccasions()).find((x) => x.slug === slug);
-  return { title: o ? getDict(l).shop.forOccasion(tr(l, o, "name")) : undefined };
+  return o ? pageMeta(l, `/occasion/${slug}`, { title: getDict(l).shop.forOccasion(tr(l, o, "name")) }) : {};
 }
 
 export default async function OccasionPage({ params }: PageProps<"/[lang]/occasion/[slug]">) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Crumbs from "@/components/Crumbs";
 import ShopGrid from "@/components/ShopGrid";
 import { getFlowerTypes, getOccasions, getProducts } from "@/lib/catalog";
@@ -7,7 +8,8 @@ import { getDict } from "@/i18n/dict";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/shop">): Promise<Metadata> {
   const { lang } = await params;
-  return { title: getDict(isLang(lang) ? lang : "ar").shop.title };
+  const l = isLang(lang) ? lang : "ar";
+  return pageMeta(l, "/shop", { title: getDict(l).shop.title });
 }
 
 export default async function Shop({ params }: PageProps<"/[lang]/shop">) {
