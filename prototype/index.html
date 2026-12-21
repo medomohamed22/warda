@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وردة — ورد وبوكيهات</title>
-<meta name="claude:search" content="نموذج أولي لمتجر ورد عربي بصور ورد واقعية، فيه أداة تصميم بوكيه ثلاثية الأبعاد. المستخدم يضيف الورد وردة وردة بالنوع واللون، والبوكيه يترتّب تلقائياً ويلف بالسحب، مع ورق تغليف وشريطة وكارت ورسالة وتوصيل. شكله زي مواقع توصيل الورد العالمية: بوكيهات جاهزة ومناسبات وسلة.">
+<title>وردة — صمّم بوكيهك</title>
+<meta name="claude:search" content="نموذج أولي لمتجر ورد مصري بصور ورد حقيقية من مكتبة صور مرخّصة. المستخدم يختار كل وردة بنوعها ولونها وعددها، والصفحة ترتّب البوكيه تلقائياً بشكل طبيعي فوق ورق تغليف كوري أو كلاسيك أو كرافت، مع فيونكة وكارت ورسالة وتوصيل. يشبه أداة صمّم بوكيهك في مواقع توصيل الورد.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#141012);--ink:light-dark(#1f1416,#f4e9eb);--mute:light-dark(#76646a,#bba5aa);
 --panel:light-dark(#ffffff,#1f1719);--soft:light-dark(#f8f1ee,#251b1e);--soft2:light-dark(#fbe9ec,#2c1e22);--line:light-dark(#ece2df,#382a2e);
---leaf:#1d3b2a;--rose:#d8345a;--studio:light-dark(#f4ece6,#221a1c)}
+--leaf:#1d3b2a;--rose:#d8345a;--studio:light-dark(#f6efe9,#221a1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
@@ -26,9 +26,10 @@ img{max-width:100%;display:block}
 .band{padding-block:clamp(36px,5vw,72px)}
 
 .strip{background:var(--leaf);color:#d6e7da;font-size:14px;text-align:center;padding:7px 16px}
-header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
 .hrow{display:flex;align-items:center;gap:16px;min-height:70px}
 .logo{display:flex;align-items:center;gap:8px;font:700 30px/1 "El Messiri",serif;color:var(--ink);text-decoration:none;flex:none}
+.logo img{width:38px;height:38px;object-fit:contain}
 .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:0 16px;min-height:46px;max-width:520px}
 .search input{border:0;background:none;flex:1;font-size:16px;outline:none;min-height:44px}
 .city{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--panel);font-size:15px;min-height:44px;flex:none;margin-inline-start:auto}
@@ -41,16 +42,16 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .cats a.on{background:var(--ink);color:var(--bg)}
 
 .hero{background:var(--soft2);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(560px,78vh)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(540px,76vh)}
 .hero h1{font-size:clamp(38px,5vw,60px)}
 .hero p{font-size:18px;color:var(--mute);max-width:46ch;margin:14px 0 24px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 24px;min-height:50px;font-weight:600;font-size:17px;text-decoration:none;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 24px;min-height:50px;font-weight:600;font-size:17px;text-decoration:none;border:0}
 .btn.pri{background:var(--rose);color:#fff}
 .btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
-.heroimg{position:relative;align-self:stretch;display:grid;place-items:center;min-height:360px}
-.heroimg::before{content:"";position:absolute;width:min(86%,500px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0,light-dark(#f6d3da,#3a2429) 72%);top:50%;left:50%;transform:translate(-50%,-50%)}
-.heroimg img{position:relative;width:min(100%,460px);aspect-ratio:4/5;object-fit:contain}
+.heroimg{position:relative;display:grid;place-items:center;min-height:360px}
+.heroimg::before{content:"";position:absolute;width:min(86%,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,light-dark(#fff,#3a2a2e) 0,light-dark(#f4ccd5,#3a2429) 72%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.heroimg img{position:relative;width:min(92%,420px);filter:drop-shadow(0 24px 30px #0003)}
 .perks{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--mute)}
 .perks span{display:flex;align-items:center;gap:6px}
 .perks i{width:8px;height:8px;border-radius:50%;background:var(--rose);display:inline-block}
@@ -62,28 +63,35 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .occ a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;text-align:center}
 .occ span{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transition:transform .3s}
 .occ a:hover span{transform:translateY(-4px)}
-.occ img{width:68%;filter:drop-shadow(0 10px 14px #0003)}
+.occ img{width:64%;max-height:72%;object-fit:contain;filter:drop-shadow(0 10px 14px #0003)}
+
+/* ---------- bouquet engine ---------- */
+.bq{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;container-type:inline-size}
+.bq svg.wrapsvg{position:absolute;inset:0;width:100%;height:100%}
+.bq .it{position:absolute;transition:left .45s cubic-bezier(.3,1.25,.5,1),top .45s cubic-bezier(.3,1.25,.5,1),width .45s,transform .45s;user-select:none;-webkit-user-drag:none}
+.bq.still .it{transition:none}
+.bq .it.fl{cursor:pointer;filter:drop-shadow(0 .6cqw .8cqw #0003)}
+.bq .it.fl.sel{filter:drop-shadow(0 0 .6cqw #fff) drop-shadow(0 0 1.4cqw var(--rose))}
+.bq .tag{position:absolute;transform-origin:50% 0}
+.bq .tag img{width:100%}
+.bq .tag span{position:absolute;display:grid;place-items:center;text-align:center;line-height:1.1;overflow:hidden;white-space:nowrap}
+.bq .pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{opacity:0;scale:.2}}
 
 .bwrap{background:var(--soft)}
-.builder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.builder{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
 .stagecol{position:sticky;top:124px}
-.stage{background:radial-gradient(ellipse at 50% 42%,light-dark(#fffdfb,#2a2023) 0,var(--studio) 72%);border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line);touch-action:pan-y}
-#gl{display:block;width:100%;cursor:grab}
-#gl.drag{cursor:grabbing}
-.loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;background:var(--studio);transition:opacity .4s}
-.loading.off{opacity:0;pointer-events:none}
-.bar{width:180px;height:6px;border-radius:9px;background:var(--line);margin:10px auto 0;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--rose);transition:width .2s}
-.tools{position:absolute;inset-block-start:12px;inset-inline:12px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+.stage{background:radial-gradient(ellipse at 50% 40%,light-dark(#fffdfb,#2a2023) 0,var(--studio) 70%);border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.stage .bq{max-width:min(100%,58vh);margin:0 auto}
+.tools{position:absolute;inset-block-start:12px;inset-inline:12px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;pointer-events:none;z-index:5}
 .tools>div{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
 .tb{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 13px;min-height:40px;font-size:14px;display:flex;align-items:center;gap:6px}
 .tb:disabled{opacity:.45;cursor:default}
 .badge{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
 .badge b{color:var(--rose)}
-.dragtip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:#0008;color:#fff;font-size:13.5px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;transition:opacity .5s}
-.selbar{position:absolute;inset-inline:12px;inset-block-end:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 12px;display:none;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 24px #0002}
+.selbar{position:absolute;inset-inline:12px;inset-block-end:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 12px;display:none;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 24px #0002;z-index:5}
 .selbar.on{display:flex}
-.selbar img{width:40px;height:40px}
+.selbar img{width:40px;height:40px;object-fit:contain}
 .selbar .sw{flex:1}
 .hint{margin:12px 4px 0;font-size:14.5px;color:var(--mute);min-height:1.6em}
 .hint b{color:var(--rose)}
@@ -95,7 +103,7 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .cta{background:var(--rose);color:#fff;border:0;border-radius:999px;padding:12px 26px;min-height:50px;font-weight:600;font-size:17px}
 .cta:disabled{opacity:.5;cursor:not-allowed}
 
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;position:sticky;top:122px;z-index:3}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;position:sticky;top:122px;z-index:6}
 .tabs button{border:0;background:none;border-radius:999px;min-height:46px;font-weight:600;font-size:15px;color:var(--mute);line-height:1.2;padding:4px}
 .tabs button small{display:block;font-weight:400;font-size:12.5px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
@@ -105,13 +113,14 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .pane h3{font-size:18px;margin:22px 0 10px}
 .note{font-size:14px;color:var(--mute);margin-top:14px}
 
+.grp-h{font-size:15px;color:var(--mute);font-weight:600;margin:18px 0 10px}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.fl{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
-.fl.has{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
-.fl .ph{background:var(--soft);border-radius:14px;aspect-ratio:1;display:grid;place-items:center;margin-bottom:4px}
-.fl .ph img{width:80%;max-height:88%;object-fit:contain;filter:drop-shadow(0 6px 8px #0002)}
-.fl b{font-size:16px}
-.fl small{color:var(--mute);font-size:13px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.fcard.has{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.fcard .ph{background:var(--soft);border-radius:14px;aspect-ratio:1;display:grid;place-items:center;margin-bottom:4px;overflow:hidden}
+.fcard .ph img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 6px 8px #0002)}
+.fcard b{font-size:16px}
+.fcard small{color:var(--mute);font-size:13px}
 .qty{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:999px;padding:3px;margin-top:auto}
 .qty button{width:40px;height:40px;border-radius:50%;border:0;background:var(--panel);font-size:20px;line-height:1}
 .qty button:last-child{background:var(--rose);color:#fff}
@@ -119,7 +128,7 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .sw{display:flex;gap:6px;flex-wrap:wrap}
 .sw label{position:relative}
 .sw input{position:absolute;opacity:0;inset:0;margin:0}
-.sw span{display:block;width:28px;height:28px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.sw span{display:block;width:28px;height:28px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);background-size:cover}
 .sw input:checked+span{box-shadow:0 0 0 2px var(--ink)}
 .sw input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
 .sw.big span{width:44px;height:44px}
@@ -131,7 +140,8 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .opt small{color:var(--mute);font-size:13px}
 .opt input:checked+span{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
 .opt input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
-.cardth{aspect-ratio:7/5;border-radius:6px;margin-bottom:8px;position:relative;overflow:hidden;box-shadow:0 2px 6px #0002}
+.opt .th{aspect-ratio:4/3;display:grid;place-items:center;background:var(--soft);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.opt .th svg,.opt .th img{max-width:80%;max-height:86%;object-fit:contain}
 
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .field label{font-weight:500;font-size:15px}
@@ -145,19 +155,23 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
 .chip:hover{border-color:var(--rose)}
 
-.cardwrap{display:flex;justify-content:center;padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:22px;margin-bottom:8px;overflow:hidden}
-#cardPrev{width:min(100%,380px);aspect-ratio:7/5;border-radius:6px;padding:26px 28px;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 30px #0003;transform:rotate(-1.5deg)}
-#cardPrev .to{font-size:16px;opacity:.85;position:relative}
-#cardPrev .msg{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 0;position:relative}
-#cardPrev .from{text-align:end;font-size:17px;position:relative}
-#cardPrev .deco{position:absolute;pointer-events:none}
+.cardwrap{display:grid;place-items:center;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:22px;margin-bottom:8px;min-height:260px}
+#cardPrev{width:min(100%,380px);position:relative}
+.cardbox{aspect-ratio:7/5;border-radius:6px;padding:24px 26px;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 30px #0003;transform:rotate(-1.5deg);overflow:hidden}
+.cardbox .to{font-size:16px;opacity:.85}
+.cardbox .msg{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 0}
+.cardbox .from{text-align:end;font-size:17px}
+.tagbig{position:relative;width:min(70%,240px);margin:0 auto}
+.tagbig img{width:100%;filter:drop-shadow(0 10px 16px #0003)}
+.tagbig .tx{position:absolute;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1.5;overflow:hidden}
 
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .prod{display:flex;flex-direction:column;gap:6px}
-.pimg{background:var(--studio);border-radius:20px;aspect-ratio:4/5;overflow:hidden;position:relative}
-.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.prod:hover .pimg img{transform:scale(1.04)}
-.tag{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:#1f1416;border-radius:999px;font-size:12.5px;padding:4px 10px;font-weight:600;z-index:1}
+.pimg{background:var(--studio);border-radius:20px;aspect-ratio:4/5;overflow:hidden;position:relative;display:grid;place-items:center}
+.pimg>img{width:86%;height:86%;object-fit:contain;transition:transform .5s;filter:drop-shadow(0 14px 18px #0002)}
+.pimg .bq{width:96%}
+.prod:hover .pimg>img{transform:scale(1.04)}
+.ptag{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:#1f1416;border-radius:999px;font-size:12.5px;padding:4px 10px;font-weight:600;z-index:3}
 .prod h3{font-size:19px;margin-top:4px}
 .prod p{margin:0;color:var(--mute);font-size:14px}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
@@ -184,7 +198,7 @@ header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;
 .bub{background:#fff;border-radius:14px;border-start-start-radius:4px;padding:8px 12px;max-width:88%}
 .bub small{display:block;text-align:end;color:#888;font-size:12.5px}
 .bub.me{align-self:flex-end;background:#d9f7c9;border-start-start-radius:14px;border-start-end-radius:4px}
-.bub img{border-radius:10px;margin-bottom:6px;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f4ece6}
+.photo{border-radius:10px;margin-bottom:6px;background:#f6efe9;overflow:hidden}
 .qa{display:flex;gap:6px;margin-top:6px}
 .qa span{flex:1;text-align:center;border:1px solid #2f5a40;color:#2f5a40;border-radius:999px;padding:4px;font-size:13.5px}
 
@@ -197,7 +211,7 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding
 footer b{color:#fff;display:block;margin-bottom:8px}
 footer .lg{font:700 28px "El Messiri";color:#fff}
 footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
-#toast{position:fixed;inset-inline:16px;bottom:20px;margin-inline:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;text-align:center;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;z-index:30}
+#toast{position:fixed;inset-inline:16px;bottom:20px;margin-inline:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;text-align:center;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;z-index:50}
 #toast.on{opacity:1;transform:none}
 
 @media (max-width:980px){
@@ -215,24 +229,35 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
  .tabs button small{display:none}
  .pal{grid-template-columns:repeat(2,minmax(0,1fr))}
  .tb,.badge{font-size:13px;padding:6px 10px;min-height:36px}
- .dragtip{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="paper" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".07 .035" numOctaves="2" seed="7" result="n"/>
+   <feDiffuseLighting in="n" surfaceScale="2.2" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="62"/></feDiffuseLighting>
+   <feComponentTransfer in="l" result="ls"><feFuncR type="linear" slope=".22" intercept=".8"/><feFuncG type="linear" slope=".22" intercept=".8"/><feFuncB type="linear" slope=".22" intercept=".8"/></feComponentTransfer>
+   <feComposite in="ls" in2="SourceGraphic" operator="in" result="lc"/>
+   <feBlend in="SourceGraphic" in2="lc" mode="multiply"/>
+  </filter>
+ </defs>
+</svg>
+
 <div class="strip">اطلب قبل ٤ العصر يوصل النهارده في القاهرة والجيزة · صورة بوكيهك بتوصلك على WhatsApp قبل ما يخرج</div>
 <header>
  <div class="wrap">
   <div class="hrow">
-   <a class="logo" href="#top"><img src="img/rose_red.webp" alt="" width="36" height="36">وردة</a>
+   <a class="logo" href="#top"><img src="assets/rose-red-1.webp" alt="">وردة</a>
    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="text" placeholder="دوّر على ورد، بوكيهات، مناسبات…" aria-label="بحث"></label>
    <div class="city"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><select id="citySel" aria-label="مدينة التوصيل"><option>القاهرة</option><option>الجيزة</option></select></div>
    <button class="icon" type="button" aria-label="حسابي" id="acct"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
    <button class="icon" type="button" aria-label="السلة" id="cartBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN">٠</b></button>
   </div>
   <nav class="cats" aria-label="الأقسام">
-   <a href="#best">الأكثر مبيعاً</a><a href="#builder" class="on">صمّم بوكيهك</a><a href="#occ">المناسبات</a><a href="#best">روز</a><a href="#best">توليب</a><a href="#best">فاوانيا</a><a href="#best">ورد في فازة</a><a href="#best">اشتراكات</a><a href="#best">هدايا وإضافات</a><a href="#track">تتبّع طلبك</a>
+   <a href="#best">الأكثر مبيعاً</a><a href="#builder" class="on">صمّم بوكيهك</a><a href="#occ">المناسبات</a><a href="#best">روز</a><a href="#best">جربيرا</a><a href="#best">عبّاد الشمس</a><a href="#best">سلال ورد</a><a href="#best">ورد في فازة</a><a href="#track">تتبّع طلبك</a>
   </nav>
  </div>
 </header>
@@ -242,11 +267,11 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
  <div class="wrap">
   <div>
    <h1>بوكيه على ذوقك،<br>وردة وردة</h1>
-   <p>اختار الورد بنفسك وشوفه بيتجمّع قدامك ثلاثي الأبعاد، أو اختار من بوكيهاتنا الجاهزة. ورد طبيعي متنسّق بإيد، والتوصيل في نفس اليوم.</p>
+   <p>اختار كل وردة بنفسك، ولونها، وورق التغليف، والكارت، وشوف البوكيه بيتجمّع قدامك. أو اختار من بوكيهاتنا الجاهزة. ورد طبيعي متنسّق بإيد، والتوصيل في نفس اليوم.</p>
    <div class="btns"><a class="btn pri" href="#builder">صمّم بوكيهك</a><a class="btn sec" href="#best">بوكيهات جاهزة</a></div>
-   <div class="perks"><span><i></i>توصيل نفس اليوم</span><span><i></i>صورة قبل التوصيل</span><span><i></i>كارت مكتوب بالخط اللي تختاره</span></div>
+   <div class="perks"><span><i></i>توصيل نفس اليوم</span><span><i></i>صورة قبل التوصيل</span><span><i></i>كارت بالخط اللي تختاره</span></div>
   </div>
-  <div class="heroimg"><img id="heroImg" alt="بوكيه فاوانيا وروز وردي"></div>
+  <div class="heroimg"><img src="assets/prod-pink-kraft.webp" alt="بوكيه روز بمبي في ورق كرافت"></div>
  </div>
 </section>
 
@@ -259,13 +284,11 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
 
 <section class="band bwrap" id="builder">
  <div class="wrap">
-  <div class="sec-h"><div><h2>صمّم بوكيهك</h2><p>ضيف الورد من القائمة، واسحب البوكيه بإيدك تلفّه وتشوفه من كل ناحية.</p></div>
+  <div class="sec-h"><div><h2>صمّم بوكيهك</h2><p>اختار كل وردة لوحدها، والموقع بيرتّبها: الورد الأساسي في النص، والمالي في الفراغات، والخضرة على الأطراف.</p></div>
    <div class="chips" id="presets" aria-label="ابدأ من بوكيه جاهز"></div></div>
   <div class="builder">
    <div class="stagecol">
     <div class="stage" id="stage">
-     <canvas id="gl" aria-label="معاينة البوكيه ثلاثية الأبعاد"></canvas>
-     <div class="loading" id="loading"><div>بنجهّز الورد…<div class="bar"><i id="barI"></i></div></div></div>
      <div class="tools">
       <div>
        <button class="tb" id="undo" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H9a5 5 0 0 0 0 10h2"/></svg>تراجع</button>
@@ -274,7 +297,7 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
       </div>
       <div><span class="badge" id="countBadge"></span></div>
      </div>
-     <div class="dragtip" id="dragtip">اسحب عشان تلف البوكيه · دوس على وردة تغيّرها</div>
+     <div class="bq" id="bq" role="img" aria-label="معاينة البوكيه"></div>
      <div class="selbar" id="selbar"><img id="selImg" alt=""><b id="selName"></b><div class="sw" id="selSw"></div><button class="tb" id="selDel" type="button">شيلها</button><button class="tb" id="selX" type="button">إغلاق</button></div>
     </div>
     <p class="hint" id="hint" aria-live="polite"></p>
@@ -287,34 +310,36 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
    <div>
     <div class="tabs" role="tablist" id="tabs">
      <button role="tab" data-tab="flowers" aria-selected="true">الورد<small>نوع ولون وعدد</small></button>
-     <button role="tab" data-tab="style" aria-selected="false">التنسيق<small>ترتيب وتغليف</small></button>
+     <button role="tab" data-tab="style" aria-selected="false">التغليف<small>شكل وورق وفيونكة</small></button>
      <button role="tab" data-tab="card" aria-selected="false">الكارت<small>تصميم ورسالة</small></button>
      <button role="tab" data-tab="deliver" aria-selected="false">التوصيل<small>ميعاد ومكان</small></button>
     </div>
     <div class="pane on" id="p-flowers" role="tabpanel">
      <h2>اختار وردك</h2>
-     <p class="sub">اختار اللون، ودوس + لكل وردة. الورد الأساسي بيتوزع في وش البوكيه، والجبسوفيليا بتملا الفراغات، والأوكالبتوس بيطلع على الأطراف.</p>
-     <div class="pal" id="pal"></div>
+     <p class="sub">اختار اللون من الدواير، ودوس + لكل وردة. تقدر تدوس على أي وردة في البوكيه تغيّر لونها أو تشيلها.</p>
+     <div id="pal"></div>
     </div>
     <div class="pane" id="p-style" role="tabpanel">
-     <h2>التنسيق والتغليف</h2>
+     <h2>شكل البوكيه والتغليف</h2>
      <p class="sub">نفس الورد، بشكل مختلف. التغيير بيظهر على البوكيه على طول.</p>
+     <h3>طريقة التغليف</h3><div class="opts" id="wrapStyleOpts"></div>
+     <h3>لون الورق</h3><div class="sw big" id="wrapSw"></div><p class="note" id="wrapName"></p>
+     <h3>لون الورقة التانية <small style="color:var(--mute);font-weight:400">(في التغليف الكوري)</small></h3><div class="sw big" id="wrap2Sw"></div>
      <h3>شكل الترتيب</h3><div class="opts" id="styleOpts"></div>
      <h3>توزيع الألوان</h3><div class="opts" id="mixOpts"></div>
-     <h3>ورق التغليف</h3><div class="sw big" id="wrapSw"></div><p class="note" id="wrapName"></p>
-     <h3>الشريطة</h3><div class="sw big" id="ribSw"></div>
+     <h3>الفيونكة</h3><div class="sw big" id="ribSw"></div>
     </div>
     <div class="pane" id="p-card" role="tabpanel">
      <h2>الكارت</h2>
      <p class="sub">بيتطبع ويتعلّق في البوكيه زي ما شايفه بالظبط.</p>
-     <div class="cardwrap"><div id="cardPrev"><div class="to" id="cpTo"></div><div class="msg" id="cpMsg"></div><div class="from" id="cpFrom"></div></div></div>
-     <h3>تصميم الكارت</h3><div class="opts" id="cardOpts"></div>
+     <div class="cardwrap"><div id="cardPrev"></div></div>
+     <h3>شكل الكارت</h3><div class="opts" id="cardOpts"></div>
      <h3>الخط</h3><div class="opts" id="fontOpts"></div>
      <h3>الرسالة</h3>
      <div class="chips" id="sugg" style="margin-bottom:12px"></div>
-     <div class="field"><label for="cTo">إلى</label><input type="text" id="cTo" maxlength="30" autocomplete="off"></div>
-     <div class="field"><label for="cMsg">رسالتك</label><textarea id="cMsg" maxlength="200"></textarea><span class="count" id="cCount"></span></div>
-     <div class="field"><label for="cFrom">من</label><input type="text" id="cFrom" maxlength="30" autocomplete="off"></div>
+     <div class="field"><label for="cTo">إلى</label><input type="text" id="cTo" maxlength="24" autocomplete="off"></div>
+     <div class="field"><label for="cMsg">رسالتك</label><textarea id="cMsg" maxlength="160"></textarea><span class="count" id="cCount"></span></div>
+     <div class="field"><label for="cFrom">من</label><input type="text" id="cFrom" maxlength="24" autocomplete="off"></div>
      <label class="check"><input type="checkbox" id="cAnon"> ابعته من غير اسمي</label>
      <label class="check"><input type="checkbox" id="cHide"> اخفي السعر عن المستلم</label>
     </div>
@@ -337,7 +362,7 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
 
 <section class="band" id="best">
  <div class="wrap">
-  <div class="sec-h"><div><h2>الأكثر مبيعاً</h2><p>بوكيهات جاهزة، وتقدر تعدّل على أي واحد منهم في أداة التصميم.</p></div></div>
+  <div class="sec-h"><div><h2>الأكثر مبيعاً</h2><p>بوكيهات وسلال جاهزة. البوكيهات اللي عليها "عدّل عليه" بتفتح في أداة التصميم.</p></div></div>
   <div class="grid" id="prodGrid"></div>
  </div>
 </section>
@@ -357,7 +382,7 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
    <div class="phone"><div class="chat">
     <div class="who"><span class="av">و</span>وردة</div>
     <div class="bub">طلبك W-1042 اتسجل، والتوصيل <span id="chatSlot"></span>.<small>١٠:١٢ ص</small></div>
-    <div class="bub"><img id="snapImg" alt="صورة البوكيه قبل الخروج">ده بوكيهك قبل ما يخرج. لو حابب تعديل بسيط قولنا.<div class="qa"><span>تمام، ابعتوه</span><span>عايز تعديل</span></div><small>١١:٤٠ ص</small></div>
+    <div class="bub"><div class="photo" id="snap"></div>ده بوكيهك قبل ما يخرج. لو حابب تعديل بسيط قولنا.<div class="qa"><span>تمام، ابعتوه</span><span>عايز تعديل</span></div><small>١١:٤٠ ص</small></div>
     <div class="bub me">تحفة، ابعتوه<small>١١:٤٢ ص</small></div>
    </div></div>
   </div>
@@ -368,7 +393,7 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
  <div class="wrap">
   <div class="sec-h"><div><h2>ادفع بالطريقة اللي تريحك</h2><p>كل طرق الدفع آمنة عن طريق بوابة دفع مصرية.</p></div></div>
   <div class="pays" id="payList2"></div>
-  <p class="note">صور الورد في النموذج ده متولّدة بالذكاء الاصطناعي، والأسعار والمناطق والمواعيد تجريبية.</p>
+  <p class="note">صور الورد والمنتجات من مكتبة Freepik (صور حقيقية مرخّصة). الأسعار والمناطق والمواعيد في النموذج ده تجريبية.</p>
  </div>
 </section>
 </main>
@@ -383,256 +408,193 @@ footer a{color:#bcd4c3;text-decoration:none;display:block;padding:3px 0}
 </footer>
 <div id="toast" role="status"></div>
 
-<script src="vendor/three.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const num=n=>n.toLocaleString('ar-EG');
 const fmt=n=>num(n)+' ج.م';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=n=>'assets/'+n+'.webp';
+const range=(p,n)=>Array.from({length:n},(_,i)=>p+(i+1));
 
-/* ================= data ================= */
+/* ================= catalog (real Freepik cutouts) =================
+ k: f = ورد أساسي, x = ورد مالي, g = خضرة
+ sz: head width in % of the bouquet width */
 const FL={
- rose:{n:'روز',p:75,k:'f',sz:.6,cs:[['red','أحمر','#b3122b'],['pink','وردي','#f1a7b5'],['white','أبيض','#f1ebe0'],['yellow','أصفر','#f3c63f'],['peach','خوخي','#f29a7a']]},
- peony:{n:'فاوانيا',p:220,k:'f',sz:.76,cs:[['pink','وردي','#ef9fb8'],['white','أبيض','#f3ece0']]},
- tulip:{n:'توليب',p:110,k:'f',sz:.56,cs:[['pink','فوشيا','#d63a6c'],['white','أبيض','#efebe0'],['purple','بنفسجي','#4d1f5c'],['yellow','أصفر','#f2c01e']]},
- hyd:{n:'هيدرانجيا',p:180,k:'f',sz:.86,cs:[['blue','أزرق','#9fb4e0'],['white','أبيض','#e9ecdc']]},
- lily:{n:'ليليوم',p:140,k:'f',sz:.8,cs:[['white','أبيض','#f1efe6'],['pink','وردي','#e0558a']]},
- sun:{n:'عبّاد الشمس',p:90,k:'f',sz:.7,cs:[['yellow','أصفر','#f4b400']]},
- carn:{n:'قرنفل',p:55,k:'f',sz:.52,cs:[['red','أحمر','#a3122a'],['pink','وردي','#f3b3c3'],['white','أبيض','#f1ece2']]},
- gyps:{n:'جبسوفيليا',p:40,k:'x',sz:.62,cs:[['white','أبيض','#ffffff']]},
- euc:{n:'أوكالبتوس',p:35,k:'g',sz:1.15,cs:[['green','أخضر','#8aa79a']]}
+ rose:{n:'روز',grp:'روز',p:75,k:'f',sz:20,cs:[
+  ['red','أحمر','#b3122b',range('rose-red-',8)],
+  ['coral','بمبي','#ee7f86',range('rose-coral-',7)],
+  ['pink','وردي','#e88fb0',['rose-pink-2','rose-pink-1']],
+  ['light','سيمون فاتح','#f6c9cf',['rose-light-1']],
+  ['fuchsia','فوشيا','#d0145e',['rose-fuchsia-1']],
+  ['white','أبيض','#f3efe6',['rose-white-1']]]},
+ gerbera:{n:'جربيرا',grp:'ورد',p:45,k:'f',sz:22,cs:[['orange','برتقالي','#f08a4b',['gerbera-orange-1']],['pink','بمبي','#e56fa3',['gerbera-pink-1']]]},
+ carnation:{n:'قرنفل',grp:'ورد',p:40,k:'f',sz:19,cs:[['pink','بمبي','#f2a0a4',['carnation-pink-1']],['red','أحمر بأطراف بيضا','#c8203f',['carnation-red-1']]]},
+ sun:{n:'عبّاد الشمس',grp:'ورد',p:70,k:'f',sz:24,cs:[['yellow','أصفر','#f4b400',range('sun-',9)]]},
+ lily:{n:'ليليوم',grp:'ورد',p:120,k:'f',sz:30,cs:[['white','أبيض','#f1efe6',['lily-white-1']],['pink','بمبي','#e2689a',['lily-pink-1']]]},
+ tulip:{n:'توليب',grp:'ورد',p:100,k:'f',sz:14,cs:[['pink','فوشيا','#c8327b',['tulip-pink-1']]]},
+ gyps:{n:'جبسوفيليا',grp:'مالي وخضرة',p:40,k:'x',sz:20,cs:[['white','أبيض','#ffffff',['gyps-1']],['pink','بمبي','#f3b6cb',['gyps-1']]]},
+ euc:{n:'أوكالبتوس',grp:'مالي وخضرة',p:35,k:'g',sz:30,cs:[['green','أخضر','#7fa08f',['euc-1']]]}
 };
-const imgOf=(t,c)=>FL[t].cs.length===1?t:t+'_'+c;
+// where the bloom sits inside pictures that include a stem or leaves
+const ANCH={'lily-white-1':[.42,.3],'lily-pink-1':[.42,.32],'tulip-pink-1':[.5,.2],'carnation-red-1':[.5,.32],'rose-pink-1':[.5,.4],'rose-red-7':[.5,.42],
+ 'sun-1':[.5,.42],'sun-2':[.5,.47],'sun-3':[.5,.46],'sun-4':[.48,.4],'sun-5':[.5,.45],'sun-6':[.5,.42],'sun-7':[.5,.44],'sun-8':[.5,.42],'sun-9':[.5,.46]};
+const COLLAR=['leaf-1','leaf-4','leaf-9','leaf-11','leaf-7','leaf-6'];
+const imgOf=(t,c)=>{const cc=FL[t].cs.find(x=>x[0]===c)||FL[t].cs[0];return cc[3][0]};
 const cname=(t,c)=>(FL[t].cs.find(x=>x[0]===c)||['',''])[1];
-const WRAPS=[['kraft','كرافت','#ffffff',0,'#c49a6c'],['pink','وردي','#f6c1cb',60,'#f6c1cb'],['black','أسود','#221d1d',60,'#2b2525'],['white','أبيض','#ffffff',60,'#f4f2ee'],['sage','زيتي','#bccdb5',60,'#b2c5aa'],['blue','سماوي','#c7d4ec',60,'#bccbe6']];
-const RIBS=[['rose','أحمر','#c92a4e'],['white','أوف وايت','#f5f0e6'],['green','أخضر غامق','#2a4d36'],['gold','دهبي','#c9a45c'],['black','أسود','#2a2424'],['pink','وردي','#f2a9bc']];
-const STYLES=[['round','دائري كلاسيك','قبة مدوّرة'],['fan','مروحة','أعرض ومفتوح لفوق'],['wild','طبيعي حر','عمق مختلف لكل وردة']];
+const WRAPSTYLE=[['korean','كوري','طبقتين ورق مفتوحين لفوق'],['classic','كلاسيك','ورق واحد ملفوف كون'],['kraft','كرافت وجوت','ورق بني وخيط']];
+const PAPER=[['blush','بمبي فاتح','#f3c9cf',60],['white','أبيض','#f7f4ee',60],['black','أسود','#2b2626',60],['sage','زيتي','#b7c8ad',60],['lilac','ليلكي','#cbbbe0',60],['cream','بيج','#eadfc9',60]];
+const KRAFT='#c49a6c';
+const RIBS=[['red','أحمر','#c4142f','bow-red',''],['pink','بمبي','#ea9bb0','bow-pink',''],['white','أبيض','#f4f0ea','bow-pink','grayscale(1) brightness(1.55) contrast(.9)'],['gold','دهبي','#c9a45c','bow-pink','grayscale(1) sepia(1) saturate(1.6) brightness(1.05)'],['black','أسود','#272223','bow-red','grayscale(1) brightness(.45) contrast(1.4)'],['lilac','ليلكي','#a98bd1','bow-pink','hue-rotate(-60deg) saturate(.9)']];
+const STYLES=[['round','دائري','قبة مدوّرة متساوية'],['fan','مروحة','أعرض ومفتوح لفوق'],['loose','طبيعي حر','توزيع أحرّ شوية']];
 const MIXES=[['bal','متوازن','الألوان متوزعة بالتناوب'],['grp','مجموعات','كل لون في ناحية']];
 const CARDS=[
- {id:'classic',n:'كلاسيك',p:0,bg:'#fffdf8',ink:'#3a2a20',bd:'#c9a45c',tex:'paper_white'},
- {id:'bloom',n:'وردي مزهّر',p:25,bg:'#fbe3e8',ink:'#6b1f35',bd:'#f0bfcb',deco:'rose_pink'},
- {id:'kraft',n:'كرافت',p:15,bg:'#d9b892',ink:'#3b2614',bd:'#b8946b',tex:'paper_kraft'},
- {id:'noir',n:'أسود فاخر',p:35,bg:'#1f1a1a',ink:'#e9d29a',bd:'#c9a45c'}
+ {id:'tagb',n:'تاج بيج',p:0,img:'tag-beige',ink:'#3a2a20',box:{l:18,t:44,w:52,h:40,r:-21}},
+ {id:'tagk',n:'تاج كرافت',p:0,img:'tag-kraft',ink:'#3b2614',box:{l:12,t:42,w:76,h:46,r:0}},
+ {id:'classic',n:'كارت أبيض',p:15,bg:'#fffdf8',ink:'#3a2a20',bd:'#c9a45c'},
+ {id:'bloom',n:'كارت مزهّر',p:25,bg:'#fbe3e8',ink:'#6b1f35',bd:'#f0bfcb',deco:'rose-coral-2'}
 ];
 const FONTS=[['ruq','رقعة','شكل خط اليد','"Aref Ruqaa",serif'],['naskh','نسخ','كلاسيكي','Amiri,serif'],['mod','حديث','بسيط وواضح','"IBM Plex Sans Arabic",sans-serif']];
 const SUGG=[['عيد ميلاد','كل سنة وانت أحلى حاجة في حياتي، عقبال مية سنة.'],['حب','بحبك النهارده أكتر من امبارح، وأقل من بكرة.'],['اعتذار','حقك عليّا… والورد ده أول الصلح.'],['نجاح','ألف مبروك! تعبك بان، والجاي أحلى.'],['مولود','حمد الله على السلامة، ويتربّى في عزّكم.'],['شكر','شكراً على كل حاجة حلوة بتعملها.']];
 const AREAS=[['المعادي',60],['مدينة نصر',60],['مصر الجديدة',60],['الزمالك',50],['الدقي',50],['التجمع الخامس',80],['الشيخ زايد',90],['٦ أكتوبر',90]];
 const SLOTS=[['m','١٠ ص – ٢ م',0],['a','٢ م – ٦ م',0],['e','٦ م – ١٠ م',0],['n','منتصف الليل',150]];
 const PAYS=[['Visa / Mastercard','كروت البنوك'],['ميزة','Meeza'],['Apple Pay','من الآيفون'],['Google Pay','من أندرويد'],['InstaPay','تحويل فوري'],['محافظ','فودافون كاش وغيرها'],['عند الاستلام','لو انت المستلم']];
-const OCC=[['عيد ميلاد','rose_peach','#fde3d6'],['حب','rose_red','#f9d6dc'],['مولود جديد','hyd_blue','#dfe8f7'],['نجاح وتخرّج','sun','#fbefc9'],['شكر','peony_pink','#f9e0e9'],['اعتذار','rose_white','#eeeae2']];
+const OCC=[['عيد ميلاد','gerbera-orange-1','#fde3d6'],['حب','rose-red-3','#f9d6dc'],['مولود جديد','rose-light-1','#f3e4ea'],['نجاح وتخرّج','sun-2','#fbefc9'],['شكر','carnation-pink-1','#f9e0e9'],['اعتذار','rose-white-1','#eeeae2']];
 const rep=(n,t,c)=>Array.from({length:n},()=>[t,c]);
 const PRESETS={
- love:{n:'ليالي حمرا',d:'١٥ روز أحمر مع جبسوفيليا',tag:'الأكثر طلباً',stems:[...rep(15,'rose','red'),...rep(4,'gyps','white')],wrap:'black',rib:'gold'},
- peony:{n:'فاوانيا الربيع',d:'فاوانيا وروز وردي وقرنفل',tag:'جديد',stems:[...rep(4,'peony','pink'),...rep(5,'rose','pink'),...rep(2,'carn','pink'),...rep(3,'gyps','white'),...rep(3,'euc','green')],wrap:'white',rib:'pink'},
- spring:{n:'ألوان الربيع',d:'توليب بألوان مبهجة وروز خوخي',stems:[...rep(3,'tulip','pink'),...rep(2,'tulip','white'),...rep(2,'tulip','purple'),...rep(3,'rose','peach'),...rep(2,'carn','pink'),...rep(3,'euc','green'),...rep(2,'gyps','white')],wrap:'pink',rib:'white'},
- white:{n:'نقاء',d:'فاوانيا وروز وليليوم أبيض',stems:[...rep(2,'peony','white'),...rep(5,'rose','white'),...rep(1,'lily','white'),...rep(1,'hyd','white'),...rep(2,'carn','white'),...rep(4,'euc','green'),...rep(3,'gyps','white')],wrap:'sage',rib:'white'},
- sun:{n:'شمس',d:'عبّاد الشمس مع روز وتوليب أصفر',stems:[...rep(5,'sun','yellow'),...rep(3,'rose','yellow'),...rep(2,'tulip','yellow'),...rep(3,'euc','green'),...rep(2,'gyps','white')],wrap:'kraft',rib:'green'},
- sky:{n:'سما',d:'هيدرانجيا زرقا وروز أبيض',stems:[...rep(2,'hyd','blue'),...rep(5,'rose','white'),...rep(1,'lily','white'),...rep(3,'gyps','white'),...rep(3,'euc','green')],wrap:'blue',rib:'white'},
- blush:{n:'خجل',d:'روز وردي وخوخي مع قرنفل',stems:[...rep(6,'rose','pink'),...rep(4,'rose','peach'),...rep(3,'carn','pink'),...rep(3,'gyps','white')],wrap:'kraft',rib:'rose'},
- royal:{n:'ملكي',d:'روز أحمر وتوليب بنفسجي وليليوم',stems:[...rep(7,'rose','red'),...rep(3,'tulip','purple'),...rep(1,'lily','pink'),...rep(3,'euc','green'),...rep(2,'gyps','white')],wrap:'black',rib:'rose'}
+ love:{n:'ليالي حمرا',d:'١٥ روز أحمر مع جبسوفيليا',tag:'الأكثر طلباً',stems:[...rep(15,'rose','red'),...rep(4,'gyps','white')],ws:'korean',paper:'black',paper2:'white',rib:'gold'},
+ blush:{n:'سيمون',d:'روز بمبي ووردي مع قرنفل',tag:'جديد',stems:[...rep(6,'rose','coral'),...rep(2,'rose','pink'),...rep(2,'rose','light'),...rep(2,'carnation','pink'),...rep(3,'gyps','white'),...rep(2,'euc','green')],ws:'korean',paper:'blush',paper2:'white',rib:'pink'},
+ sunny:{n:'شمس',d:'عبّاد الشمس مع جربيرا برتقالي',stems:[...rep(5,'sun','yellow'),...rep(3,'gerbera','orange'),...rep(3,'euc','green'),...rep(2,'gyps','white')],ws:'kraft',paper:'cream',paper2:'white',rib:'white'},
+ white:{n:'نقاء',d:'ليليوم وروز أبيض',stems:[...rep(2,'lily','white'),...rep(5,'rose','white'),...rep(3,'gyps','white'),...rep(3,'euc','green')],ws:'classic',paper:'sage',paper2:'white',rib:'white'},
+ joy:{n:'فرحة',d:'جربيرا وقرنفل وتوليب',stems:[...rep(3,'gerbera','pink'),...rep(2,'gerbera','orange'),...rep(3,'carnation','pink'),...rep(3,'tulip','pink'),...rep(2,'gyps','pink'),...rep(2,'euc','green')],ws:'korean',paper:'lilac',paper2:'white',rib:'lilac'},
+ royal:{n:'ملكي',d:'روز أحمر وفوشيا مع ليليوم بمبي',stems:[...rep(7,'rose','red'),...rep(2,'rose','fuchsia'),...rep(1,'lily','pink'),...rep(2,'carnation','red'),...rep(3,'euc','green'),...rep(2,'gyps','white')],ws:'classic',paper:'black',paper2:'white',rib:'red'}
 };
+const READY=[['basket','سلة خوخي','روز خوخي في سلة خوص',1450,'prod-basket'],['vase','روز في فازة','روز أحمر في فازة إزاز',1100,'prod-vase'],['kraftbq','بوكيه كرافت','روز بمبي في ورق كرافت',950,'prod-pink-kraft'],['mixed','حديقة الروز','روز أحمر وبمبي وأبيض مع سرخس',1250,'prod-mixed'],['env','ظرف جربيرا','جربيرا بمبي في ظرف كرافت',650,'prod-envelope']];
 
 /* ================= state ================= */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let S={stems:[],seed:3,style:'round',mix:'bal',wrap:'pink',rib:'white',pick:{},tab:'flowers',
- card:{d:'classic',f:'ruq',to:'نور',msg:'كل سنة وانت أحلى حاجة في حياتي، عقبال مية سنة.',from:'أحمد',anon:false,hide:true},
+let S={stems:[],seed:3,style:'round',mix:'bal',ws:'korean',paper:'blush',paper2:'white',rib:'pink',pick:{},tab:'flowers',
+ card:{d:'tagb',f:'ruq',to:'نور',msg:'كل سنة وانت أحلى حاجة في حياتي، عقبال مية سنة.',from:'أحمد',anon:false,hide:true},
  del:{area:0,date:'',slot:'a',surprise:false},cart:0};
-let hist=[],sel=-1,selId=-1,uid=1;
+let hist=[],sel=-1,uid=1;
 const mk=(t,c)=>({t,c,s:uid++});
 const push=()=>{hist.push(JSON.stringify(S.stems));if(hist.length>60)hist.shift()};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
-/* ================= 3D ================= */
-let glOK=!!window.THREE;
-const TEX={};let texReady=false;
-let V3,HC,A,U,W,SC,VIEW,tmpO,ray;
-const RS=2.4,TILT=.42,TIE=-1.3;
-if(glOK){V3=THREE.Vector3;HC=new V3(0,.45,0);A=new V3(0,Math.cos(TILT),Math.sin(TILT));U=new V3(1,0,0);W=new V3().crossVectors(A,U);SC=HC.clone().addScaledVector(A,-RS);VIEW=new V3(0,.45,1).normalize();tmpO=new THREE.Object3D();ray=new THREE.Raycaster()}
-
-function loadAll(onDone){
- const names=new Set(['bow','leaf','paper_white','paper_kraft']);
- Object.entries(FL).forEach(([t,f])=>f.cs.forEach(c=>names.add(imgOf(t,c[0]))));
- const mgr=new THREE.LoadingManager();
- mgr.onProgress=(u,l,t)=>{$('#barI').style.width=(l/t*100)+'%'};
- mgr.onLoad=()=>{texReady=true;onDone()};
- const L=new THREE.TextureLoader(mgr);
- names.forEach(n=>{const tx=L.load('img/'+n+(n.startsWith('paper')?'.jpg':'.webp'));tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
-  if(n.startsWith('paper'))tx.wrapS=tx.wrapT=THREE.RepeatWrapping;TEX[n]=tx});
-}
-function domePt(dx,dy,lift){
- const r=Math.hypot(dx,dy),th=r/RS,ph=Math.atan2(dy,dx);
- const n=A.clone().multiplyScalar(Math.cos(th)).addScaledVector(U,Math.cos(ph)*Math.sin(th)).addScaledVector(W,Math.sin(ph)*Math.sin(th));
- return {pos:SC.clone().addScaledVector(n,RS+lift),n};
-}
-function faceQuat(pos,n,spin){tmpO.position.copy(pos);tmpO.quaternion.set(0,0,0,1);tmpO.lookAt(pos.clone().add(n));tmpO.rotateZ(spin);return tmpO.quaternion.clone()}
-function leafQuat(dir){
- const y=dir.clone().normalize();const z=VIEW.clone().addScaledVector(y,-VIEW.dot(y));
- if(z.lengthSq()<1e-4)z.set(0,0,1);z.normalize();const x=new V3().crossVectors(y,z);
- return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
-}
-
-/* arrangement: focal flowers on a golden-angle spiral over a dome, fillers in the gaps, greenery at the rim */
+/* ================= arrangement (2D) =================
+ x in % of the bouquet width, y in "width units" (the box is 100 wide and 125 tall); the head is a wide ellipse */
+const CX=50,CY=40,SQ=.72;
 function layout(st){
- const stems=st.stems,foc=[],fil=[],grn=[];
- stems.forEach(s=>{const k=FL[s.t].k;(k==='f'?foc:k==='x'?fil:grn).push(s)});
+ const foc=[],fil=[],grn=[];
+ st.stems.forEach(s=>{const k=FL[s.t].k;(k==='f'?foc:k==='x'?fil:grn).push(s)});
  const key=s=>s.t+s.c;let order;
  if(st.mix==='bal'){const g={};foc.forEach(s=>(g[key(s)]=g[key(s)]||[]).push(s));const arr=Object.values(g).sort((a,b)=>b.length-a.length);order=[];for(let k=0;order.length<foc.length;k++)arr.forEach(a=>{if(a[k])order.push(a[k])})}
  else order=[...foc].sort((a,b)=>key(a).localeCompare(key(b)));
- const avg=foc.length?foc.reduce((a,s)=>a+FL[s.t].sz,0)/foc.length:.6;
- const C=.46*avg,GA=2.39996;
+ const avg=foc.length?foc.reduce((a,s)=>a+FL[s.t].sz,0)/foc.length:20;
+ const C=avg*.4,GA=2.39996;
  let pts=order.map((s,j)=>{const r=C*Math.sqrt(j+.5),a=j*GA+st.seed;return [Math.cos(a)*r,Math.sin(a)*r]});
  if(st.mix==='grp'&&pts.length>2){const ang=p=>(Math.atan2(p[1],p[0])-st.seed+Math.PI*8)%(Math.PI*2);pts=[...pts].sort((a,b)=>ang(a)-ang(b))}
  const tf=([x,y],s)=>{
-  if(st.style==='fan')return [x*1.3,y>0?y*1.3:y*.55];
-  if(st.style==='wild'){const r=rng(s.s*31+st.seed*7);return [x*1.06+(r()-.5)*.16,y*1.06+(r()-.5)*.16]}
+  if(st.style==='fan')return [x*1.25,y<0?y*1.2:y*.6];
+  if(st.style==='loose'){const r=rng(s.s*31+st.seed*7);return [x*1.08+(r()-.5)*7,y*1.08+(r()-.5)*7]}
   return [x,y]};
- const items=[];let R=0;
- order.forEach((s,j)=>{const [x,y]=tf(pts[j],s);const r=rng(s.s*13+st.seed);
-  const lift=st.style==='wild'?(r()-.5)*.3:(r()-.5)*.05;
-  const d=domePt(x,y,lift);R=Math.max(R,Math.hypot(x,y));
-  const sz=1.32*FL[s.t].sz*(1-.08*Math.hypot(x,y)/2);
-  items.push({id:'s'+s.s,stem:s,tex:imgOf(s.t,s.c),pos:d.pos,quat:faceQuat(d.pos,d.n,(r()-.5)*1.4),w:sz,h:sz,base:false,order:3})});
- fil.forEach((s,j)=>{const n=Math.max(foc.length,1),f=fil.length;let r=C*Math.sqrt((j+.5)*n/f+.2);const a=j*GA+st.seed+1.3;r=Math.min(r,R+.1);
-  const [x,y]=tf([Math.cos(a)*r,Math.sin(a)*r],s);const d=domePt(x,y,-.05);R=Math.max(R,Math.hypot(x,y)*.9);
-  items.push({id:'s'+s.s,stem:s,tex:'gyps',pos:d.pos,quat:faceQuat(d.pos,d.n,j),w:.8,h:.8,base:false,order:2})});
- const Rd=Math.max(R+avg*.55,.5);
- const rim=(k,n,a0,a1,rad,lift)=>{const ph=(a0+(a1-a0)*(n===1?.5:k/(n-1)))*Math.PI/180;const d=domePt(Math.cos(ph)*rad,Math.sin(ph)*rad,lift);const out=U.clone().multiplyScalar(Math.cos(ph)).addScaledVector(W,Math.sin(ph));return {pos:d.pos,dir:d.n.clone().multiplyScalar(.6).add(out)}};
- grn.forEach((s,k)=>{const r=rng(s.s*7);const p=rim(k,grn.length,-30,210,Rd-.2,-.06);
-  items.push({id:'s'+s.s,stem:s,tex:'euc',pos:p.pos,quat:leafQuat(p.dir),w:.24,h:.95+r()*.2,base:true,order:1})});
- const nl=Math.round(Rd*6)+5;
- for(let k=0;k<nl;k++){const p=rim(k,nl,-30,210,Rd-.32,-.16);items.push({id:'c'+k,tex:'leaf',pos:p.pos,quat:leafQuat(p.dir),w:.42,h:.7+(k%3)*.07,base:true,order:0})}
- return {items,Rd};
+ let R=0;const raw=[];
+ order.forEach((s,j)=>{const [x,y]=tf(pts[j],s);R=Math.max(R,Math.hypot(x,y));raw.push({s,x,y})});
+ const Rd=R+avg*.5;
+ const k=Math.min(.86,25/Math.max(Rd,1)); // shrink big bouquets to fit
+ const items=[];
+ raw.forEach(({s,x,y})=>{const r=rng(s.s*13+st.seed),f=FL[s.t];const v=f.cs.find(c=>c[0]===s.c)||f.cs[0];const img=v[3][s.s%v[3].length];
+  const back=(y<0?-y:0)/Math.max(Rd,1);
+  items.push({id:'s'+s.s,stem:s,img,x:CX+x*k,y:CY+y*SQ*k,w:f.sz*k*(1-.12*back),rot:(r()-.5)*(img.startsWith('lily')||img.startsWith('tulip')?16:40),z:100+Math.round((y+60)*2),cls:'fl'})});
+ fil.forEach((s,j)=>{const n=Math.max(foc.length,1);let r=C*Math.sqrt((j+.5)*n/fil.length+.3);r=Math.min(r,R+2);const a=j*GA+st.seed+1.3;const [x,y]=tf([Math.cos(a)*r,Math.sin(a)*r],s);
+  items.push({id:'s'+s.s,stem:s,img:'gyps-1',x:CX+x*k,y:CY+y*SQ*k-3*k,w:FL.gyps.sz*k,rot:(j*47)%40-20,z:60+j,cls:'fl',filt:s.c==='white'?'grayscale(1) brightness(1.45)':''})});
+ const rimPt=(deg,rad)=>{const a=deg*Math.PI/180;return [CX+Math.cos(a)*rad*k,CY+Math.sin(a)*rad*SQ*k]};
+ grn.forEach((s,j)=>{const n=grn.length,deg=n===1?-90:-175+170*j/(n-1);const [x,y]=rimPt(deg,Rd-6);
+  items.push({id:'s'+s.s,stem:s,img:'euc-1',x,y,w:FL.euc.sz*k,rot:deg+90+35,z:30+j,cls:'fl',ay:.85,ax:.12})});
+ const nl=Math.max(6,Math.round(Rd/3.4));
+ for(let j=0;j<nl;j++){const deg=-192+204*j/(nl-1);const [x,y]=rimPt(deg,Rd-7);const img=COLLAR[j%COLLAR.length];
+  items.push({id:'c'+j,img,x,y,w:11*k+(j%3)*1.2,rot:deg+90,z:10+j,ay:.95,ax:.5})}
+ return {items,Rd:Rd*k};
 }
 
-/* paper sheet as a pleated cone */
-function sheet(ph0,phLen,prof,pleat,wave,nu){
- const pos=[],uv=[],idx=[],nv=prof.length;
- for(let i=0;i<=nu;i++){const u=i/nu,ph=ph0+phLen*u;
-  for(let j=0;j<nv;j++){const t=j/(nv-1);let [y,r]=prof[j];r*=1+pleat*t*Math.sin(ph*13+Math.sin(ph*5)*1.3);y+=wave(ph)*t*t*t;
-   pos.push(r*Math.cos(ph),y,r*Math.sin(ph));uv.push(u*phLen/Math.PI*1.4,t*1.6)}}
- for(let i=0;i<nu;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=(i+1)*nv+j;idx.push(a,b,a+1,b,b+1,a+1)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
-}
-const prof=(y0,r0,y1,r1,n,pw)=>Array.from({length:n},(_,j)=>{const t=j/(n-1);return [y0+(y1-y0)*t,r0+(r1-r0)*Math.pow(t,pw)]});
-
-function cardCanvas(card){
- const c=document.createElement('canvas');c.width=420;c.height=300;const x=c.getContext('2d');
- const cd=CARDS.find(k=>k.id===card.d)||CARDS[0],ff=(FONTS.find(f=>f[0]===card.f)||FONTS[0])[3];
- x.fillStyle=cd.bg;x.fillRect(0,0,420,300);
- if(cd.tex&&TEX[cd.tex]&&TEX[cd.tex].image){x.globalAlpha=cd.id==='kraft'?1:.5;x.drawImage(TEX[cd.tex].image,0,0,420,300);x.globalAlpha=1}
- x.strokeStyle=cd.bd;x.lineWidth=8;x.strokeRect(4,4,412,292);
- if(cd.id==='classic'||cd.id==='noir'){x.lineWidth=2;x.strokeRect(20,20,380,260)}
- if(cd.deco&&TEX[cd.deco]&&TEX[cd.deco].image)x.drawImage(TEX[cd.deco].image,-30,-30,130,130);
- x.fillStyle=cd.ink;x.direction='rtl';x.textAlign='center';x.textBaseline='middle';
- const to=(card.to||'').trim();x.font='60px '+ff;x.fillText(to?'إلى '+to:'مع حبي',210,155,370);
- return c;
-}
-
-class Bouquet{
- constructor(scene){this.g=new THREE.Group();scene.add(this.g);this.m=new Map();this.fixed=new THREE.Group();this.g.add(this.fixed);this.k=1;this.kT=1}
- sync(st,instant){
-  const {items,Rd}=layout(st),seen=new Set();
-  items.forEach(it=>{seen.add(it.id);let o=this.m.get(it.id);
-   if(!o||o.userData.tex!==it.tex){
-    if(o){this.g.remove(o);o.geometry.dispose();o.material.dispose()}
-    const geo=new THREE.PlaneGeometry(1,1);if(it.base)geo.translate(0,.5,0);
-    o=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:TEX[it.tex],transparent:true,alphaTest:.04,depthWrite:false,side:THREE.DoubleSide}));
-    o.userData={tex:it.tex};o.position.copy(it.pos);o.quaternion.copy(it.quat);o.scale.set(.001,.001,1);this.g.add(o);this.m.set(it.id,o)}
-   o.renderOrder=it.order;Object.assign(o.userData,{stem:it.stem,tp:it.pos,tq:it.quat,ts:new V3(it.w,it.h,1)});
-   if(instant){o.position.copy(it.pos);o.quaternion.copy(it.quat);o.scale.copy(o.userData.ts)}});
-  for(const [id,o] of this.m)if(!seen.has(id)){this.g.remove(o);o.geometry.dispose();o.material.dispose();this.m.delete(id)}
-  this.buildFixed(st,Rd);
-  this.kT=Math.min(1,1.75/Math.max(Rd,.1));if(instant)this.k=this.kT;this.g.scale.setScalar(this.k);
+/* ================= wrapping paper (SVG, viewBox = 100 x 125) ================= */
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=a<0?0:255,t=Math.abs(a);r=Math.round(r+(m-r)*t);g=Math.round(g+(m-g)*t);b=Math.round(b+(m-b)*t);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+function wrapSVG(st,Rd,part){
+ const P=st.ws==='kraft'?KRAFT:(PAPER.find(p=>p[0]===st.paper)||PAPER[0])[2];
+ const P2=(PAPER.find(p=>p[0]===st.paper2)||PAPER[1])[2];
+ const W=Math.max(Rd,12)+5,cy=CY*1.25,tie=95,ry=Math.max(Rd,12)*SQ*1.25;
+ const dk=shade(P,-.14),lt=shade(P,.16);
+ let s='';
+ if(part==='back'){
+  if(st.ws==='korean'){
+   const sheet=(rot,col,h,wd)=>`<g transform="rotate(${rot} 50 ${tie})"><path d="M${50-wd},${tie-6} C${50-wd*1.25},${tie-h*.6} ${50-wd*1.15},${tie-h} ${50-wd*.5},${tie-h-3} Q50,${tie-h+5} ${50+wd*.5},${tie-h-3} C${50+wd*1.15},${tie-h} ${50+wd*1.25},${tie-h*.6} ${50+wd},${tie-6} Z" fill="${col}" stroke="${shade(col,-.22)}" stroke-width=".25" filter="url(#paper)"/><path d="M50,${tie-4} L${50-wd*.45},${tie-h}" stroke="${shade(col,-.12)}" stroke-width=".35" opacity=".6"/></g>`;
+   const h=tie-cy+ry+5;
+   s+=sheet(-26,P2,h*.92,W*.5)+sheet(26,P2,h*.92,W*.5)+sheet(-10,P,h,W*.56)+sheet(10,P,h,W*.56);
+  } else {
+   s+=`<path d="M${50-W-4},${cy+ry*.5} L${50-W+2},${cy-ry-8} L${50-W*.35},${cy-ry*.7} L50,${cy-ry-14} L${50+W*.35},${cy-ry*.7} L${50+W-2},${cy-ry-8} L${50+W+4},${cy+ry*.5} L52,${tie} L48,${tie} Z" fill="${dk}" stroke="${shade(P,-.28)}" stroke-width=".25" stroke-linejoin="round" filter="url(#paper)"/>`;
+  }
+  for(let i=-3;i<=3;i++)s+=`<rect x="${49.2+i*1.1}" y="${tie+4}" width="1" height="${125-tie-6}" rx=".4" fill="${i%2?'#5e8a3c':'#4f7a33'}"/>`;
+ } else {
+  const top=cy+ry*.34;
+  if(st.ws==='korean'){
+   s+=`<path d="M${50-W-2},${top-4} Q${50-W*.2},${top+8} ${55},${top+16} L${53},${tie} L${50-7},${tie} Z" fill="${P2}" stroke="${shade(P2,-.2)}" stroke-width=".25" filter="url(#paper)"/>`;
+   s+=`<path d="M${50+W+2},${top-6} Q${50+W*.3},${top+4} ${44},${top+14} L${48},${tie} L${50+8},${tie} Z" fill="${P}" stroke="${shade(P,-.22)}" stroke-width=".25" filter="url(#paper)"/>`;
+   s+=`<path d="M${50+W*.85},${top-3} Q${50+W*.3},${top+6} ${46},${top+13}" stroke="${lt}" stroke-width=".6" fill="none" opacity=".7"/>`;
+  } else {
+   s+=`<path d="M${50-W},${top} Q50,${top+14} ${50+W},${top} L${50+7},${tie} L${50-7},${tie} Z" fill="${P}" stroke="${shade(P,-.25)}" stroke-width=".3" stroke-linejoin="round" filter="url(#paper)"/>`;
+   s+=`<path d="M${50-W},${top} Q${50-W*.35},${top+11} ${49},${top+10} L${50-7},${tie} Z" fill="${lt}" opacity=".55"/>`;
+   s+=`<path d="M${50+W},${top} L${50+W*.5},${top+9} L${50+7},${tie} Z" fill="${dk}" opacity=".45"/>`;
+  }
+  s+=`<path d="M${50-7},${tie} L${50-11},${119} L${50+11},${119} L${50+7},${tie} Z" fill="${P}" stroke="${shade(P,-.25)}" stroke-width=".3" filter="url(#paper)"/>`;
+  if(st.ws==='kraft')s+=`<path d="M${50-8},${tie-1} q8,3 16,0 M${50-8},${tie+1} q8,3 16,0" stroke="#8a6a44" stroke-width=".7" fill="none"/>`;
  }
- buildFixed(st,Rd){
-  this.fixed.children.slice().forEach(c=>{this.fixed.remove(c);if(c.geometry)c.geometry.dispose();if(c.material){if(c.material.map&&c.material.map.isCanvasTexture)c.material.map.dispose();c.material.dispose()}});
-  const w=WRAPS.find(x=>x[0]===st.wrap)||WRAPS[0];const tx=w[0]==='kraft'?TEX.paper_kraft:TEX.paper_white;
-  const pm=()=>new THREE.MeshStandardMaterial({map:tx,color:new THREE.Color(w[2]),side:THREE.DoubleSide,roughness:.92,metalness:0});
-  const Rw=Rd+.3;
-  const back=sheet(Math.PI-.55,Math.PI+1.1,prof(TIE,.2,.1+Rd*.42,Rw*1.04,12,1.4),.07,ph=>.18*Math.abs(Math.sin(ph*2.6)),80);
-  const front=sheet(0,Math.PI*2,prof(TIE,.17,-.42,Rw,12,1.5),.06,ph=>.6*Math.max(0,-Math.sin(ph))+.07*Math.sin(ph*7),96);
-  const low=sheet(0,Math.PI*2,prof(-2.4,.42,TIE,.17,6,1),.09,()=>0,64);
-  [back,front,low].forEach(g=>this.fixed.add(new THREE.Mesh(g,pm())));
-  const r=RIBS.find(x=>x[0]===st.rib)||RIBS[0],rc=new THREE.Color(r[2]);
-  const band=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,12,40),new THREE.MeshStandardMaterial({color:rc,roughness:.35,metalness:.15}));band.rotation.x=Math.PI/2;band.position.y=TIE;this.fixed.add(band);
-  const bow=new THREE.Mesh(new THREE.PlaneGeometry(.95,.95),new THREE.MeshBasicMaterial({map:TEX.bow,color:rc.clone().lerp(new THREE.Color('#ffffff'),.12),transparent:true,alphaTest:.04,depthWrite:false}));
-  bow.position.set(0,TIE-.18,.32);bow.renderOrder=5;this.fixed.add(bow);
-  const ct=new THREE.CanvasTexture(cardCanvas(st.card));ct.encoding=THREE.sRGBEncoding;
-  const card=new THREE.Mesh(new THREE.PlaneGeometry(.62,.44),new THREE.MeshStandardMaterial({map:ct,roughness:.8,side:THREE.DoubleSide}));
-  card.position.set(.62,TIE-.62,.42);card.rotation.set(-.08,-.25,-.12);this.fixed.add(card);
-  this.fixed.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V3(.12,TIE-.05,.25),new V3(.62,TIE-.42,.42)]),new THREE.LineBasicMaterial({color:'#8a7a6a'})));
-  for(let k=-3;k<=3;k++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.035,.6,8),new THREE.MeshStandardMaterial({color:'#5d7f3d',roughness:.7}));c.position.set(k*.05,-2.62,(k%2)*.05);c.rotation.z=k*.04;this.fixed.add(c)}
- }
- tick(){
-  this.k+=(this.kT-this.k)*.12;this.g.scale.setScalar(this.k);
-  for(const o of this.m.values()){const u=o.userData;o.position.lerp(u.tp,.16);o.quaternion.slerp(u.tq,.16);const s=u.ts.clone();if(u.stem&&u.stem.s===selId)s.multiplyScalar(1.18);o.scale.lerp(s,.18)}
- }
+ return `<svg class="wrapsvg" viewBox="0 0 100 125" preserveAspectRatio="none" style="z-index:${part==='back'?1:400}" aria-hidden="true">${s}</svg>`;
 }
-function makeScene(){
- const sc=new THREE.Scene();
- sc.add(new THREE.HemisphereLight('#ffffff','#b8a7a0',.75));
- const d1=new THREE.DirectionalLight('#fff8f0',1.05);d1.position.set(3,5,4);sc.add(d1);
- const d2=new THREE.DirectionalLight('#ffe6ee',.35);d2.position.set(-4,1,2);sc.add(d2);
- return sc;
-}
-const makeCam=()=>{const c=new THREE.PerspectiveCamera(30,.85,.1,50);c.position.set(0,1.15,9.8);c.lookAt(0,-.6,0);return c};
 
-let R3,scene,cam,BQ,rotY=0,rotX=0,tRotY=0,tRotX=0,lastInt=-1e9;
-function initGL(){
- const cv=$('#gl');
- try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){glOK=false;return}
- R3.outputEncoding=THREE.sRGBEncoding;R3.setPixelRatio(Math.min(devicePixelRatio,2));
- scene=makeScene();cam=makeCam();BQ=new Bouquet(scene);
- const resize=()=>{const w=$('#stage').clientWidth,h=Math.min(Math.round(w*1.12),Math.round(innerHeight*.72));R3.setSize(w,h,false);cv.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()};
- const ro=new ResizeObserver(resize);ro.observe($('#stage'));resize();
- let down=null,moved=false;
- cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,ry:tRotY,rx:tRotX};moved=false;cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
- cv.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
-  tRotY=Math.max(-.8,Math.min(.8,down.ry-dx*.008));tRotX=Math.max(-.35,Math.min(.45,down.rx+dy*.005));lastInt=performance.now();$('#dragtip').style.opacity=0});
- cv.addEventListener('pointerup',e=>{cv.classList.remove('drag');if(down&&!moved)pick(e);down=null});
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const loop=t=>{
-  if(!reduce&&t-lastInt>3500){tRotY=Math.sin(t*.00035)*.35;tRotX=0}
-  rotY+=(tRotY-rotY)*.08;rotX+=(tRotX-rotX)*.08;BQ.g.rotation.set(rotX,rotY,0);
-  BQ.tick();R3.render(scene,cam);requestAnimationFrame(loop)};
- requestAnimationFrame(loop);
+/* ================= render a bouquet into any element ================= */
+function renderBouquet(el,st,opt={}){
+ const {items,Rd}=layout(st);
+ const ribbon=RIBS.find(r=>r[0]===st.rib)||RIBS[0];
+ const seen=new Set();
+ el.querySelectorAll('svg.wrapsvg').forEach(x=>x.remove());
+ el.insertAdjacentHTML('afterbegin',wrapSVG(st,Rd,'back'));
+ el.insertAdjacentHTML('beforeend',wrapSVG(st,Rd,'front'));
+ items.forEach(it=>{seen.add(it.id);let im=el.querySelector(`[data-id="${it.id}"]`);
+  if(!im){im=document.createElement('img');im.className='it '+(it.cls||'')+(opt.anim?' pop':'');im.dataset.id=it.id;im.alt='';im.draggable=false;el.appendChild(im)}
+  if(im.getAttribute('src')!==A(it.img))im.src=A(it.img);
+  const [ax,ay]=it.ax!=null?[it.ax,it.ay]:(ANCH[it.img]||[.5,.5]);
+  im.style.cssText=`left:${it.x}%;top:${it.y/1.25}%;width:${it.w}%;z-index:${it.z};transform:translate(${-ax*100}%,${-ay*100}%) rotate(${it.rot.toFixed(1)}deg);transform-origin:${ax*100}% ${ay*100}%;${it.filt?'filter:'+it.filt+' drop-shadow(0 .6cqw .8cqw #0003)':''}`;
+  if(it.stem){im.dataset.s=it.stem.s;im.classList.toggle('sel',opt.sel===it.stem.s)}});
+ el.querySelectorAll('img.it[data-id]').forEach(im=>{if(!seen.has(im.dataset.id))im.remove()});
+ let bow=el.querySelector('.bow');if(!bow){bow=document.createElement('img');bow.className='it bow';bow.alt='';el.appendChild(bow)}
+ bow.src=A(ribbon[3]);bow.style.cssText=`left:50%;top:${95/1.25}%;width:22%;z-index:450;transform:translate(-50%,-38%);filter:${ribbon[4]||'none'} drop-shadow(0 .5cqw .8cqw #0003)`;
+ let tg=el.querySelector('.tag');if(!tg){tg=document.createElement('div');tg.className='tag';el.appendChild(tg)}
+ const cd=CARDS.find(c=>c.id===st.card.d)||CARDS[0],ff=(FONTS.find(f=>f[0]===st.card.f)||FONTS[0])[3];
+ const to=(st.card.to||'').trim();const txt=esc(to?'إلى '+to:'مع حبي');
+ tg.style.cssText=`left:56%;top:${99/1.25}%;width:${cd.img==='tag-kraft'?9:16}%;z-index:460;transform:rotate(${cd.img?8:-6}deg)`;
+ if(cd.img){const b=cd.box;tg.innerHTML=`<img src="${A(cd.img)}" alt=""><span style="left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%;transform:rotate(${b.r}deg);color:${cd.ink};font-family:${ff};font-size:${cd.img==='tag-kraft'?1.3:1.6}cqw">${txt}</span>`}
+ else tg.innerHTML=`<div style="aspect-ratio:7/5;background:${cd.bg};border:.3cqw solid ${cd.bd};border-radius:.4cqw;box-shadow:0 .6cqw 1cqw #0003;display:grid;place-items:center;color:${cd.ink};font:1.9cqw ${ff};overflow:hidden">${txt}</div>`;
 }
-function pick(e){
- const r=$('#gl').getBoundingClientRect(),p=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
- ray.setFromCamera(p,cam);
- const hits=ray.intersectObjects([...BQ.m.values()].filter(o=>o.userData.stem),false);
- const h=hits.sort((a,b)=>(b.object.renderOrder-a.object.renderOrder)||(a.distance-b.distance))[0];
- if(h){const s=h.object.userData.stem;sel=S.stems.indexOf(s);selId=s.s}else{sel=-1;selId=-1}
- renderSel();
-}
-/* offscreen renderer: product photos and the WhatsApp preview come from the same 3D bouquet */
-let OR,OS,OC,OB;
-function snap(st,w,h,bg){
- if(!OR){OR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});OR.outputEncoding=THREE.sRGBEncoding;OS=makeScene();OC=makeCam();OB=new Bouquet(OS)}
- OR.setPixelRatio(1);OR.setSize(w,h,false);OC.aspect=w/h;OC.updateProjectionMatrix();
- OB.sync(st,true);OB.g.rotation.set(0,-.18,0);
- OR.setClearColor(bg||0,bg?1:0);OR.render(OS,OC);
- return OR.domElement.toDataURL(bg?'image/jpeg':'image/png',.9);
-}
-const presetState=k=>{const p=PRESETS[k];let i=1000;return {stems:p.stems.map(([t,c])=>({t,c,s:i++})),seed:3,style:'round',mix:'bal',wrap:p.wrap,rib:p.rib,card:{d:'classic',f:'ruq',to:''}}};
-const presetPrice=k=>{const p=PRESETS[k];return p.stems.reduce((a,[t])=>a+FL[t].p,0)+WRAPS.find(w=>w[0]===p.wrap)[3]};
 
 /* ================= UI ================= */
 function opts(el,name,list,cur,fn){$(el).innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o[0]}"${o[0]===cur?' checked':''}><span>${fn?fn(o):`<b>${o[1]}</b><small>${o[2]||''}</small>`}</span></label>`).join('')}
 function renderPal(){
- $('#pal').innerHTML=Object.entries(FL).map(([id,t])=>{const c=S.pick[id]||t.cs[0][0],n=S.stems.filter(s=>s.t===id).length;
-  return `<div class="fl${n?' has':''}" data-t="${id}"><div class="ph"><img src="img/${imgOf(id,c)}.webp" alt="${t.n} ${cname(id,c)}" loading="lazy"></div><b>${t.n}</b><small>${fmt(t.p)} للوردة · ${cname(id,c)}</small>
+ const groups={};Object.entries(FL).forEach(([id,t])=>(groups[t.grp]=groups[t.grp]||[]).push([id,t]));
+ $('#pal').innerHTML=Object.entries(groups).map(([g,list])=>`<div class="grp-h">${g}</div><div class="pal">${list.map(([id,t])=>{const c=S.pick[id]||t.cs[0][0],n=S.stems.filter(s=>s.t===id).length;
+  return `<div class="fcard${n?' has':''}" data-t="${id}"><div class="ph"><img src="${A(imgOf(id,c))}" alt="${t.n} ${cname(id,c)}" loading="lazy"${id==='gyps'&&c==='white'?' style="filter:grayscale(1) brightness(1.35)"':''}></div><b>${t.n}</b><small>${fmt(t.p)} للوردة · ${cname(id,c)}</small>
   ${t.cs.length>1?`<div class="sw" role="radiogroup" aria-label="لون ${t.n}">${t.cs.map(([k,nm,h])=>`<label title="${nm}"><input type="radio" name="c-${id}" value="${k}"${k===c?' checked':''} aria-label="${nm}"><span style="background:${h}"></span></label>`).join('')}</div>`:''}
-  <div class="qty"><button type="button" data-a="dec" aria-label="شيل ${t.n}">−</button><output>${num(n)}</output><button type="button" data-a="inc" aria-label="ضيف ${t.n}">+</button></div></div>`}).join('');
+  <div class="qty"><button type="button" data-a="dec" aria-label="شيل ${t.n}">−</button><output>${num(n)}</output><button type="button" data-a="inc" aria-label="ضيف ${t.n}">+</button></div></div>`}).join('')}</div>`).join('');
 }
+const wsIcon=k=>`<svg viewBox="0 0 60 50" width="70" aria-hidden="true">${k==='korean'?'<path d="M30 46 8 10q8-6 16 2zM30 46 52 10q-8-6-16 2z" fill="#f4f1ec" stroke="#bbb" stroke-width=".6"/><path d="M30 46 16 6q8-4 14 4zM30 46 44 6q-8-4-14 4z" fill="#f3c9cf" stroke="#c99" stroke-width=".6"/>':k==='kraft'?'<path d="M10 12 30 46 50 12q-20 8-40 0z" fill="#c49a6c" stroke="#8a6a44" stroke-width=".6"/><path d="M24 38h12" stroke="#5a4428" stroke-width="1.4"/>':'<path d="M10 12 30 46 50 12q-20 8-40 0z" fill="#f3c9cf" stroke="#c99" stroke-width=".6"/>'}<circle cx="24" cy="14" r="5" fill="#c8203f"/><circle cx="34" cy="12" r="5" fill="#ee7f86"/><circle cx="30" cy="18" r="5" fill="#d0145e"/></svg>`;
 function renderStatic(){
- $('#presets').innerHTML=['love','peony','white','sun'].map(k=>`<button class="chip" type="button" data-p="${k}">${PRESETS[k].n}</button>`).join('');
- $('#occList').innerHTML=OCC.map(([n,img,bg])=>`<a href="#best"><span style="background:${bg}"><img src="img/${img}.webp" alt="" loading="lazy"></span>${n}</a>`).join('');
- opts('#styleOpts','style',STYLES,S.style);opts('#mixOpts','mix',MIXES,S.mix);
- $('#wrapSw').innerHTML=WRAPS.map(([k,n,,p,sw])=>`<label title="${n}"><input type="radio" name="wrap" value="${k}"${k===S.wrap?' checked':''} aria-label="${n}"><span style="background:${sw} url(img/${k==='kraft'?'paper_kraft':'paper_white'}.jpg) center/cover;background-blend-mode:multiply"></span></label>`).join('');
+ $('#presets').innerHTML=['love','blush','sunny','joy'].map(k=>`<button class="chip" type="button" data-p="${k}">${PRESETS[k].n}</button>`).join('');
+ $('#occList').innerHTML=OCC.map(([n,img,bg])=>`<a href="#best"><span style="background:${bg}"><img src="${A(img)}" alt="" loading="lazy"></span>${n}</a>`).join('');
+ opts('#wrapStyleOpts','ws',WRAPSTYLE,S.ws,o=>`<div class="th">${wsIcon(o[0])}</div><b>${o[1]}</b><small>${o[2]}</small>`);
+ $('#wrapSw').innerHTML=PAPER.map(([k,n,h])=>`<label title="${n}"><input type="radio" name="paper" value="${k}"${k===S.paper?' checked':''} aria-label="${n}"><span style="background:${h}"></span></label>`).join('');
+ $('#wrap2Sw').innerHTML=PAPER.map(([k,n,h])=>`<label title="${n}"><input type="radio" name="paper2" value="${k}"${k===S.paper2?' checked':''} aria-label="${n}"><span style="background:${h}"></span></label>`).join('');
  $('#ribSw').innerHTML=RIBS.map(([k,n,h])=>`<label title="${n}"><input type="radio" name="rib" value="${k}"${k===S.rib?' checked':''} aria-label="${n}"><span style="background:${h}"></span></label>`).join('');
- opts('#cardOpts','cardd',CARDS.map(c=>[c.id,c.n,c.p?'+'+fmt(c.p):'مجاني',c]),S.card.d,o=>{const c=o[3];return `<div class="cardth" style="background:${c.bg}${c.tex?` url(img/${c.tex}.jpg) center/cover`:''};${c.id!=='kraft'&&c.tex?'background-blend-mode:multiply;':''}border:2px solid ${c.bd}">${c.deco?`<img src="img/${c.deco}.webp" alt="" style="position:absolute;width:40%;top:-12%;left:-10%">`:''}<span style="position:absolute;inset:0;display:grid;place-items:center;color:${c.ink};font:22px 'Aref Ruqaa',serif">مع حبي</span></div><b>${o[1]}</b><small>${o[2]}</small>`});
+ opts('#styleOpts','style',STYLES,S.style);opts('#mixOpts','mix',MIXES,S.mix);
+ opts('#cardOpts','cardd',CARDS.map(c=>[c.id,c.n,c.p?'+'+fmt(c.p):'مجاني',c]),S.card.d,o=>{const c=o[3];return `<div class="th">${c.img?`<img src="${A(c.img)}" alt="">`:`<div style="width:78%;aspect-ratio:7/5;background:${c.bg};border:2px solid ${c.bd};border-radius:4px;position:relative;overflow:hidden">${c.deco?`<img src="${A(c.deco)}" alt="" style="position:absolute;width:44%;top:-14%;left:-12%">`:''}</div>`}</div><b>${o[1]}</b><small>${o[2]}</small>`});
  opts('#fontOpts','font',FONTS,S.card.f,o=>`<b style="font-family:${o[3]};font-size:22px;font-weight:400">${o[1]}</b><small>${o[2]}</small>`);
  $('#sugg').innerHTML=SUGG.map(([k])=>`<button class="chip" type="button" data-s="${k}">${k}</button>`).join('');
  $('#dArea').innerHTML=AREAS.map(([n,f],i)=>`<option value="${i}">${n} — توصيل ${fmt(f)}</option>`).join('');
@@ -643,20 +605,27 @@ function renderStatic(){
  $('#cTo').value=S.card.to;$('#cMsg').value=S.card.msg;$('#cFrom').value=S.card.from;$('#cAnon').checked=S.card.anon;$('#cHide').checked=S.card.hide;$('#cFrom').disabled=S.card.anon;
  wrapLbl();
 }
-function wrapLbl(){const w=WRAPS.find(x=>x[0]===S.wrap);$('#wrapName').textContent=w[1]+(w[3]?' · +'+fmt(w[3]):' · مجاني')}
+function wrapLbl(){const p=PAPER.find(x=>x[0]===S.paper);$('#wrapName').textContent=S.ws==='kraft'?'ورق كرافت · مجاني':p[1]+' · +'+fmt(p[3])}
+const presetState=k=>{const p=PRESETS[k];let i=5000+Object.keys(PRESETS).indexOf(k)*100;return {stems:p.stems.map(([t,c])=>({t,c,s:i++})),seed:3,style:'round',mix:'bal',ws:p.ws,paper:p.paper,paper2:p.paper2,rib:p.rib,card:{d:'tagb',f:'ruq',to:''}}};
+const wrapPrice=st=>st.ws==='kraft'?0:(PAPER.find(p=>p[0]===st.paper)||PAPER[0])[3];
+const presetPrice=k=>{const st=presetState(k);return st.stems.reduce((a,s)=>a+FL[s.t].p,0)+wrapPrice(st)};
 function renderProducts(){
- $('#prodGrid').innerHTML=Object.entries(PRESETS).map(([k,p])=>`<article class="prod"><div class="pimg">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img data-k="${k}" alt="بوكيه ${p.n}"></div><h3>${p.n}</h3><p>${p.d}</p><div class="prow"><strong>${fmt(presetPrice(k))}</strong><span style="display:flex;gap:6px"><button class="mini" type="button" data-edit="${k}">عدّل عليه</button><button class="mini pri" type="button" data-add="${k}">أضف</button></span></div></article>`).join('');
+ const pre=Object.entries(PRESETS).map(([k,p])=>`<article class="prod"><div class="pimg">${p.tag?`<span class="ptag">${p.tag}</span>`:''}<div class="bq still" data-k="${k}"></div></div><h3>${p.n}</h3><p>${p.d}</p><div class="prow"><strong>${fmt(presetPrice(k))}</strong><span style="display:flex;gap:6px"><button class="mini" type="button" data-edit="${k}">عدّل عليه</button><button class="mini pri" type="button" data-add="${p.n}">أضف</button></span></div></article>`);
+ const ready=READY.map(([k,n,d,pr,img])=>`<article class="prod"><div class="pimg"><img src="${A(img)}" alt="${n}" loading="lazy"></div><h3>${n}</h3><p>${d}</p><div class="prow"><strong>${fmt(pr)}</strong><button class="mini pri" type="button" data-add="${n}">أضف</button></div></article>`);
+ const out=[];pre.forEach((x,i)=>{out.push(x);if(ready[i])out.push(ready[i])});
+ $('#prodGrid').innerHTML=out.concat(ready.slice(pre.length)).join('');
+ document.querySelectorAll('#prodGrid .bq[data-k]').forEach(el=>renderBouquet(el,presetState(el.dataset.k)));
 }
 const sizeLabel=n=>n<3?'أقل من الحد الأدنى':n<=11?'صغير':n<=24?'متوسط':n<=40?'كبير':'فاخر';
-const prices=()=>{const st=S.stems.reduce((a,s)=>a+FL[s.t].p,0),wr=WRAPS.find(w=>w[0]===S.wrap)[3],cd=CARDS.find(c=>c.id===S.card.d).p,ar=AREAS[S.del.area][1],sl=SLOTS.find(s=>s[0]===S.del.slot)[2];return {st,wr,cd,ar,sl,tot:st+wr+cd+ar+sl}};
+const prices=()=>{const st=S.stems.reduce((a,s)=>a+FL[s.t].p,0),wr=wrapPrice(S),cd=CARDS.find(c=>c.id===S.card.d).p,ar=AREAS[S.del.area][1],sl=SLOTS.find(s=>s[0]===S.del.slot)[2];return {st,wr,cd,ar,sl,tot:st+wr+cd+ar+sl}};
 function renderInfo(){
  const n=S.stems.length;
  $('#countBadge').innerHTML=`<b>${num(n)}</b> وردة · ${sizeLabel(n)}`;
  $('#undo').disabled=!hist.length;$('#clear').disabled=!n;
  const foc=S.stems.filter(s=>FL[s.t].k==='f'),cols=new Set(foc.map(s=>s.t+s.c)),fill=S.stems.some(s=>FL[s.t].k!=='f');
- $('#hint').innerHTML=!n?'اختار بوكيه جاهز من فوق تبدأ منه، أو ضيف الورد واحدة واحدة.':n<3?`ضيف <b>${num(3-n)}</b> كمان عشان توصل للحد الأدنى.`:!fill?'نصيحة: ضيف <b>جبسوفيليا</b> أو <b>أوكالبتوس</b> عشان البوكيه يبان أملى وأنعم.':cols.size>4?'ألوان كتير؟ جرّب تثبت على <b>لونين أو تلاتة</b> عشان الشكل يبقى أشيك.':n>=60?'وصلت للحد الأقصى (٦٠ وردة).':'شكله حلو! اسحبه بإيدك وشوفه من كل ناحية، أو جرّب <b>رتّب تاني</b>.';
+ $('#hint').innerHTML=!n?'اختار بوكيه جاهز من فوق تبدأ منه، أو ضيف الورد واحدة واحدة.':n<3?`ضيف <b>${num(3-n)}</b> كمان عشان توصل للحد الأدنى.`:!fill?'نصيحة: ضيف <b>جبسوفيليا</b> أو <b>أوكالبتوس</b> عشان البوكيه يبان أملى وأنعم.':cols.size>4?'ألوان كتير؟ جرّب تثبت على <b>لونين أو تلاتة</b> عشان الشكل يبقى أشيك.':n>=60?'وصلت للحد الأقصى (٦٠ وردة).':'شكله حلو! جرّب <b>رتّب تاني</b> أو غيّر التغليف.';
  const p=prices(),counts={};S.stems.forEach(s=>{const k=FL[s.t].n;counts[k]=(counts[k]||0)+1});
- const rows=[[`الورد (${Object.entries(counts).map(([k,v])=>num(v)+' '+k).join('، ')||'—'})`,p.st],['ورق التغليف',p.wr],['الكارت',p.cd],['التوصيل — '+AREAS[S.del.area][0],p.ar]];
+ const rows=[[`الورد (${Object.entries(counts).map(([k,v])=>num(v)+' '+k).join('، ')||'—'})`,p.st],['التغليف',p.wr],['الكارت',p.cd],['التوصيل — '+AREAS[S.del.area][0],p.ar]];
  if(p.sl)rows.push(['فترة منتصف الليل',p.sl]);
  $('#sumList').innerHTML=rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b?fmt(b):'مجاني'}</dd>`).join('');
  $('#total').textContent=fmt(p.tot);$('#order').disabled=n<3;
@@ -665,62 +634,56 @@ function renderInfo(){
  $('#cartN').textContent=num(S.cart);
 }
 function renderSel(){
- const sb=$('#selbar');
- if(sel>=0&&S.stems[sel]){const s=S.stems[sel],t=FL[s.t];sb.classList.add('on');$('#selImg').src='img/'+imgOf(s.t,s.c)+'.webp';$('#selName').textContent=t.n+' '+cname(s.t,s.c);
+ const sb=$('#selbar');const s=S.stems.find(x=>x.s===sel);
+ if(s){const t=FL[s.t];sb.classList.add('on');$('#selImg').src=A(imgOf(s.t,s.c));$('#selName').textContent=t.n+' '+cname(s.t,s.c);
   $('#selSw').innerHTML=t.cs.length>1?t.cs.map(([k,nm,h])=>`<label title="${nm}"><input type="radio" name="selc" value="${k}"${k===s.c?' checked':''} aria-label="${nm}"><span style="background:${h}"></span></label>`).join(''):''}
- else{sb.classList.remove('on');sel=-1;selId=-1}
+ else{sb.classList.remove('on');sel=-1}
 }
 function renderCard(){
- const c=CARDS.find(x=>x.id===S.card.d),f=FONTS.find(x=>x[0]===S.card.f)[3],p=$('#cardPrev');
- p.style.background=c.bg+(c.tex?` url(img/${c.tex}.jpg) center/cover`:'');p.style.backgroundBlendMode=c.tex&&c.id!=='kraft'?'multiply':'normal';
- p.style.color=c.ink;p.style.border=`2px solid ${c.bd}`;p.style.fontFamily=f;
- p.querySelectorAll('.deco').forEach(x=>x.remove());
- if(c.deco)p.insertAdjacentHTML('beforeend',`<img class="deco" src="img/${c.deco}.webp" alt="" style="width:120px;top:-30px;left:-30px">`);
- if(c.id==='classic'||c.id==='noir')p.insertAdjacentHTML('beforeend',`<span class="deco" style="inset:9px;border:1px solid ${c.bd}"></span>`);
- $('#cpTo').textContent=S.card.to?'إلى '+S.card.to:'';
- $('#cpMsg').textContent=S.card.msg||'اكتب رسالتك هنا…';
- $('#cpFrom').textContent=S.card.anon?'من شخص بيحبك':(S.card.from?'من '+S.card.from:'');
- $('#cCount').textContent=num((S.card.msg||'').length)+' / ٢٠٠ حرف';
+ const c=CARDS.find(x=>x.id===S.card.d),f=FONTS.find(x=>x[0]===S.card.f)[3];
+ const to=S.card.to?'إلى '+S.card.to:'',from=S.card.anon?'من شخص بيحبك':(S.card.from?'من '+S.card.from:''),msg=S.card.msg||'اكتب رسالتك هنا…';
+ if(c.img){const b=c.box;$('#cardPrev').innerHTML=`<div class="tagbig" style="${c.img==='tag-kraft'?'width:min(42%,150px)':''}"><img src="${A(c.img)}" alt=""><div class="tx" style="left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%;transform:rotate(${b.r}deg);color:${c.ink};font-family:${f};font-size:${c.img==='tag-kraft'?11:13}px"><b>${esc(to)}</b><span>${esc(msg)}</span><b>${esc(from)}</b></div></div>`}
+ else $('#cardPrev').innerHTML=`<div class="cardbox" style="background:${c.bg};color:${c.ink};border:2px solid ${c.bd};font-family:${f}">${c.deco?`<img src="${A(c.deco)}" alt="" style="position:absolute;width:110px;top:-28px;left:-28px">`:''}${c.id==='classic'?`<span style="position:absolute;inset:9px;border:1px solid ${c.bd}"></span>`:''}<div class="to" style="position:relative">${esc(to)}</div><div class="msg" style="position:relative">${esc(msg)}</div><div class="from" style="position:relative">${esc(from)}</div></div>`;
+ $('#cCount').textContent=num((S.card.msg||'').length)+' / ١٦٠ حرف';
 }
 function renderTabs(){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+S.tab))}
 let snapT;
-function update3D(){if(glOK&&texReady&&BQ){BQ.sync(S,false);clearTimeout(snapT);snapT=setTimeout(()=>{$('#snapImg').src=snap(S,480,600,'#f4ece6')},800)}}
-function all(){renderPal();renderInfo();renderCard();renderTabs();renderSel();update3D()}
-function stemsChanged(){sel=-1;selId=-1;renderPal();renderInfo();renderSel();update3D()}
+function draw(anim){renderBouquet($('#bq'),S,{sel,anim});clearTimeout(snapT);snapT=setTimeout(()=>{const sn=$('#snap');sn.innerHTML='<div class="bq still"></div>';renderBouquet(sn.firstChild,S)},500)}
+function all(){renderPal();renderInfo();renderCard();renderTabs();renderSel();draw()}
+function stemsChanged(anim){sel=-1;renderPal();renderInfo();renderSel();draw(anim)}
 
 /* ================= events ================= */
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)};
-function loadPreset(k,scroll){const p=PRESETS[k];push();S.stems=p.stems.map(([t,c])=>mk(t,c));S.wrap=p.wrap;S.rib=p.rib;S.seed=3;
- document.querySelector(`[name=wrap][value=${S.wrap}]`).checked=true;document.querySelector(`[name=rib][value=${S.rib}]`).checked=true;wrapLbl();
- stemsChanged();if(scroll)$('#builder').scrollIntoView();toast('اتحمّل "'+p.n+'"، عدّل عليه زي ما تحب.')}
-$('#pal').addEventListener('change',e=>{const f=e.target.closest('.fl');if(!f)return;S.pick[f.dataset.t]=e.target.value;renderPal()});
+function setRadio(name,v){const r=document.querySelector(`[name=${name}][value="${v}"]`);if(r)r.checked=true}
+function loadPreset(k,scroll){const p=PRESETS[k];push();S.stems=p.stems.map(([t,c])=>mk(t,c));Object.assign(S,{ws:p.ws,paper:p.paper,paper2:p.paper2,rib:p.rib,seed:3});
+ ['ws','paper','paper2','rib'].forEach(n=>setRadio(n,S[n]));wrapLbl();
+ stemsChanged(true);if(scroll)$('#builder').scrollIntoView();toast('اتحمّل "'+p.n+'"، عدّل عليه زي ما تحب.')}
+$('#pal').addEventListener('change',e=>{const f=e.target.closest('.fcard');if(!f)return;S.pick[f.dataset.t]=e.target.value;renderPal()});
 $('#pal').addEventListener('click',e=>{
- const b=e.target.closest('button[data-a]');if(!b)return;const t=b.closest('.fl').dataset.t,c=S.pick[t]||FL[t].cs[0][0];
+ const b=e.target.closest('button[data-a]');if(!b)return;const t=b.closest('.fcard').dataset.t,c=S.pick[t]||FL[t].cs[0][0];
  if(b.dataset.a==='inc'){if(S.stems.length>=60){toast('الحد الأقصى ٦٠ وردة');return}push();S.stems.push(mk(t,c))}
  else{let i=-1;for(let k=S.stems.length-1;k>=0;k--)if(S.stems[k].t===t&&S.stems[k].c===c){i=k;break}
   if(i<0)for(let k=S.stems.length-1;k>=0;k--)if(S.stems[k].t===t){i=k;break}
   if(i<0)return;push();S.stems.splice(i,1)}
- stemsChanged();
+ stemsChanged(true);
 });
-$('#selSw').addEventListener('change',e=>{if(sel<0)return;push();const keep=S.stems[sel];keep.c=e.target.value;renderPal();renderInfo();update3D();sel=S.stems.indexOf(keep);selId=keep.s;renderSel()});
-$('#selDel').addEventListener('click',()=>{if(sel<0)return;push();S.stems.splice(sel,1);stemsChanged()});
-$('#selX').addEventListener('click',()=>{sel=-1;renderSel()});
+$('#bq').addEventListener('click',e=>{const im=e.target.closest('img.fl');sel=im&&im.dataset.s?+im.dataset.s:-1;renderSel();draw()});
+$('#selSw').addEventListener('change',e=>{const s=S.stems.find(x=>x.s===sel);if(!s)return;push();s.c=e.target.value;renderPal();renderInfo();renderSel();draw()});
+$('#selDel').addEventListener('click',()=>{const i=S.stems.findIndex(x=>x.s===sel);if(i<0)return;push();S.stems.splice(i,1);stemsChanged()});
+$('#selX').addEventListener('click',()=>{sel=-1;renderSel();draw()});
 $('#undo').addEventListener('click',()=>{if(!hist.length)return;S.stems=JSON.parse(hist.pop());stemsChanged()});
 $('#clear').addEventListener('click',()=>{push();S.stems=[];stemsChanged()});
-$('#shuffle').addEventListener('click',()=>{S.seed=(S.seed+1)%97;update3D()});
+$('#shuffle').addEventListener('click',()=>{S.seed=(S.seed+1)%97;draw()});
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)loadPreset(b.dataset.p)});
 $('#prodGrid').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),ad=e.target.closest('[data-add]');
- if(ed)loadPreset(ed.dataset.edit,true);if(ad){S.cart++;renderInfo();toast('"'+PRESETS[ad.dataset.add].n+'" اتضاف للسلة.')}});
+ if(ed)loadPreset(ed.dataset.edit,true);if(ad){S.cart++;renderInfo();toast('"'+ad.dataset.add+'" اتضاف للسلة.')}});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;renderTabs()});
 $('#tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const ids=['flowers','style','card','deliver'];let i=ids.indexOf(S.tab);i=(i+(e.key==='ArrowLeft'?1:-1)+4)%4;S.tab=ids[i];renderTabs();$(`#tabs [data-tab="${S.tab}"]`).focus()});
 document.addEventListener('change',e=>{
  const n=e.target.name,v=e.target.value,id=e.target.id;
- if(n==='style'){S.style=v;update3D()}
- else if(n==='mix'){S.mix=v;update3D()}
- else if(n==='wrap'){S.wrap=v;wrapLbl();renderInfo();update3D()}
- else if(n==='rib'){S.rib=v;update3D()}
- else if(n==='cardd'){S.card.d=v;renderCard();renderInfo();update3D()}
- else if(n==='font'){S.card.f=v;renderCard();update3D()}
+ if(['ws','paper','paper2','rib','style','mix'].includes(n)){S[n]=v;wrapLbl();renderInfo();draw()}
+ else if(n==='cardd'){S.card.d=v;renderCard();renderInfo();draw()}
+ else if(n==='font'){S.card.f=v;renderCard();draw()}
  else if(n==='slot'){S.del.slot=v;renderInfo()}
  else if(id==='dArea'){S.del.area=+v;renderInfo()}
  else if(id==='dDate'){S.del.date=v||today();renderInfo()}
@@ -728,9 +691,8 @@ document.addEventListener('change',e=>{
  else if(id==='cAnon'){S.card.anon=e.target.checked;$('#cFrom').disabled=S.card.anon;renderCard()}
  else if(id==='cHide')S.card.hide=e.target.checked;
 });
-let cT;
 document.addEventListener('input',e=>{const id=e.target.id;
- if(id==='cTo'){S.card.to=e.target.value;renderCard();clearTimeout(cT);cT=setTimeout(update3D,300)}
+ if(id==='cTo'){S.card.to=e.target.value;renderCard();draw()}
  else if(id==='cMsg'){S.card.msg=e.target.value;renderCard()}
  else if(id==='cFrom'){S.card.from=e.target.value;renderCard()}});
 $('#sugg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.card.msg=SUGG.find(s=>s[0]===b.dataset.s)[1];$('#cMsg').value=S.card.msg;renderCard()});
@@ -740,19 +702,9 @@ $('#acct').addEventListener('click',()=>toast('مش لازم حساب: هتطل�
 
 /* ================= boot ================= */
 function start(d){
- if(d&&Array.isArray(d.stems)&&d.stems.length&&d.stems.every(s=>FL[s.t])){S=Object.assign(S,d);uid=Math.max(1,...S.stems.map(s=>s.s+1))}
- else{S.stems=PRESETS.spring.stems.map(([t,c])=>mk(t,c));S.wrap=PRESETS.spring.wrap;S.rib=PRESETS.spring.rib}
+ if(d&&Array.isArray(d.stems)&&d.stems.length&&d.stems.every(s=>FL[s.t])&&d.ws){S=Object.assign(S,d);uid=Math.max(1,...S.stems.map(s=>s.s+1))}
+ else{const p=PRESETS.blush;S.stems=p.stems.map(([t,c])=>mk(t,c));Object.assign(S,{ws:p.ws,paper:p.paper,paper2:p.paper2,rib:p.rib})}
  renderStatic();renderProducts();all();
- const noGL=()=>{$('#loading').innerHTML='<div>المتصفح ده مش بيدعم العرض ثلاثي الأبعاد.</div>'};
- if(!glOK)return noGL();
- initGL();if(!glOK)return noGL();
- loadAll(async()=>{
-  try{await document.fonts.ready}catch(e){}
-  BQ.sync(S,true);$('#loading').classList.add('off');
-  $('#heroImg').src=snap(presetState('peony'),720,900,null);
-  document.querySelectorAll('#prodGrid img[data-k]').forEach(im=>{im.src=snap(presetState(im.dataset.k),480,600,'#f4ece6')});
-  $('#snapImg').src=snap(S,480,600,'#f4ece6');
- });
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
