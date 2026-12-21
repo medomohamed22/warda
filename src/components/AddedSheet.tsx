@@ -16,6 +16,11 @@ export default function AddedSheet({ lang, open, onClose, name, image }: { lang:
     if (!d) return;
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
+    // Next.js keeps the previous page mounted (hidden) after navigating; a modal left open there
+    // would make the new page inert, so close it whenever this page is hidden or unmounted.
+    return () => {
+      if (d.open) d.close();
+    };
   }, [open]);
   return (
     <dialog
@@ -41,7 +46,7 @@ export default function AddedSheet({ lang, open, onClose, name, image }: { lang:
           <button type="button" onClick={onClose} className="min-h-12 rounded-full border border-line font-semibold">
             {t.keepShopping}
           </button>
-          <Link href={`/${lang}/cart`} className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary font-bold text-white">
+          <Link href={`/${lang}/cart`} onClick={onClose} className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary font-bold text-white">
             {t.viewCart}
           </Link>
         </div>
