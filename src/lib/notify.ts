@@ -14,12 +14,6 @@ const egp = (n: number) => `${n.toLocaleString("ar-EG")} ج.م`;
 
 /** Emails the shop owner about a new order through Resend. Never throws: a failed email must not fail the order. */
 export async function notifyNewOrder(order: OrderResult, payload: unknown, siteUrl: string): Promise<void> {
-  const key = process.env.RESEND_API_KEY;
-  const to = process.env.ORDER_NOTIFY_EMAIL;
-  if (!key || !to) {
-    console.warn("order email skipped: RESEND_API_KEY or ORDER_NOTIFY_EMAIL is not set");
-    return;
-  }
   try {
     const p = (payload ?? {}) as Payload;
     const [products, { sizes }, { areas, slots }] = await Promise.all([getProducts(), getOptions(), getDelivery()]);
@@ -54,19 +48,38 @@ ${flags.length ? row("تنبيه", esc(flags.join(" · "))) : ""}
 <a href="${esc(siteUrl)}/admin" style="display:inline-block;background:#9e2a4a;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">افتح الطلب في لوحة التحكم</a>
 </div>`;
 
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: process.env.ORDER_EMAIL_FROM ?? "Warda <onboarding@resend.dev>",
-        to: [to],
-        subject: `طلب جديد ${order.order_no} — ${egp(order.total)}`,
-        html,
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) console.error("order email failed", res.status, await res.text());
+    await sendOwnerEmail(`طلب جديد ${order.order_no} — ${egp(order.total)}`, html);
   } catch (e) {
     console.error("order email failed", e);
   }
+}
+
+/** Tells the owner a customer uploaded an InstaPay transfer screenshot. Never throws. */
+export async function notifyPaymentProof(orderNo: string, total: number, siteUrl: string): Promise<void> {
+  try {
+    const html = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:520px;margin:auto;color:#2a1e22">
+<h2 style="color:#9e2a4a;margin:0 0 4px">إيصال تحويل جديد ${esc(orderNo)}</h2>
+<p style="margin:0 0 16px">العميل رفع صورة تحويل InstaPay بمبلغ <b>${egp(total)}</b>. راجعها مع تطبيق البنك قبل تأكيد الدفع.</p>
+<a href="${esc(siteUrl)}/admin" style="display:inline-block;background:#9e2a4a;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700">راجع الإيصال في لوحة التحكم</a>
+</div>`;
+    await sendOwnerEmail(`إيصال تحويل ${orderNo} — ${egp(total)}`, html);
+  } catch (e) {
+    console.error("order email failed", e);
+  }
+}
+
+async function sendOwnerEmail(subject: string, html: string): Promise<void> {
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.ORDER_NOTIFY_EMAIL;
+  if (!key || !to) {
+    console.warn("order email skipped: RESEND_API_KEY or ORDER_NOTIFY_EMAIL is not set");
+    return;
+  }
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.ORDER_EMAIL_FROM ?? "Warda <onboarding@resend.dev>", to: [to], subject, html }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) console.error("order email failed", res.status, await res.text());
 }

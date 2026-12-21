@@ -35,6 +35,8 @@ export type Order = {
   delivery_fee: number;
   total: number;
   admin_note: string | null;
+  payment_proof: string | null;
+  payment_proof_at: string | null;
   lang: string;
   created_at: string;
   area: { name_ar: string; city_ar: string } | null;
@@ -55,7 +57,7 @@ const FILTERS = [
 type Filter = (typeof FILTERS)[number]["id"];
 
 const SELECT =
-  "id,order_no,status,recipient_name,recipient_phone,recipient_is_sender,sender_name,sender_phone,address,unknown_address,surprise,delivery_date,payment_method,payment_status,subtotal,delivery_fee,total,admin_note,lang,created_at,area:delivery_areas(name_ar,city_ar),slot:delivery_slots(label_ar),order_items(id,kind,name_ar,size_slug,details,card,addons,qty,unit_price)";
+  "id,order_no,status,recipient_name,recipient_phone,recipient_is_sender,sender_name,sender_phone,address,unknown_address,surprise,delivery_date,payment_method,payment_status,payment_proof,payment_proof_at,subtotal,delivery_fee,total,admin_note,lang,created_at,area:delivery_areas(name_ar,city_ar),slot:delivery_slots(label_ar),order_items(id,kind,name_ar,size_slug,details,card,addons,qty,unit_price)";
 
 function addDays(iso: string, n: number) {
   const d = new Date(`${iso}T00:00:00Z`);
@@ -191,9 +193,12 @@ export default function Orders() {
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-bold" dir="ltr">{o.order_no}</span>
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[o.status]}`}>{STATUS_LABEL[o.status]}</span>
-                  {o.payment_method !== "cod" && o.payment_status === "pending" && o.status !== "cancelled" && (
-                    <span className="rounded-full border border-amber-300 px-2.5 py-0.5 text-xs font-semibold text-amber-800">مستني الدفع</span>
-                  )}
+                  {o.payment_method !== "cod" && o.payment_status === "pending" && o.status !== "cancelled" &&
+                    (o.payment_proof ? (
+                      <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-bold text-sky-900">إيصال للمراجعة</span>
+                    ) : (
+                      <span className="rounded-full border border-amber-300 px-2.5 py-0.5 text-xs font-semibold text-amber-800">مستني الدفع</span>
+                    ))}
                 </span>
                 <span className="font-bold">{egp(o.total)}</span>
                 <span className="text-sm text-mute">

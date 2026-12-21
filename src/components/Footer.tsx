@@ -15,6 +15,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <b className="font-medium text-white">{t.footer.shop}</b>
           <Link href={`/${lang}/shop`} className="hover:text-white">{t.nav.shop}</Link>
           <Link href={`/${lang}/occasion/love`} className="hover:text-white">{t.hero.cta2}</Link>
+          <Link href={`/${lang}/pay`} className="hover:text-white">{t.pay.pageTitle}</Link>
         </div>
         <div className="flex flex-col gap-2">
           <b className="font-medium text-white">{t.footer.help}</b>

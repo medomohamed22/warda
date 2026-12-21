@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { money, num, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
+import type { PaymentInfo } from "@/lib/catalog";
+import PayBox from "./PayBox";
 
-type Saved = { order_no: string; total: number; payment: string };
+type Saved = { order_no: string; total: number; payment: string; phone?: string };
 const read = () => {
   try {
     return sessionStorage.getItem("warda-last-order") ?? "";
@@ -15,7 +17,7 @@ const read = () => {
 };
 const noop = () => () => {};
 
-export default function OrderPlaced({ lang }: { lang: Lang }) {
+export default function OrderPlaced({ lang, info }: { lang: Lang; info: PaymentInfo }) {
   const t = getDict(lang).done;
   const raw = useSyncExternalStore(noop, read, () => null);
   if (raw === null) return <div className="min-h-[60vh]" />;
@@ -46,7 +48,11 @@ export default function OrderPlaced({ lang }: { lang: Lang }) {
         </p>
       )}
       <p className="mt-4 leading-7">{t.text}</p>
-      {mine.payment === "instapay" && <p className="mt-1 leading-7 text-primary">{t.pay}</p>}
+      {mine.payment === "instapay" && mine.phone && (
+        <div className="mt-6">
+          <PayBox lang={lang} orderNo={mine.order_no} phone={mine.phone} total={mine.total} info={info} />
+        </div>
+      )}
       <ol className="mt-8 space-y-0 text-start">
         {t.steps.map((s, i) => (
           <li key={s} className="relative flex gap-4 pb-5 last:pb-0">

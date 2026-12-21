@@ -102,7 +102,7 @@ function Form({ lang, areas, slots, items }: Props & { items: CartItem[] }) {
         return;
       }
       try {
-        sessionStorage.setItem("warda-last-order", JSON.stringify({ ...res.order, payment: payload.payment }));
+        sessionStorage.setItem("warda-last-order", JSON.stringify({ ...res.order, payment: payload.payment, phone: payload.sender.phone }));
       } catch {}
       cart.clear();
       router.push(`/${lang}/order-placed`);

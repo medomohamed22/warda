@@ -9,7 +9,7 @@ type Flower = { slug: string; name_ar: string; price_per_stem: number; is_active
 type Addon = { slug: string; name_ar: string; price: number; is_active: boolean };
 type Area = { id: number; name_ar: string; city_ar: string; fee: number; is_active: boolean };
 type Slot = { slug: string; label_ar: string; extra_fee: number };
-type Data = { flowers: Flower[]; addons: Addon[]; areas: Area[]; slots: Slot[] };
+type Data = { flowers: Flower[]; addons: Addon[]; areas: Area[]; slots: Slot[]; shop: Record<string, string> };
 
 export default function Settings() {
   const { publish } = useAdmin();
@@ -23,12 +23,14 @@ export default function Settings() {
       db.from("addons").select("slug,name_ar,price,is_active").order("sort"),
       db.from("delivery_areas").select("id,name_ar,city_ar,fee,is_active").order("sort"),
       db.from("delivery_slots").select("slug,label_ar,extra_fee").order("sort"),
-    ]).then(([f, a, ar, s]) =>
+      db.from("shop_settings").select("key,value"),
+    ]).then(([f, a, ar, s, sh]) =>
       setD({
         flowers: ((f.data as Flower[]) ?? []).map((x) => ({ ...x, flower_colors: [...x.flower_colors].sort((p, q) => p.sort - q.sort) })),
         addons: (a.data as Addon[]) ?? [],
         areas: (ar.data as Area[]) ?? [],
         slots: (s.data as Slot[]) ?? [],
+        shop: Object.fromEntries(((sh.data as { key: string; value: string }[]) ?? []).map((r) => [r.key, r.value])),
       }),
     );
   }, []);
@@ -48,8 +50,27 @@ export default function Settings() {
 
   const mapF = (slug: string, fn: (f: Flower) => Flower) => (x: Data) => ({ ...x, flowers: x.flowers.map((f) => (f.slug === slug ? fn(f) : f)) });
 
+  const SHOP_FIELDS = [
+    { key: "instapay_address", label: "عنوان InstaPay أو الرقم", hint: "زي name@instapay", ltr: true },
+    { key: "instapay_name", label: "اسم الحساب اللي هيظهر للعميل", hint: "", ltr: false },
+    { key: "instapay_link", label: "رابط الدفع (اختياري)", hint: "رابط ipn.eg من تطبيق InstaPay", ltr: true },
+  ];
+
   return (
     <div className="grid gap-6">
+      <Section title="بيانات الدفع بـ InstaPay" hint="دي البيانات اللي العميل بيحوّل عليها بعد ما يأكد الطلب.">
+        {SHOP_FIELDS.map((f) => (
+          <TextLine
+            key={f.key}
+            label={f.label}
+            hint={f.hint}
+            ltr={f.ltr}
+            value={d.shop[f.key] ?? ""}
+            onSave={(v) => save("shop_settings", "key", f.key, { value: v }, (x) => ({ ...x, shop: { ...x.shop, [f.key]: v } }))}
+          />
+        ))}
+      </Section>
+
       <Section title="الورد في «اعمل بوكيهك»" hint="سعر الوردة الواحدة، وإيه الألوان المتاحة دلوقتي. اللون اللي مش متاح بيختفي من الصفحة.">
         {d.flowers.map((f) => (
           <div key={f.slug} className={`rounded-2xl bg-white p-4 ${f.is_active ? "" : "opacity-60"}`}>
@@ -149,5 +170,21 @@ function Price({ value, suffix = "ج.م", min = 1, onSave }: { value: number; su
       />
       {suffix}
     </label>
+  );
+}
+
+function TextLine({ label, hint, ltr, value, onSave }: { label: string; hint: string; ltr: boolean; value: string; onSave: (v: string) => void }) {
+  const [v, setV] = useState(value);
+  const changed = v.trim() !== value;
+  return (
+    <div className="rounded-2xl bg-white p-3">
+      <label className="grid gap-1.5 text-sm font-semibold">
+        {label}
+        <span className="flex gap-2">
+          <input value={v} onChange={(e) => setV(e.target.value)} dir={ltr ? "ltr" : undefined} placeholder={hint} maxLength={200} className="h-10 min-w-0 flex-1 rounded-lg border border-line px-3 text-[15px] font-normal outline-none focus:border-primary" />
+          <button type="button" disabled={!changed} onClick={() => onSave(v.trim())} className="shrink-0 rounded-full bg-ink px-4 text-sm font-bold text-white disabled:opacity-30">حفظ</button>
+        </span>
+      </label>
+    </div>
   );
 }

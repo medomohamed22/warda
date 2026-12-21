@@ -151,3 +151,28 @@ export async function placeOrder(payload: unknown): Promise<{ ok: true; order: O
   return { ok: true, order: res.data as OrderResult };
 }
 export type OrderResult = { order_no: string; subtotal: number; delivery_fee: number; total: number; delivery_date: string; slot: string };
+
+export type PaymentInfo = { address: string; name: string; link: string };
+
+export async function getPaymentInfo(): Promise<PaymentInfo> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const rows = must<{ key: string; value: string }[]>(await db().from("shop_settings").select("key,value"));
+  const get = (k: string) => rows.find((r) => r.key === k)?.value ?? "";
+  return { address: get("instapay_address"), name: get("instapay_name"), link: get("instapay_link") };
+}
+
+/** Server-only: order lookup for the payment page (order number + checkout phone). */
+export async function paymentTarget(orderNo: string, phone: string) {
+  const res = await db().rpc("payment_target", { p_order_no: orderNo, p_phone: phone });
+  if (res.error) throw new Error(res.error.message);
+  return res.data as { order_no: string; total: number; payment_method: string; payment_status: string; status: string; has_proof: boolean } | null;
+}
+
+/** Server-only: links an uploaded transfer screenshot to its order. */
+export async function attachPaymentProof(orderNo: string, phone: string, path: string) {
+  const res = await db().rpc("attach_payment_proof", { p_order_no: orderNo, p_phone: phone, p_path: path });
+  if (res.error) return { ok: false as const, error: res.error.message };
+  return { ok: true as const, order: res.data as { order_no: string; total: number } };
+}

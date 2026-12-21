@@ -12,6 +12,16 @@ export default function OrderDetail({ order, names, onClose, onChange }: { order
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [note, setNote] = useState(order.admin_note ?? "");
+  const [proofUrl, setProofUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!order.payment_proof) return;
+    // The bucket is private: ask for a short-lived link only the admin session can get.
+    adminDb()
+      .storage.from("payment-proofs")
+      .createSignedUrl(order.payment_proof, 600)
+      .then(({ data }) => setProofUrl(data?.signedUrl ?? null));
+  }, [order.payment_proof]);
 
   useEffect(() => {
     const d = ref.current;
@@ -75,6 +85,23 @@ export default function OrderDetail({ order, names, onClose, onChange }: { order
 
           <Box title="الدفع">
             <p className="flex justify-between"><span>{PAYMENT_LABEL[order.payment_method] ?? order.payment_method}</span><b>{PAY_STATUS_LABEL[order.payment_status] ?? order.payment_status}</b></p>
+            {order.payment_method === "instapay" &&
+              (order.payment_proof ? (
+                <div className="mt-3">
+                  <p className="text-sm text-mute">صورة التحويل · اترفعت {order.payment_proof_at ? fmtTime(order.payment_proof_at) : ""}</p>
+                  {proofUrl ? (
+                    <a href={proofUrl} target="_blank" rel="noreferrer" className="mt-2 block">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- short-lived signed URL */}
+                      <img src={proofUrl} alt="صورة التحويل" className="max-h-80 w-full rounded-xl border border-line bg-tile object-contain" />
+                    </a>
+                  ) : (
+                    <p className="mt-2 rounded-xl bg-tile p-6 text-center text-sm text-mute">جاري تحميل الصورة…</p>
+                  )}
+                  <p className="mt-2 text-xs text-mute">قارن المبلغ ({egp(order.total)}) والتاريخ بتطبيق البنك قبل ما تأكد.</p>
+                </div>
+              ) : (
+                order.payment_status === "pending" && <p className="mt-2 rounded-xl bg-amber-50 p-2.5 text-sm text-amber-900">العميل لسه مارفعش صورة التحويل.</p>
+              ))}
             <div className="mt-3 flex gap-2">
               {order.payment_status !== "paid" && (
                 <button disabled={busy} onClick={() => save({ payment_status: "paid" })} className="min-h-10 flex-1 rounded-full bg-good px-4 text-sm font-bold text-white disabled:opacity-60">
