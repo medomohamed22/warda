@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import AddedSheet from "@/components/AddedSheet";
+import { cart } from "@/lib/cart";
 import type { Addon, CardDesign, Product, Size } from "@/lib/catalog";
 import { img, isPhoto, sizePrice } from "@/lib/format";
 import { money, num, tr, type Lang } from "@/i18n/config";
@@ -35,11 +37,43 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
   const [to, setTo] = useState("");
   const [from, setFrom] = useState("");
   const [addons, setAddons] = useState<string[]>([]);
+  const [added, setAdded] = useState(false);
 
   const sz = options.sizes.find((s) => s.slug === size) ?? options.sizes[0];
   const cd = options.cards.find((c) => c.slug === card);
   const total =
     sizePrice(p.base_price, sz?.multiplier ?? 1) + (cd?.price ?? 0) + options.addons.filter((a) => addons.includes(a.slug)).reduce((s, a) => s + a.price, 0);
+
+  const addToCart = () => {
+    const chosen = options.addons.filter((a) => addons.includes(a.slug));
+    const lines = (l: Lang) => {
+      const d = getDict(l).product;
+      return [
+        `${d.size}: ${tr(l, sz, "name")}`,
+        `${l === "ar" ? "الكارت" : "Card"}: ${cd ? tr(l, cd, "name") : ""}${to ? ` · ${d.to} ${to}` : ""}`,
+        ...(chosen.length ? [`${d.addons}: ${chosen.map((a) => tr(l, a, "name")).join(l === "ar" ? "، " : ", ")}`] : []),
+      ];
+    };
+    cart.add({
+      kind: "product",
+      slug: p.slug,
+      size: sz.slug,
+      card: { design: card, to, from, message: msg, anon: false },
+      addons,
+      qty: 1,
+      name_ar: p.name_ar,
+      name_en: p.name_en ?? p.name_ar,
+      image: p.image,
+      unit: total,
+      lines_ar: lines("ar"),
+      lines_en: lines("en"),
+    });
+    setAdded(true);
+    setMsg("");
+    setTo("");
+    setFrom("");
+    setAddons([]);
+  };
 
   const goTo = (i: number) => {
     setShot(i);
@@ -209,8 +243,8 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
             <small className="text-sm text-mute">{t.product.total}</small>
             <p className="text-2xl font-semibold">{money(lang, total)}</p>
           </div>
-          <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-primary px-6 font-medium text-white/80 opacity-70">
-            {t.product.soon}
+          <button type="button" onClick={addToCart} className="min-h-12 flex-1 rounded-full bg-primary px-6 font-bold text-white hover:bg-primary-hover">
+            {t.product.add}
           </button>
         </div>
 
@@ -238,14 +272,16 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
         </details>
       </div>
 
+      <AddedSheet lang={lang} open={added} onClose={() => setAdded(false)} name={name} image={p.image} />
+
       {/* phones: the total and action stay reachable under the thumb */}
       <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
         <div className="min-w-0">
           <small className="block text-xs text-mute">{t.product.total}</small>
           <b className="text-lg font-semibold">{money(lang, total)}</b>
         </div>
-        <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-primary px-4 text-sm font-medium text-white/80 opacity-70">
-          {t.product.soon}
+        <button type="button" onClick={addToCart} className="min-h-12 flex-1 rounded-full bg-primary px-4 font-bold text-white hover:bg-primary-hover">
+          {t.product.add}
         </button>
       </div>
     </div>

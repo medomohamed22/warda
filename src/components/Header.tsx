@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LangSwitch from "@/components/LangSwitch";
+import CartBadge from "@/components/CartBadge";
 import { getOccasions } from "@/lib/catalog";
 import { tr, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
@@ -9,7 +10,8 @@ export default async function Header({ lang }: { lang: Lang }) {
   const occasions = await getOccasions();
   const links: [string, string][] = [
     [`/${lang}/shop`, t.nav.shop],
-    ...occasions.slice(0, 5).map((o): [string, string] => [`/${lang}/occasion/${o.slug}`, tr(lang, o, "name")]),
+    [`/${lang}/build`, t.nav.build],
+    ...occasions.slice(0, 4).map((o): [string, string] => [`/${lang}/occasion/${o.slug}`, tr(lang, o, "name")]),
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
@@ -25,7 +27,10 @@ export default async function Header({ lang }: { lang: Lang }) {
             </Link>
           ))}
         </nav>
-        <LangSwitch lang={lang} label={t.switchTo} aria={t.switchLabel} />
+        <div className="flex items-center gap-2">
+          <LangSwitch lang={lang} label={t.switchTo} aria={t.switchLabel} />
+          <CartBadge lang={lang} label={t.nav.cart} />
+        </div>
       </div>
       <nav aria-label={t.nav.occasions} className="no-scrollbar flex gap-1 overflow-x-auto border-b border-line px-3 pb-2 lg:hidden">
         {links.map(([href, label]) => (

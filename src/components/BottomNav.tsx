@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
+import { CartCount } from "@/components/CartBadge";
 
 const ICONS = {
   home: <path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" />,
@@ -27,7 +28,7 @@ const ICONS = {
 // Phones get the main sections under the thumb. Product pages hide it: their order bar takes that spot.
 export default function BottomNav({ lang }: { lang: Lang }) {
   const path = usePathname() ?? "";
-  if (/^\/(ar|en)\/p\//.test(path)) return null;
+  if (/^\/(ar|en)\/(p|build|checkout)(\/|$)/.test(path)) return null;
   const t = getDict(lang).bottom;
   const items: [keyof typeof ICONS, string, string][] = [
     ["home", `/${lang}`, t.home],
@@ -51,9 +52,12 @@ export default function BottomNav({ lang }: { lang: Lang }) {
             aria-current={on ? "page" : undefined}
             className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${on ? "font-bold text-primary" : "text-mute"}`}
           >
+            <span className="relative">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={on ? 2.2 : 1.8} strokeLinejoin="round" aria-hidden="true">
               {ICONS[k]}
             </svg>
+            {k === "cart" && <CartCount lang={lang} className="absolute -end-2.5 -top-1.5" />}
+            </span>
             {label}
           </Link>
         );

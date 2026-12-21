@@ -96,3 +96,55 @@ export async function getOptions(): Promise<{ sizes: Size[]; addons: Addon[]; ca
     cards: must<CardDesign[]>(cards),
   };
 }
+
+export type FlowerColor = Named & { slug: string; hex: string; image: string };
+export type Flower = Named & { slug: string; price_per_stem: number; colors: FlowerColor[] };
+export type Container = Named & { slug: string; image: string; price: number };
+export type WrapColor = Named & { slug: string; hex: string };
+export type Area = { id: number; name_ar: string; name_en: string | null; city_ar: string; city_en: string | null; fee: number };
+export type Slot = { slug: string; label_ar: string; label_en: string | null; extra_fee: number };
+
+export async function getBuildOptions(): Promise<{ flowers: Flower[]; containers: Container[]; wraps: WrapColor[] }> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const c = db();
+  const [flowers, containers, wraps] = await Promise.all([
+    c
+      .from("flowers")
+      .select("slug,name_ar,name_en,price_per_stem,sort,flower_colors(slug,name_ar,name_en,hex,image,in_stock,sort)")
+      .eq("is_active", true)
+      .order("sort"),
+    c.from("containers").select("slug,name_ar,name_en,image,price").order("sort"),
+    c.from("wrap_colors").select("slug,name_ar,name_en,hex").order("sort"),
+  ]);
+  type Row = Omit<Flower, "colors"> & { flower_colors: (FlowerColor & { in_stock: boolean; sort: number })[] };
+  return {
+    flowers: must<Row[]>(flowers).map(({ flower_colors, ...f }) => ({
+      ...f,
+      colors: flower_colors.filter((x) => x.in_stock).sort((a, b) => a.sort - b.sort).map(({ slug, name_ar, name_en, hex, image }) => ({ slug, name_ar, name_en, hex, image })),
+    })),
+    containers: must<Container[]>(containers),
+    wraps: must<WrapColor[]>(wraps),
+  };
+}
+
+export async function getDelivery(): Promise<{ areas: Area[]; slots: Slot[] }> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const c = db();
+  const [areas, slots] = await Promise.all([
+    c.from("delivery_areas").select("id,name_ar,name_en,city_ar,city_en,fee").eq("is_active", true).order("sort"),
+    c.from("delivery_slots").select("slug,label_ar,label_en,extra_fee").order("sort"),
+  ]);
+  return { areas: must<Area[]>(areas), slots: must<Slot[]>(slots) };
+}
+
+/** Server-only: sends the order to the place_order database function, which re-prices everything. */
+export async function placeOrder(payload: unknown): Promise<{ ok: true; order: OrderResult } | { ok: false; error: string }> {
+  const res = await db().rpc("place_order", { payload });
+  if (res.error) return { ok: false, error: res.error.message };
+  return { ok: true, order: res.data as OrderResult };
+}
+export type OrderResult = { order_no: string; subtotal: number; delivery_fee: number; total: number; delivery_date: string; slot: string };
