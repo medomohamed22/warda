@@ -103,7 +103,7 @@ export default function ShopGrid({ lang, products, occasions, types, fixedOccasi
         {list.length ? (
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3">
             {list.map((p, i) => (
-              <ProductCard key={p.slug} p={p} lang={lang} today={t.deliversToday} priority={i < 2} />
+              <ProductCard key={p.slug} p={p} lang={lang} today={t.deliversToday} newLabel={t.newBadge} priority={i < 2} />
             ))}
           </div>
         ) : (

@@ -244,7 +244,7 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
             <p className="text-2xl font-semibold">{money(lang, total)}</p>
           </div>
           <button type="button" onClick={addToCart} className="min-h-12 flex-1 rounded-full bg-primary px-6 font-bold text-white hover:bg-primary-hover">
-            {t.product.add}
+            {t.product.add} · {money(lang, total)}
           </button>
         </div>
 
@@ -257,6 +257,40 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
             <li>{tr(lang, p, "description")}</li>
             <li>{t.product.classicStems(num(lang, p.stems))}</li>
             <li>{t.product.seasonal}</li>
+          </ul>
+        </details>
+        {(p.height_cm || p.width_cm) && (
+        <details className="group border-t border-line py-4">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between font-medium">
+            {t.product.dims}
+            <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-mute">
+            {p.height_cm && <li>{t.product.height(num(lang, p.height_cm))}</li>}
+            {p.width_cm && <li>{t.product.width(num(lang, p.width_cm))}</li>}
+          </ul>
+        </details>
+        )}
+        <details className="group border-t border-line py-4">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between font-medium">
+            {t.product.deliveryTitle}
+            <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-mute">
+            {t.product.deliveryList.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </details>
+        <details className="group border-t border-line py-4">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between font-medium">
+            {t.product.payTitle}
+            <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-mute">
+            {t.product.payList.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
           </ul>
         </details>
         <details className="group border-y border-line py-4">
@@ -274,14 +308,12 @@ export default function ProductBuy({ lang, product: p, options }: Props) {
 
       <AddedSheet lang={lang} open={added} onClose={() => setAdded(false)} name={name} image={p.image} />
 
-      {/* phones: the total and action stay reachable under the thumb */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
-        <div className="min-w-0">
-          <small className="block text-xs text-mute">{t.product.total}</small>
-          <b className="text-lg font-semibold">{money(lang, total)}</b>
-        </div>
-        <button type="button" onClick={addToCart} className="min-h-12 flex-1 rounded-full bg-primary px-4 font-bold text-white hover:bg-primary-hover">
+      {/* phones: one full-width action with the live total, always under the thumb */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+        <button type="button" onClick={addToCart} className="flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3.5 text-base font-bold text-white">
           {t.product.add}
+          <span aria-hidden="true">·</span>
+          {money(lang, total)}
         </button>
       </div>
     </div>

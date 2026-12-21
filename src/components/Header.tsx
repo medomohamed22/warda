@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LangSwitch from "@/components/LangSwitch";
 import CartBadge from "@/components/CartBadge";
+import CityPicker from "@/components/CityPicker";
 import { getOccasions } from "@/lib/catalog";
 import { tr, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
@@ -15,7 +16,12 @@ export default async function Header({ lang }: { lang: Lang }) {
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <p className="bg-primary px-4 py-1.5 text-center text-[13px] font-semibold text-white sm:text-sm">{t.strip}</p>
+      <div className="bg-primary text-[13px] text-white sm:text-sm">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
+          <CityPicker labels={t.city} />
+          <p className="truncate font-semibold">{t.strip}</p>
+        </div>
+      </div>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href={`/${lang}`} className="text-[1.9rem] font-extrabold leading-none tracking-tight text-primary" aria-label={t.nav.home}>
           {t.brand}

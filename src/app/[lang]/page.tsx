@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import HeroCarousel from "@/components/HeroCarousel";
 import ProductCard from "@/components/ProductCard";
+import Rail from "@/components/Rail";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { getFlowerTypes, getOccasions, getProducts } from "@/lib/catalog";
 import { img, isPhoto } from "@/lib/format";
 import { num, tr, type Lang } from "@/i18n/config";
@@ -10,69 +13,50 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const lang = (await params).lang as Lang;
   const t = getDict(lang);
   const [products, occasions, types] = await Promise.all([getProducts(), getOccasions(), getFlowerTypes()]);
-  const hero = products.find((p) => p.slug === "garden") ?? products[0];
 
   return (
     <>
-      {/* hero: one big bouquet, the words laid over its lower edge on phones and beside it on wider screens */}
-      <section className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
-        <div className="relative overflow-hidden rounded-[28px] bg-blush md:grid md:grid-cols-2 md:items-center">
-          <div className="relative aspect-[5/4] md:order-2 md:aspect-square">
-            <Image
-              src={img(hero.image)}
-              alt={tr(lang, hero, "name")}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="(max-width: 768px) 100vw, 560px"
-              className="object-contain p-[6%] drop-shadow-[0_22px_28px_rgba(158,42,74,.18)]"
-            />
-          </div>
-          <div className="relative -mt-20 bg-gradient-to-b from-transparent via-blush to-blush px-5 pb-6 pt-16 md:mt-0 md:bg-none md:px-12 md:py-14">
-            <h1 className="text-[2rem] font-extrabold leading-tight sm:text-5xl">{t.hero.title}</h1>
-            <p className="mt-2 max-w-md text-[15px] leading-7 text-ink/75 md:hidden">{t.hero.short}</p>
-            <p className="mt-4 hidden max-w-md text-lg leading-8 text-ink/75 md:block">{t.hero.lead}</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link href={`/${lang}/shop`} className="inline-flex min-h-12 items-center rounded-full bg-primary px-7 font-bold text-white hover:bg-primary-hover">
-                {t.hero.cta}
-              </Link>
-              <Link href={`/${lang}/occasion/love`} className="hidden min-h-12 items-center rounded-full border border-primary/25 bg-white px-6 font-semibold text-primary hover:border-primary sm:inline-flex">
-                {t.hero.cta2}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroCarousel lang={lang} />
 
-      <section id="occasions" className="mx-auto max-w-6xl scroll-mt-28 px-4 pt-10 sm:px-6">
-        <h2 className="text-xl font-bold sm:text-2xl">{t.occasionsTitle}</h2>
-        <ul className="no-scrollbar -mx-4 mt-4 flex gap-4 overflow-x-auto px-4 pb-1 pt-1 sm:mx-0 sm:grid sm:grid-cols-7 sm:px-0">
+      <section id="occasions" className="mx-auto max-w-6xl scroll-mt-28 px-4 pt-12 sm:px-6">
+        <h2 className="mb-5 text-xl font-bold sm:text-2xl">{t.momentsTitle}</h2>
+        <Rail label={t.momentsTitle} prev={t.prev} next={t.next} itemClass="w-[40vw] sm:w-[23%] lg:w-[18.5%]">
           {occasions.map((o) => (
-            <li key={o.slug} className="w-[5.25rem] shrink-0 sm:w-auto">
-              <Link href={`/${lang}/occasion/${o.slug}`} className="group flex flex-col items-center gap-2 text-center text-[13px] font-semibold sm:text-sm">
-                <span className="relative block aspect-square w-full overflow-hidden rounded-full bg-tile ring-2 ring-ring transition group-hover:ring-primary">
-                  {o.image && <Image src={img(o.image)} alt="" fill sizes="(max-width: 640px) 84px, 150px" className={isPhoto(o.image) ? "object-cover" : "object-contain p-[12%]"} />}
-                </span>
-                {tr(lang, o, "name")}
-              </Link>
-            </li>
+            <Link key={o.slug} href={`/${lang}/occasion/${o.slug}`} className="group block">
+              <span className="relative block aspect-[3/4] overflow-hidden rounded-[20px] bg-tile">
+                {o.image && <Image src={img(o.image)} alt="" fill sizes="(max-width: 640px) 40vw, 220px" className={`transition-transform duration-500 group-hover:scale-[1.03] ${isPhoto(o.image) ? "object-cover" : "object-contain p-[10%]"}`} />}
+              </span>
+              <span className="mt-2.5 block text-[15px] font-bold">{tr(lang, o, "name")}</span>
+            </Link>
           ))}
-        </ul>
+        </Rail>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
-        <div className="mb-4 flex items-baseline justify-between gap-4">
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
           <h2 className="text-xl font-bold sm:text-2xl">{t.bestTitle}</h2>
-          <Link href={`/${lang}/shop`} className="text-sm font-semibold text-primary underline-offset-4 hover:underline">{t.seeAll}</Link>
+          <Link href={`/${lang}/shop`} className="text-sm font-semibold text-primary underline underline-offset-4">{t.discover}</Link>
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-4">
+        <Rail label={t.bestTitle} prev={t.prev} next={t.next}>
           {products.slice(0, 8).map((p) => (
-            <ProductCard key={p.slug} p={p} lang={lang} today={t.deliversToday} />
+            <ProductCard key={p.slug} p={p} lang={lang} today={t.deliversToday} newLabel={t.newBadge} />
           ))}
-        </div>
+        </Rail>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+      <section id="new" className="mx-auto max-w-6xl scroll-mt-28 px-4 pt-12 sm:px-6">
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 className="text-xl font-bold sm:text-2xl">{t.newTitle}</h2>
+          <Link href={`/${lang}/shop`} className="text-sm font-semibold text-primary underline underline-offset-4">{t.discover}</Link>
+        </div>
+        <Rail label={t.newTitle} prev={t.prev} next={t.next}>
+          {products.filter((p) => p.is_new).map((p) => (
+            <ProductCard key={p.slug} p={p} lang={lang} today={t.deliversToday} newLabel={t.newBadge} />
+          ))}
+        </Rail>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         <ul className="grid grid-cols-3 gap-2 sm:gap-4">
           {t.trust.map(([big, small]) => (
             <li key={big} className="rounded-2xl bg-tile px-2 py-4 text-center sm:px-6 sm:py-6">
@@ -111,6 +95,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ))}
         </ol>
       </section>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <RecentlyViewed lang={lang} products={products} />
+      </div>
     </>
   );
 }

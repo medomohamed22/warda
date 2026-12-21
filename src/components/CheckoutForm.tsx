@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { submitOrder } from "@/app/[lang]/checkout/actions";
+import { useCity } from "@/components/CityPicker";
 import { cart, useCart, type CartItem } from "@/lib/cart";
 import type { Area, Slot } from "@/lib/catalog";
 import { img, isPhoto } from "@/lib/format";
@@ -39,8 +40,10 @@ function Form({ lang, areas, slots, items }: Props & { items: CartItem[] }) {
   const c = t.checkout;
   const router = useRouter();
   const today = cairoToday();
+  const city = useCity();
+  const firstInCity = areas.find((a) => (a.city_en ?? "").toLowerCase() === city)?.id ?? areas[0]?.id ?? 0;
   const [who, setWho] = useState<"gift" | "me">("gift");
-  const [f, setF] = useState({ rName: "", rPhone: "", area: areas[0]?.id ?? 0, street: "", floor: "", mark: "", sName: "", sPhone: "" });
+  const [f, setF] = useState({ rName: "", rPhone: "", area: firstInCity, street: "", floor: "", mark: "", sName: "", sPhone: "" });
   const [noAddr, setNoAddr] = useState(false);
   const [surprise, setSurprise] = useState(false);
   const [date, setDate] = useState(today);
@@ -133,8 +136,12 @@ function Form({ lang, areas, slots, items }: Props & { items: CartItem[] }) {
             <label className={label}>
               {c.area}
               <select value={f.area} onChange={set("area")} className={field}>
-                {areas.map((a) => (
-                  <option key={a.id} value={a.id}>{tr(lang, a, "name")} — {money(lang, a.fee)}</option>
+                {[...new Set(areas.map((a) => tr(lang, a, "city")))].map((cityName) => (
+                  <optgroup key={cityName} label={cityName}>
+                    {areas.filter((a) => tr(lang, a, "city") === cityName).map((a) => (
+                      <option key={a.id} value={a.id}>{tr(lang, a, "name")} — {money(lang, a.fee)}</option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </label>

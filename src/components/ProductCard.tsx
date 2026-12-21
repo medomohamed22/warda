@@ -4,8 +4,8 @@ import type { Product } from "@/lib/catalog";
 import { img, isPhoto } from "@/lib/format";
 import { money, tr, type Lang } from "@/i18n/config";
 
-export default function ProductCard({ p, lang, today, priority = false }: { p: Product; lang: Lang; today: string; priority?: boolean }) {
-  const badge = tr(lang, p, "badge");
+export default function ProductCard({ p, lang, today, newLabel, priority = false }: { p: Product; lang: Lang; today: string; newLabel?: string; priority?: boolean }) {
+  const badge = tr(lang, p, "badge") || (p.is_new && newLabel ? newLabel : "");
   return (
     <Link href={`/${lang}/p/${p.slug}`} className="group flex min-w-0 flex-col">
       <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-tile">

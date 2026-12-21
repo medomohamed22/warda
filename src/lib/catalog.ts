@@ -18,6 +18,9 @@ export type Product = Named & {
   badge_ar: string | null;
   badge_en: string | null;
   flower_type: string | null;
+  is_new: boolean;
+  height_cm: number | null;
+  width_cm: number | null;
   occasions: string[];
   images: string[];
 };
@@ -50,7 +53,7 @@ export async function getProducts(): Promise<Product[]> {
     await db()
       .from("products")
       .select(
-        "id,slug,name_ar,name_en,description_ar,description_en,image,base_price,stems,badge_ar,badge_en,flower_type,product_occasions(occasion_slug),product_images(image,sort)",
+        "id,slug,name_ar,name_en,description_ar,description_en,image,base_price,stems,badge_ar,badge_en,flower_type,is_new,height_cm,width_cm,product_occasions(occasion_slug),product_images(image,sort)",
       )
       .eq("is_active", true)
       .order("sort"),

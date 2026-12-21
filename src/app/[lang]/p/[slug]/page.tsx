@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Crumbs from "@/components/Crumbs";
 import ProductCard from "@/components/ProductCard";
 import ProductBuy from "@/components/ProductBuy";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { getOptions, getProduct, getProducts } from "@/lib/catalog";
 import { isLang, tr, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
@@ -34,11 +35,12 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/p/[slug
           <h2 className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">{t.product.related}</h2>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-4">
             {related.map((r) => (
-              <ProductCard key={r.slug} p={r} lang={lang} today={t.deliversToday} />
+              <ProductCard key={r.slug} p={r} lang={lang} today={t.deliversToday} newLabel={t.newBadge} />
             ))}
           </div>
         </section>
       )}
+      <RecentlyViewed lang={lang} current={p.slug} products={all} />
     </div>
   );
 }
