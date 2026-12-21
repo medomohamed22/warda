@@ -1,26 +1,34 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import type { CardDesign, Product, Size, Addon } from "@/lib/catalog";
-import { egp, img, isPhoto, num, sizePrice } from "@/lib/format";
+import { useRef, useState } from "react";
+import type { Addon, CardDesign, Product, Size } from "@/lib/catalog";
+import { img, isPhoto, sizePrice } from "@/lib/format";
+import { money, num, tr, type Lang } from "@/i18n/config";
+import { getDict } from "@/i18n/dict";
 
-type Props = { product: Product; options: { sizes: Size[]; addons: Addon[]; cards: CardDesign[] } };
+type Props = { lang: Lang; product: Product; options: { sizes: Size[]; addons: Addon[]; cards: CardDesign[] } };
 
-const SUGG: [string, string][] = [
-  ["عيد ميلاد", "كل سنة وانت أحلى حاجة في حياتي، عقبال مية سنة."],
-  ["حب", "بحبك النهارده أكتر من امبارح، وأقل من بكرة."],
-  ["اعتذار", "حقك عليّا… والورد ده أول الصلح."],
-  ["نجاح", "ألف مبروك! تعبك بان، والجاي أحلى."],
-  ["مولود", "حمد الله على السلامة، ويتربّى في عزّكم."],
-  ["شكر", "شكراً على كل حاجة حلوة بتعملها."],
-];
+const picked = "border-nile ring-1 ring-nile";
 
-const pick = "border-rose shadow-[inset_0_0_0_1px_var(--color-rose)]";
+function Section({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
+  return (
+    <section className="border-t border-line py-6">
+      <h2 className="mb-3 flex items-baseline justify-between text-base font-medium">
+        {title}
+        {aside && <small className="text-sm font-normal text-mute">{aside}</small>}
+      </h2>
+      {children}
+    </section>
+  );
+}
 
-export default function ProductBuy({ product: p, options }: Props) {
+export default function ProductBuy({ lang, product: p, options }: Props) {
+  const t = getDict(lang);
   const gallery = [p.image, ...p.images];
+  const name = tr(lang, p, "name");
   const [shot, setShot] = useState(0);
+  const rail = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(options.sizes[0]?.slug ?? "std");
   const [card, setCard] = useState(options.cards[0]?.slug ?? "");
   const [msg, setMsg] = useState("");
@@ -31,48 +39,82 @@ export default function ProductBuy({ product: p, options }: Props) {
   const sz = options.sizes.find((s) => s.slug === size) ?? options.sizes[0];
   const cd = options.cards.find((c) => c.slug === card);
   const total =
-    sizePrice(p.base_price, sz?.multiplier ?? 1) +
-    (cd?.price ?? 0) +
-    options.addons.filter((a) => addons.includes(a.slug)).reduce((s, a) => s + a.price, 0);
+    sizePrice(p.base_price, sz?.multiplier ?? 1) + (cd?.price ?? 0) + options.addons.filter((a) => addons.includes(a.slug)).reduce((s, a) => s + a.price, 0);
+
+  const goTo = (i: number) => {
+    setShot(i);
+    const el = rail.current?.children[i] as HTMLElement | undefined;
+    el?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  };
+  const onRailScroll = () => {
+    const r = rail.current;
+    if (!r) return;
+    setShot(Math.round(Math.abs(r.scrollLeft) / r.clientWidth));
+  };
+
+  const field = "w-full rounded-xl border border-line bg-white px-3.5 py-3 text-base outline-none focus:border-nile";
 
   return (
-    <div className="mt-4 grid items-start gap-9 md:grid-cols-2">
-      <div className="grid gap-3 md:sticky md:top-32 md:grid-cols-[72px_minmax(0,1fr)]">
-        <div className="order-2 flex gap-2 md:order-1 md:flex-col">
+    <div className="mt-4 grid items-start gap-6 pb-24 md:grid-cols-2 md:gap-10 md:pb-0">
+      {/* gallery: swipe on phones, thumbnails on larger screens */}
+      <div className="min-w-0 md:sticky md:top-28">
+        <div
+          ref={rail}
+          onScroll={onRailScroll}
+          className="no-scrollbar -mx-4 flex snap-x snap-mandatory overflow-x-auto md:mx-0 md:hidden"
+          aria-label={name}
+        >
           {gallery.map((g, i) => (
-            <button
-              key={g + i}
-              type="button"
-              aria-pressed={i === shot}
-              aria-label={`صورة ${num(i + 1)}`}
-              onClick={() => setShot(i)}
-              className={`relative aspect-square w-16 overflow-hidden rounded-xl border bg-white md:w-full ${i === shot ? pick : "border-line"}`}
-            >
-              <Image src={img(g)} alt="" fill sizes="72px" className={isPhoto(g) ? "object-cover" : "object-contain p-1"} />
+            <div key={g + i} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-stone">
+              <Image
+                src={img(g)}
+                alt={i === 0 ? name : ""}
+                fill
+                priority={i === 0}
+                fetchPriority={i === 0 ? "high" : undefined}
+                sizes="100vw"
+                className={isPhoto(g) ? "object-cover" : "object-contain p-[6%]"}
+              />
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex justify-center gap-1.5 md:hidden">
+          {gallery.map((_, i) => (
+            <button key={i} type="button" aria-label={t.product.photo(num(lang, i + 1))} onClick={() => goTo(i)} className="grid size-6 place-items-center">
+              <span className={`block h-1.5 rounded-full transition-all ${i === shot ? "w-5 bg-nile" : "w-1.5 bg-line"}`} />
             </button>
           ))}
         </div>
-        <div className="relative order-1 aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-white md:order-2">
-          <Image
-            src={img(gallery[shot])}
-            alt={p.name_ar}
-            fill
-            priority
-            sizes="(max-width: 768px) 92vw, 520px"
-            className={isPhoto(gallery[shot]) ? "object-cover" : "object-contain p-[5%]"}
-          />
+
+        <div className="hidden gap-3 md:grid md:grid-cols-[76px_minmax(0,1fr)]">
+          <div className="flex flex-col gap-2">
+            {gallery.map((g, i) => (
+              <button
+                key={g + i}
+                type="button"
+                aria-pressed={i === shot}
+                aria-label={t.product.photo(num(lang, i + 1))}
+                onClick={() => setShot(i)}
+                className={`relative aspect-square overflow-hidden rounded-xl border bg-stone ${i === shot ? picked : "border-transparent"}`}
+              >
+                <Image src={img(g)} alt="" fill sizes="76px" className={isPhoto(g) ? "object-cover" : "object-contain p-1.5"} />
+              </button>
+            ))}
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-stone">
+            <Image src={img(gallery[shot])} alt={name} fill sizes="(max-width: 1200px) 45vw, 520px" className={isPhoto(gallery[shot]) ? "object-cover" : "object-contain p-[6%]"} />
+          </div>
         </div>
       </div>
 
-      <div>
-        {p.badge_ar && <span className="mb-2 inline-block rounded-full bg-rose px-3 py-0.5 text-xs font-semibold text-white">{p.badge_ar}</span>}
-        <h1 className="font-display text-4xl font-bold">{p.name_ar}</h1>
-        <p className="mt-1 text-mute">{p.description_ar}</p>
-        <p className="mt-3 font-display text-3xl font-bold">{egp(total)}</p>
-        <p className="text-[13px] text-mute">شامل الكارت والإضافات · التوصيل بيتحسب حسب المنطقة</p>
+      <div className="min-w-0">
+        {tr(lang, p, "badge") && <span className="mb-2 inline-block rounded-full bg-blush px-3 py-1 text-xs font-medium text-petal">{tr(lang, p, "badge")}</span>}
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{name}</h1>
+        <p className="mt-2 leading-7 text-mute">{tr(lang, p, "description")}</p>
+        <p className="mt-4 text-2xl font-semibold">{money(lang, total)}</p>
+        <p className="mb-2 text-[13px] text-mute">{t.product.totalNote}</p>
 
-        <section className="mt-5 border-t border-line pt-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">الحجم</h2>
+        <Section title={t.product.size}>
           <div className="grid grid-cols-3 gap-2">
             {options.sizes.map((s) => (
               <button
@@ -80,18 +122,17 @@ export default function ProductBuy({ product: p, options }: Props) {
                 type="button"
                 aria-pressed={size === s.slug}
                 onClick={() => setSize(s.slug)}
-                className={`flex flex-col rounded-2xl border bg-white p-3 text-start ${size === s.slug ? pick : "border-line"}`}
+                className={`flex min-w-0 flex-col items-start rounded-2xl border bg-white px-3 py-3 text-start transition-colors ${size === s.slug ? picked : "border-line hover:border-ink"}`}
               >
-                <b>{s.name_ar}</b>
-                <small className="text-mute">{num(Math.round(p.stems * s.multiplier))} وردة</small>
-                <small className="text-mute">{egp(sizePrice(p.base_price, s.multiplier))}</small>
+                <b className="text-sm font-medium">{tr(lang, s, "name")}</b>
+                <small className="text-xs text-mute">{t.product.stems(num(lang, Math.round(p.stems * s.multiplier)))}</small>
+                <small className="mt-1 text-sm">{money(lang, sizePrice(p.base_price, s.multiplier))}</small>
               </button>
             ))}
           </div>
-        </section>
+        </Section>
 
-        <section className="mt-5 border-t border-line pt-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">الكارت والرسالة</h2>
+        <Section title={t.product.card}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {options.cards.map((c) => {
               const st = c.style as { bg?: string; border?: string };
@@ -101,47 +142,46 @@ export default function ProductBuy({ product: p, options }: Props) {
                   type="button"
                   aria-pressed={card === c.slug}
                   onClick={() => setCard(c.slug)}
-                  className={`flex flex-col gap-1 rounded-2xl border bg-white p-2 text-start text-sm ${card === c.slug ? pick : "border-line"}`}
+                  className={`flex min-w-0 flex-col gap-1 rounded-2xl border bg-white p-2 text-start transition-colors ${card === c.slug ? picked : "border-line hover:border-ink"}`}
                 >
-                  <span className="relative grid aspect-square place-items-center overflow-hidden rounded-xl bg-soft">
+                  <span className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-stone">
                     {c.image ? (
-                      <Image src={img(c.image)} alt="" fill sizes="120px" className="object-contain p-2" />
+                      <Image src={img(c.image)} alt="" fill sizes="140px" className="object-contain p-2" />
                     ) : (
-                      <span className="block aspect-[7/5] w-4/5 rounded border-2" style={{ background: st.bg, borderColor: st.border }} />
+                      <span className="block aspect-[7/5] w-3/4 rounded border-2" style={{ background: st.bg, borderColor: st.border }} />
                     )}
                   </span>
-                  <b className="text-[13px]">{c.name_ar}</b>
-                  <small className="text-mute">{c.price ? `+${egp(c.price)}` : "مجاني"}</small>
+                  <b className="line-clamp-2 text-[13px] font-medium leading-5">{tr(lang, c, "name")}</b>
+                  <small className="text-xs text-mute">{c.price ? `+${money(lang, c.price)}` : t.product.free}</small>
                 </button>
               );
             })}
           </div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {SUGG.map(([k, v]) => (
-              <button key={k} type="button" onClick={() => setMsg(v)} className="min-h-10 rounded-full border border-line px-3.5 text-sm">
+          <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+            {t.product.suggestions.map(([k, v]) => (
+              <button key={k} type="button" onClick={() => setMsg(v)} className="min-h-10 shrink-0 rounded-full border border-line px-4 text-sm hover:border-ink">
                 {k}
               </button>
             ))}
           </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1 text-[15px] font-medium">
-              إلى
-              <input value={to} onChange={(e) => setTo(e.target.value)} maxLength={24} className="rounded-xl border border-line px-3.5 py-2.5 text-base font-normal" />
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <label className="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
+              {t.product.to}
+              <input value={to} onChange={(e) => setTo(e.target.value)} maxLength={24} className={field} />
             </label>
-            <label className="flex flex-col gap-1 text-[15px] font-medium">
-              من
-              <input value={from} onChange={(e) => setFrom(e.target.value)} maxLength={24} className="rounded-xl border border-line px-3.5 py-2.5 text-base font-normal" />
+            <label className="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
+              {t.product.from}
+              <input value={from} onChange={(e) => setFrom(e.target.value)} maxLength={24} className={field} />
             </label>
           </div>
-          <label className="mt-3 flex flex-col gap-1 text-[15px] font-medium">
-            الرسالة
-            <textarea value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={160} rows={3} className="rounded-xl border border-line px-3.5 py-2.5 text-base font-normal leading-7" />
-            <small className="text-[13px] font-normal text-mute">{num(msg.length)} / ١٦٠</small>
+          <label className="mt-3 flex flex-col gap-1.5 text-sm font-medium">
+            {t.product.message}
+            <textarea value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={160} rows={3} className={`${field} leading-7`} />
+            <small className="text-xs font-normal text-mute">{num(lang, msg.length)} / {num(lang, 160)}</small>
           </label>
-        </section>
+        </Section>
 
-        <section className="mt-5 border-t border-line pt-5">
-          <h2 className="mb-3 font-display text-lg font-semibold">ضيف لمستك <small className="font-sans text-sm font-normal text-mute">اختياري</small></h2>
+        <Section title={t.product.addons} aside={t.product.optional}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {options.addons.map((a) => {
               const on = addons.includes(a.slug);
@@ -151,45 +191,62 @@ export default function ProductBuy({ product: p, options }: Props) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setAddons((x) => (on ? x.filter((y) => y !== a.slug) : [...x, a.slug]))}
-                  className={`flex flex-col gap-0.5 rounded-2xl border bg-white p-2 text-start text-sm ${on ? pick : "border-line"}`}
+                  className={`flex min-w-0 flex-col gap-0.5 rounded-2xl border bg-white p-2 text-start transition-colors ${on ? picked : "border-line hover:border-ink"}`}
                 >
-                  <span className="relative aspect-square overflow-hidden rounded-xl bg-white">
-                    <Image src={img(a.image)} alt="" fill sizes="120px" className={isPhoto(a.image) ? "object-cover" : "object-contain p-2"} />
+                  <span className="relative aspect-square overflow-hidden rounded-xl bg-stone">
+                    <Image src={img(a.image)} alt="" fill sizes="140px" className={isPhoto(a.image) ? "object-cover" : "object-contain p-2"} />
                   </span>
-                  <b>{a.name_ar}</b>
-                  <small className="text-mute">+{egp(a.price)}</small>
-                  {on && <small className="font-semibold text-rose">✓ مضاف</small>}
+                  <b className="mt-1 text-[13px] font-medium">{tr(lang, a, "name")}</b>
+                  <small className="text-xs text-mute">{on ? `✓ ${t.product.added}` : `+${money(lang, a.price)}`}</small>
                 </button>
               );
             })}
           </div>
-        </section>
+        </Section>
 
-        <div className="sticky bottom-0 z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-white py-4">
+        <div className="hidden items-center justify-between gap-4 border-t border-line py-5 md:flex">
           <div>
-            <small className="text-mute">الإجمالي</small>
-            <p className="font-display text-2xl font-bold">{egp(total)}</p>
+            <small className="text-sm text-mute">{t.product.total}</small>
+            <p className="text-2xl font-semibold">{money(lang, total)}</p>
           </div>
-          <button type="button" disabled className="min-h-12 flex-1 rounded-full bg-rose px-6 font-semibold text-white opacity-60 sm:max-w-xs" title="السلة والدفع في المرحلة الجاية">
-            الطلب أونلاين قريباً
+          <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-nile px-6 font-medium text-white/80 opacity-70">
+            {t.product.soon}
           </button>
         </div>
 
-        <details open className="border-t border-line py-3">
-          <summary className="cursor-pointer font-semibold">إيه اللي في البوكيه</summary>
-          <ul className="mt-2 list-disc ps-5 text-mute">
-            <li>{p.description_ar}</li>
-            <li>عدد الورد في الحجم الكلاسيك: {num(p.stems)} وردة</li>
-            <li>الشكل ممكن يختلف شوية حسب الموسم، مع الحفاظ على نفس الألوان والقيمة</li>
+        <details open className="group border-t border-line py-4">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between font-medium">
+            {t.product.whatsInside}
+            <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-mute">
+            <li>{tr(lang, p, "description")}</li>
+            <li>{t.product.classicStems(num(lang, p.stems))}</li>
+            <li>{t.product.seasonal}</li>
           </ul>
         </details>
-        <details className="border-t border-line py-3">
-          <summary className="cursor-pointer font-semibold">العناية بالورد</summary>
-          <ul className="mt-2 list-disc ps-5 text-mute">
-            <li>قصّ الساق بزاوية واحد سم كل يومين</li>
-            <li>غيّر المية كل يوم، وبعّده عن الشمس والتكييف</li>
+        <details className="group border-y border-line py-4">
+          <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between font-medium">
+            {t.product.care}
+            <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-7 text-mute">
+            {t.product.careList.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
           </ul>
         </details>
+      </div>
+
+      {/* phones: the total and action stay reachable under the thumb */}
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden">
+        <div className="min-w-0">
+          <small className="block text-xs text-mute">{t.product.total}</small>
+          <b className="text-lg font-semibold">{money(lang, total)}</b>
+        </div>
+        <button type="button" disabled className="min-h-12 flex-1 cursor-not-allowed rounded-full bg-nile px-4 text-sm font-medium text-white/80 opacity-70">
+          {t.product.soon}
+        </button>
       </div>
     </div>
   );

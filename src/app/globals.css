@@ -1,35 +1,52 @@
 @import "tailwindcss";
 
+/* Warda palette: Nile green leads (actions, header strip, footer), petal pink is a small accent,
+   blush and stone are calm grounds so the flower photos carry the colour. */
 @theme {
-  --color-rose: #d8345a;
-  --color-leaf: #1d3b2a;
-  --color-ink: #1f1416;
-  --color-mute: #76646a;
-  --color-soft: #f8f2ef;
-  --color-blush: #fbe8ec;
-  --color-line: #ece2df;
-  --font-sans: var(--font-plex), Tahoma, sans-serif;
-  --font-display: var(--font-messiri), var(--font-plex), serif;
+  --color-nile: #123a2c;
+  --color-nile-2: #1d5240;
+  --color-petal: #e0456a;
+  --color-blush: #fbeef0;
+  --color-stone: #f5f2ef;
+  --color-ink: #1c1a18;
+  --color-mute: #6f6a66;
+  --color-line: #ece7e3;
+  --font-sans: var(--font-readex), system-ui, sans-serif;
+  --font-script: var(--font-ruqaa), var(--font-readex), serif;
 }
 
 html {
-  scroll-padding-top: 8rem;
+  scroll-padding-top: 7rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: #fff;
   color: var(--color-ink);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-rose);
+  outline: 2px solid var(--color-petal);
   outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
   }
 }
