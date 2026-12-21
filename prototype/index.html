@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وردة — صمّم بوكيهك</title>
+<meta name="claude:search" content="نموذج أولي لمتجر ورد عربي فيه أداة لتصميم بوكيه وردة وردة. المستخدم يختار نوع الورد ولونه وعدده، والصفحة ترتّب البوكيه تلقائياً وترسمه، مع اختيار ورق التغليف والشريطة وتصميم الكارت والخط والرسالة والتوصيل. يشبه أداة build your own bouquet في مواقع بيع الزهور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fdf5f3,#151012);--ink:light-dark(#2b151a,#f5e8ea);--mute:light-dark(#7a5c62,#bfa3a8);
+--panel:light-dark(#ffffff,#211719);--soft:light-dark(#f8e3e3,#2d1f22);--line:light-dark(#efd5d6,#3b2a2e);
+--leaf:#1d3b2a;--leaf2:light-dark(#2f5a40,#a9cdb4);--rose:#e0365a;--rose-ink:#fff;
+--stage:light-dark(#fbeaea,#241a1c);--stage2:light-dark(#fffaf8,#1a1315)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+/* header */
+header{background:var(--leaf);color:#f6ece6}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:700 28px/1 "El Messiri",serif;color:#fff;text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{color:#e6d9d2;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+nav a[aria-current]{background:#ffffff1f;color:#fff}
+.hcart{display:flex;align-items:center;gap:8px;background:var(--rose);color:#fff;border:0;border-radius:999px;padding:10px 16px;min-height:44px}
+.strip{background:#163021;color:#cfe3d3;font-size:14px;text-align:center;padding:6px 16px}
+
+/* builder */
+.intro{padding-block:28px 14px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.intro h1{font-size:clamp(32px,4.4vw,50px)}
+.intro p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip:hover{border-color:var(--rose)}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+
+.builder{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding-bottom:48px;align-items:start}
+.stagecol{position:sticky;top:12px}
+.stage{background:radial-gradient(circle at 50% 38%,var(--stage2),var(--stage) 70%);border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line)}
+#bq{display:block;width:100%;height:auto;max-height:68vh;margin:0 auto}
+#bq .st{cursor:pointer;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+#bq .st:hover{filter:brightness(1.06)}
+.tools{position:absolute;inset-block-start:12px;inset-inline:12px;display:flex;gap:8px;justify-content:space-between;pointer-events:none}
+.tools>div{display:flex;gap:6px;pointer-events:auto}
+.tb{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:40px;font-size:14px;display:flex;align-items:center;gap:6px}
+.tb:disabled{opacity:.45;cursor:default}
+.badge{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;pointer-events:auto}
+.badge b{color:var(--rose)}
+.selbar{position:absolute;inset-inline:12px;inset-block-end:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px;display:none;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 24px #0002}
+.selbar.on{display:flex}
+.selbar .sw{flex:1}
+.hint{margin:12px 4px 0;font-size:14px;color:var(--mute);min-height:1.6em}
+.hint b{color:var(--leaf2)}
+
+.sum{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.sum dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:end;font-variant-numeric:tabular-nums}
+.sum .tot{border-top:1px dashed var(--line);margin-top:8px;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sum .tot strong{font:700 30px/1 "El Messiri",serif}
+.cta{background:var(--rose);color:var(--rose-ink);border:0;border-radius:999px;padding:12px 24px;min-height:48px;font-weight:600;font-size:17px}
+.cta:disabled{opacity:.5;cursor:not-allowed}
+
+/* panel tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border-radius:999px;padding:5px;gap:4px;position:sticky;top:8px;z-index:3}
+.tabs button{border:0;background:none;border-radius:999px;min-height:44px;font-weight:600;font-size:15px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
+.tabs button small{font-weight:400;font-size:12.5px}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px #0001}
+.pane{display:none;padding-top:18px}.pane.on{display:block}
+.pane h2{font-size:24px;margin-bottom:4px}
+.pane .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.pane h3{font-size:18px;margin:22px 0 10px}
+
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fl{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.fl.has{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.fl svg{width:64px;height:64px;align-self:center}
+.fl b{font-size:16px}
+.fl small{color:var(--mute);font-size:13px}
+.qty{display:flex;align-items:center;justify-content:space-between;background:var(--soft);border-radius:999px;padding:3px;margin-top:auto}
+.qty button{width:40px;height:40px;border-radius:50%;border:0;background:var(--panel);font-size:20px;line-height:1}
+.qty button:last-child{background:var(--rose);color:#fff}
+.qty output{font-weight:600;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw label{position:relative}
+.sw input{position:absolute;opacity:0;inset:0;margin:0}
+.sw span{display:block;width:28px;height:28px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.sw input:checked+span{box-shadow:0 0 0 2px var(--ink)}
+.sw input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.sw.big span{width:40px;height:40px}
+
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px 14px;min-height:44px;height:100%}
+.opt span small{color:var(--mute);font-size:13px}
+.opt input:checked+span{border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.opt input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+.opt svg{width:100%;height:auto;border-radius:10px;margin-bottom:6px}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-weight:500;font-size:15px}
+.field input[type=text],.field input[type=date],.field select,.field textarea{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:11px 14px;font-size:16px;width:100%}
+.field textarea{min-height:110px;resize:vertical;line-height:1.7}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--rose)}
+.count{font-size:13px;color:var(--mute);text-align:start}
+
+.cardwrap{display:flex;justify-content:center;padding:18px;background:var(--soft);border-radius:22px;margin-bottom:16px}
+#cardPrev{width:min(100%,360px);aspect-ratio:7/5;border-radius:8px;padding:24px 26px;display:flex;flex-direction:column;position:relative;box-shadow:0 12px 30px #0002,0 1px 0 #0001;transform:rotate(-1.5deg)}
+#cardPrev .to{font-size:15px;opacity:.8}
+#cardPrev .msg{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 0}
+#cardPrev .from{text-align:end;font-size:16px}
+#cardPrev svg{position:absolute;pointer-events:none}
+
+/* sections */
+.band{padding-block:clamp(36px,5vw,72px)}
+.green{background:var(--leaf);color:#f3e9e3}
+.green .sub2{color:#bcd4c3}
+.sec-h{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:24px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;padding-bottom:18px;position:relative}
+.steps li::before{content:"";position:absolute;inset-inline-start:13px;top:22px;bottom:0;width:2px;background:#ffffff2e}
+.steps li:last-child::before{display:none}
+.dot{width:28px;height:28px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff55}
+.steps li.done .dot{background:#8fd3a5;border-color:#8fd3a5}
+.steps li.now .dot{background:var(--rose);border-color:#fff}
+.steps b{display:block}.steps small{color:#bcd4c3}
+.steps time{font-size:14px;color:#bcd4c3;font-variant-numeric:tabular-nums}
+.phone{background:#0e1b14;border-radius:36px;padding:14px;max-width:360px;margin-inline:auto;width:100%;box-shadow:0 30px 60px #0005}
+.chat{background:#e9e1d6;border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#1b1b1b;font-size:15px}
+.chat .who{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #0001;font-weight:600}
+.chat .av{width:34px;height:34px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;color:#fff;font:700 15px "El Messiri"}
+.bub{background:#fff;border-radius:14px;border-start-start-radius:4px;padding:8px 12px;max-width:88%;box-shadow:0 1px 0 #0001}
+.bub small{display:block;text-align:end;color:#888;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bub.me{align-self:flex-end;background:#d9f7c9;border-start-start-radius:14px;border-start-end-radius:4px}
+.photo{background:radial-gradient(circle at 50% 40%,#fff,#f1dede);border-radius:10px;margin-bottom:6px}
+.photo svg{display:block;width:100%;height:auto}
+.qa{display:flex;gap:6px;margin-top:6px}
+.qa span{flex:1;text-align:center;border:1px solid #2f5a40;color:#2f5a40;border-radius:999px;padding:4px;font-size:13.5px}
+
+.pays{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pay{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.pay small{font-weight:400;color:var(--mute);font-size:13px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+footer{background:#10241a;color:#bcd4c3;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px}
+footer b{color:#fff;font:700 22px "El Messiri"}
+
+#toast{position:fixed;inset-inline:16px;bottom:20px;margin-inline:auto;max-width:440px;background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:16px;text-align:center;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .builder{grid-template-columns:minmax(0,1fr)}
+ .stagecol{position:static}
+ #bq{max-height:56vh}
+ .track{grid-template-columns:minmax(0,1fr)}
+ nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}
+ nav a{flex:none}
+}
+@media (max-width:520px){.tools{flex-wrap:wrap}.tb,.badge{font-size:13px;padding:6px 10px;min-height:36px}.row2{grid-template-columns:minmax(0,1fr)}.tabs button small{display:none}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="strip">اطلب قبل ٤ العصر يوصل النهارده في القاهرة والجيزة · صورة البوكيه بتوصلك على WhatsApp قبل ما يخرج</div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#">
+   <svg width="34" height="34" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="17" fill="#e0365a"/><path d="M-8,0a8,8 0 1,1 8,8a5,5 0 1,1-5-5a2.5,2.5 0 1,1 2.5,2.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+   وردة
+  </a>
+  <nav aria-label="الأقسام">
+   <a href="#">المناسبات</a>
+   <a href="#">بوكيهات جاهزة</a>
+   <a href="#builder" aria-current="page">صمّم بوكيهك</a>
+   <a href="#">الاشتراكات</a>
+   <a href="#track">تتبّع طلبك</a>
+  </nav>
+  <button class="hcart" type="button" id="cartBtn">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+   السلة <span id="cartN">٠</span>
+  </button>
+ </div>
+</header>
+
+<main>
+<section class="wrap" id="builder">
+ <div class="intro">
+  <div>
+   <h1>صمّم بوكيهك وردة وردة</h1>
+   <p>اختار الورد ولونه وعدده، وإحنا نرتّبه لك بشكل متناسق قدامك. وقبل ما يخرج هتوصلك صورة البوكيه الحقيقي.</p>
+  </div>
+  <div class="presets" id="presets" aria-label="ابدأ من بوكيه جاهز"></div>
+ </div>
+
+ <div class="builder">
+  <div class="stagecol">
+   <div class="stage">
+    <svg id="bq" viewBox="0 0 400 480" role="img" aria-label="معاينة البوكيه"></svg>
+    <div class="tools">
+     <div>
+      <button class="tb" id="undo" type="button" title="تراجع">
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 7l5 5-5 5"/><path d="M20 12H9a5 5 0 0 0 0 10h2"/></svg>تراجع</button>
+      <button class="tb" id="shuffle" type="button">
+       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>رتّب تاني</button>
+      <button class="tb" id="clear" type="button">مسح</button>
+     </div>
+     <div><span class="badge" id="countBadge"></span></div>
+    </div>
+    <div class="selbar" id="selbar">
+     <b id="selName"></b>
+     <div class="sw" id="selSw"></div>
+     <button class="tb" id="selDel" type="button">شيل الوردة دي</button>
+     <button class="tb" id="selX" type="button" aria-label="إغلاق">إغلاق</button>
+    </div>
+   </div>
+   <p class="hint" id="hint" aria-live="polite"></p>
+
+   <div class="sum">
+    <dl id="sumList"></dl>
+    <div class="tot">
+     <div><small style="color:var(--mute)">الإجمالي</small><br><strong id="total"></strong></div>
+     <button class="cta" id="order" type="button">أضف للسلة</button>
+    </div>
+   </div>
+  </div>
+
+  <div>
+   <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="flowers" aria-selected="true">الورد<small>نوع ولون وعدد</small></button>
+    <button role="tab" data-tab="style" aria-selected="false">التنسيق<small>ترتيب وتغليف</small></button>
+    <button role="tab" data-tab="card" aria-selected="false">الكارت<small>تصميم ورسالة</small></button>
+    <button role="tab" data-tab="deliver" aria-selected="false">التوصيل<small>ميعاد ومكان</small></button>
+   </div>
+
+   <div class="pane on" id="p-flowers" role="tabpanel">
+    <h2>اختار وردك</h2>
+    <p class="sub">اختار اللون من الدواير، وبعدين دوس + لكل وردة. تقدر تدوس على أي وردة في البوكيه تغيّر لونها أو تشيلها.</p>
+    <div class="pal" id="pal"></div>
+    <p class="note">الورد الأساسي بيتوزع في وش البوكيه، والجبسوفيليا بتملا الفراغات، والأوكالبتوس بيطلع على الأطراف.</p>
+   </div>
+
+   <div class="pane" id="p-style" role="tabpanel">
+    <h2>التنسيق والتغليف</h2>
+    <p class="sub">نفس الورد، بشكل مختلف. جرّب وشوف التغيير على طول.</p>
+    <h3>شكل الترتيب</h3>
+    <div class="opts" id="styleOpts"></div>
+    <h3>توزيع الألوان</h3>
+    <div class="opts" id="mixOpts"></div>
+    <h3>ورق التغليف</h3>
+    <div class="sw big" id="wrapSw"></div>
+    <p class="note" id="wrapName"></p>
+    <h3>الشريطة</h3>
+    <div class="sw big" id="ribSw"></div>
+   </div>
+
+   <div class="pane" id="p-card" role="tabpanel">
+    <h2>الكارت</h2>
+    <p class="sub">بيتطبع ويتعلّق في البوكيه زي ما شايفه بالظبط.</p>
+    <div class="cardwrap"><div id="cardPrev"><div class="to" id="cpTo"></div><div class="msg" id="cpMsg"></div><div class="from" id="cpFrom"></div></div></div>
+    <h3>تصميم الكارت</h3>
+    <div class="opts" id="cardOpts"></div>
+    <h3>الخط</h3>
+    <div class="opts" id="fontOpts"></div>
+    <h3>الرسالة</h3>
+    <div class="presets" id="sugg" style="margin-bottom:10px"></div>
+    <div class="field">
+     <label for="cTo">إلى</label>
+     <input type="text" id="cTo" maxlength="40" autocomplete="off">
+    </div>
+    <div class="field">
+     <label for="cMsg">رسالتك</label>
+     <textarea id="cMsg" maxlength="200"></textarea>
+     <span class="count" id="cCount"></span>
+    </div>
+    <div class="field">
+     <label for="cFrom">من</label>
+     <input type="text" id="cFrom" maxlength="40" autocomplete="off">
+    </div>
+    <label class="check"><input type="checkbox" id="cAnon"> ابعته من غير اسمي</label>
+    <label class="check"><input type="checkbox" id="cHide"> اخفي السعر عن المستلم</label>
+   </div>
+
+   <div class="pane" id="p-deliver" role="tabpanel">
+    <h2>التوصيل</h2>
+    <p class="sub">بيانات المستلم وعنوانه بالتفصيل بتتاخد في خطوة الدفع. هنا بنحدد الميعاد والمنطقة بس.</p>
+    <div class="row2">
+     <div class="field"><label for="dArea">منطقة التوصيل</label><select id="dArea"></select></div>
+     <div class="field"><label for="dDate">يوم التوصيل</label><input type="date" id="dDate"></div>
+    </div>
+    <h3>فترة التوصيل</h3>
+    <div class="opts" id="slotOpts"></div>
+    <label class="check"><input type="checkbox" id="dSurprise"> مفاجأة: المندوب ما يتصلش بالمستلم قبل ما يوصل</label>
+    <h3>هتدفع إزاي؟</h3>
+    <div class="pays" id="payList"></div>
+    <p class="note">الدفع عند الاستلام متاح بس لو انت نفسك المستلم.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band green" id="track">
+ <div class="wrap">
+  <h2 class="sec-h">هتشوف بوكيهك قبل ما يخرج</h2>
+  <p class="sub2">من غير تسجيل دخول: كل خطوة بتوصلك رسالة على WhatsApp، ومعاها رابط تتبّع.</p>
+  <div class="track">
+   <ol class="steps">
+    <li class="done"><span class="dot"></span><div><b>استلمنا طلبك</b><small>رقم الطلب W-1042</small></div><time>١٠:١٢ ص</time></li>
+    <li class="done"><span class="dot"></span><div><b>المنسق بيجهّز البوكيه</b><small>نفس الورد والألوان اللي اخترتها</small></div><time>١١:٠٥ ص</time></li>
+    <li class="now"><span class="dot"></span><div><b>صورة البوكيه وصلتك</b><small>توافق عليها أو تطلب تعديل بسيط</small></div><time>١١:٤٠ ص</time></li>
+    <li><span class="dot"></span><div><b>خرج للتوصيل</b><small>اسم المندوب ورقمه</small></div><time>—</time></li>
+    <li><span class="dot"></span><div><b>تم التسليم</b><small>صورة وقت التسليم</small></div><time>—</time></li>
+   </ol>
+   <div class="phone">
+    <div class="chat">
+     <div class="who"><span class="av">و</span>وردة</div>
+     <div class="bub">طلبك W-1042 اتسجل، والتوصيل <span id="chatSlot"></span>.<small>١٠:١٢ ص</small></div>
+     <div class="bub"><div class="photo"><svg id="snap" viewBox="0 0 400 480" aria-label="صورة البوكيه"></svg></div>ده بوكيهك قبل ما يخرج. لو حابب تعديل بسيط قولنا.<div class="qa"><span>تمام، ابعتوه</span><span>عايز تعديل</span></div><small>١١:٤٠ ص</small></div>
+     <div class="bub me">تحفة، ابعتوه<small>١١:٤٢ ص</small></div>
+    </div>
+   </div>
+  </div>
+  <p class="note" style="color:#bcd4c3">الأسعار والمناطق والمواعيد في النموذج ده تجريبية.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>وردة</b><br>ورد طبيعي متنسّق بإيد، والتوصيل في القاهرة والجيزة.</div>
+  <div>سياسة الاستبدال · مناطق التوصيل · طرق الدفع · تواصل معانا</div>
+ </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('ar-EG')+' ج.م';
+const num=n=>n.toLocaleString('ar-EG');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- data ---------- */
+const T=[
+ {id:'rose',n:'روز',p:75,k:'f',sc:1,cs:[['#c8102e','أحمر'],['#f28aa5','وردي'],['#fbf4ea','أبيض'],['#f6c945','أصفر'],['#f39a6b','خوخي']]},
+ {id:'tulip',n:'توليب',p:110,k:'f',sc:.95,cs:[['#e8436a','فوشيا'],['#f7a8c0','وردي'],['#fff1e0','أبيض'],['#9b6fc7','بنفسجي'],['#f5b301','أصفر']]},
+ {id:'lily',n:'ليليوم',p:140,k:'f',sc:1.12,cs:[['#fffaf2','أبيض'],['#f7b2c4','وردي'],['#f59e42','برتقالي']]},
+ {id:'sun',n:'عبّاد الشمس',p:90,k:'f',sc:1.12,cs:[['#f5b301','أصفر']]},
+ {id:'carn',n:'قرنفل',p:55,k:'f',sc:.88,cs:[['#e0445f','أحمر'],['#f6b6c8','وردي'],['#fff6f0','أبيض'],['#b48ad6','ليلكي']]},
+ {id:'gyps',n:'جبسوفيليا',p:40,k:'x',sc:1,cs:[['#ffffff','أبيض'],['#f6c7d6','وردي']]},
+ {id:'euc',n:'أوكالبتوس',p:35,k:'g',sc:1,cs:[['#86a89a','أخضر رمادي']]}
+];
+const TT=Object.fromEntries(T.map(t=>[t.id,t]));
+const cname=(t,c)=>(TT[t].cs.find(x=>x[0]===c)||['',''])[1];
+const WRAPS=[['#c9a27e','كرافت',0],['#f4c3cc','وردي',60],['#2a2322','أسود',60],['#f4f1ea','أبيض',60],['#a9bfa4','زيتي',60],['#b9c6dc','سماوي',60]];
+const RIBS=[['#e0365a','أحمر'],['#f6f1e7','أوف وايت'],['#1d3b2a','أخضر غامق'],['#c9a45c','دهبي'],['#2a2322','أسود']];
+const STYLES=[['round','دائري كلاسيك','قبة مدوّرة متساوية'],['fan','مروحة','أعرض ومفتوح لفوق'],['wild','طبيعي حر','كأنه من الجنينة']];
+const MIXES=[['bal','متوازن','الألوان متوزعة بالتناوب'],['grp','مجموعات','كل لون في ناحية']];
+const CARDS=[
+ {id:'classic',n:'كلاسيك',p:0,bg:'#fffdf8',ink:'#3a2a20',bd:'#c9a45c'},
+ {id:'bloom',n:'وردي مزهّر',p:25,bg:'#fbe3e8',ink:'#6b1f35',bd:'#f0bfcb'},
+ {id:'kraft',n:'كرافت',p:15,bg:'#d9b892',ink:'#3b2614',bd:'#b8946b'},
+ {id:'noir',n:'أسود فاخر',p:35,bg:'#1f1a1a',ink:'#e9d29a',bd:'#c9a45c'}
+];
+const FONTS=[['ruq','رقعة','شكل خط اليد','"Aref Ruqaa",serif'],['naskh','نسخ','كلاسيكي','Amiri,serif'],['mod','حديث','بسيط وواضح','"IBM Plex Sans Arabic",sans-serif']];
+const SUGG=[['عيد ميلاد','كل سنة وانت أحلى حاجة في حياتي، عقبال مية سنة.'],['حب','بحبك النهارده أكتر من امبارح، وأقل من بكرة.'],['اعتذار','حقك عليّا… والورد ده أول الصلح.'],['نجاح','ألف مبروك! تعبك بان، والجاي أحلى.'],['مولود','حمد الله على السلامة، ويتربّى في عزّكم.'],['شفاء','ألف سلامة عليك، ترجع لنا بالسلامة قريب.']];
+const AREAS=[['المعادي',60],['مدينة نصر',60],['مصر الجديدة',60],['الزمالك',50],['الدقي',50],['التجمع الخامس',80],['الشيخ زايد',90],['٦ أكتوبر',90]];
+const SLOTS=[['m','١٠ ص – ٢ م',0],['a','٢ م – ٦ م',0],['e','٦ م – ١٠ م',0],['n','منتصف الليل',150]];
+const PAYS=[['Visa / Mastercard','كروت البنوك'],['ميزة','Meeza'],['Apple Pay','من الآيفون'],['Google Pay','من أندرويد'],['InstaPay','تحويل فوري'],['محافظ','فودافون كاش وغيرها'],['عند الاستلام','لو انت المستلم']];
+const PRESETS={
+ 'كلاسيك ١٢ روز أحمر':{stems:[...Array(12)].map(()=>['rose','#c8102e']).concat([['gyps','#ffffff'],['gyps','#ffffff'],['gyps','#ffffff']]),wrap:'#2a2322',rib:'#c9a45c'},
+ 'ربيعي ملوّن':{stems:[['tulip','#e8436a'],['tulip','#e8436a'],['tulip','#f7a8c0'],['tulip','#f7a8c0'],['rose','#f39a6b'],['rose','#f39a6b'],['rose','#f28aa5'],['carn','#b48ad6'],['carn','#b48ad6'],['carn','#f6b6c8'],['tulip','#9b6fc7'],['euc','#86a89a'],['euc','#86a89a'],['euc','#86a89a'],['gyps','#ffffff'],['gyps','#ffffff']],wrap:'#f4c3cc',rib:'#f6f1e7'},
+ 'أبيض ناعم':{stems:[['lily','#fffaf2'],['lily','#fffaf2'],['rose','#fbf4ea'],['rose','#fbf4ea'],['rose','#fbf4ea'],['rose','#fbf4ea'],['rose','#fbf4ea'],['tulip','#fff1e0'],['tulip','#fff1e0'],['carn','#fff6f0'],['carn','#fff6f0'],['gyps','#ffffff'],['gyps','#ffffff'],['gyps','#ffffff'],['euc','#86a89a'],['euc','#86a89a'],['euc','#86a89a'],['euc','#86a89a']],wrap:'#a9bfa4',rib:'#f6f1e7'},
+ 'شمس':{stems:[['sun','#f5b301'],['sun','#f5b301'],['sun','#f5b301'],['sun','#f5b301'],['sun','#f5b301'],['rose','#f6c945'],['rose','#f6c945'],['rose','#fbf4ea'],['euc','#86a89a'],['euc','#86a89a'],['euc','#86a89a'],['gyps','#ffffff'],['gyps','#ffffff']],wrap:'#c9a27e',rib:'#1d3b2a'}
+};
+
+/* ---------- state ---------- */
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let S={stems:[],seed:7,style:'round',mix:'bal',wrap:'#c9a27e',rib:'#e0365a',pick:{},tab:'flowers',
+ card:{d:'classic',f:'ruq',to:'نور',msg:'كل سنة وانت أحلى حاجة في حياتي، عقبال مية سنة.',from:'أحمد',anon:false,hide:true},
+ del:{area:0,date:'',slot:'a',surprise:false},cart:0};
+let hist=[],sel=-1,uid=1;
+const mk=(t,c)=>({t,c,s:uid++});
+
+function loadPreset(name){
+ const p=PRESETS[name];push();
+ S.stems=p.stems.map(([t,c])=>mk(t,c));S.wrap=p.wrap;S.rib=p.rib;S.seed=7;sel=-1;all();
+}
+function push(){hist.push(JSON.stringify(S.stems));if(hist.length>60)hist.shift()}
+
+/* ---------- utils ---------- */
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=a<0?0:255,k=Math.abs(a);r=Math.round(r+(m-r)*k);g=Math.round(g+(m-g)*k);b=Math.round(b+(m-b)*k);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const wav=(R,r,n)=>Array.from({length:n*2},(_,i)=>{const a=i*Math.PI/n,q=i%2?r:R;return (Math.cos(a)*q).toFixed(1)+','+(Math.sin(a)*q).toFixed(1)}).join(' ');
+
+/* ---------- flower drawings (centered at 0,0, ~22px radius) ---------- */
+const F={
+ rose:c=>{const d=shade(c,-.32),l=shade(c,.2);return `<circle r="21" fill="${d}"/>`+[0,72,144,216,288].map(a=>`<ellipse cy="-11" rx="12" ry="10" transform="rotate(${a})" fill="${c}" stroke="${d}" stroke-width=".8"/>`).join('')+[36,108,180,252,324].map(a=>`<ellipse cy="-6" rx="8" ry="7" transform="rotate(${a})" fill="${l}" stroke="${d}" stroke-width=".8"/>`).join('')+`<circle r="6.5" fill="${c}" stroke="${d}" stroke-width=".8"/><path d="M-3,0a3,3 0 1,1 3,3a2,2 0 1,1-2-2" fill="none" stroke="${d}" stroke-width="1.3" stroke-linecap="round"/>`},
+ tulip:c=>{const d=shade(c,-.3),l=shade(c,.22);return `<path d="M-15,-8C-17,8-9,19 0,19S17,8 15,-8L8,0 0,-15-8,0Z" fill="${c}" stroke="${d}" stroke-width="1" stroke-linejoin="round"/><path d="M0,-15C-7,-3-7,10 0,19 7,10 7,-3 0,-15Z" fill="${l}" stroke="${d}" stroke-width=".8"/>`},
+ lily:c=>{const d=shade(c,-.3),s=shade(c,-.1);return [0,60,120,180,240,300].map((a,i)=>`<g transform="rotate(${a+(i%2?0:8)})"><path d="M0,0C8,-8 6,-23 0,-30C-6,-23-8,-8 0,0Z" fill="${i%2?s:c}" stroke="${d}" stroke-width=".8"/><path d="M0,-4L0,-22" stroke="${shade(c,-.18)}" stroke-width=".8"/></g>`).join('')+[15,75,135,195,255,315].map(a=>`<g transform="rotate(${a})"><line y2="-12" stroke="#7a8b3a" stroke-width="1"/><ellipse cy="-13" rx="1.6" ry="2.6" fill="#8a3b12"/></g>`).join('')},
+ sun:c=>{const d=shade(c,-.25);let s=Array.from({length:18},(_,i)=>`<ellipse cy="-17" rx="4.2" ry="10" transform="rotate(${i*20})" fill="${i%2?c:shade(c,.15)}" stroke="${d}" stroke-width=".6"/>`).join('')+`<circle r="11" fill="#5b3a1e"/>`;for(let i=0;i<14;i++){const a=i*2.4,r=1.6+i*.6;s+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="1.1" fill="#2e1c0c"/>`}return s},
+ carn:c=>{const d=shade(c,-.3);return `<polygon points="${wav(19,15,14)}" fill="${shade(c,-.1)}" stroke="${d}" stroke-width=".8" stroke-linejoin="round"/><polygon points="${wav(14,11,12)}" fill="${c}" stroke="${d}" stroke-width=".8" stroke-linejoin="round" transform="rotate(10)"/><polygon points="${wav(8,6,9)}" fill="${shade(c,.15)}" stroke="${d}" stroke-width=".7"/>`},
+ gyps:(c,rn)=>{const p=Array.from({length:14},()=>[(rn()-.5)*36,(rn()-.5)*30]);return p.map(([x,y])=>`<line y1="16" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#8aa37c" stroke-width=".7"/>`).join('')+p.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="${c}" stroke="${shade(c,-.18)}" stroke-width=".6"/>`).join('')},
+ euc:c=>{const d=shade(c,-.25);let s=`<path d="M0,24C2,2-2,-22 0,-44" stroke="#6b5b4b" stroke-width="1.4" fill="none"/>`;for(let i=0;i<7;i++){const y=16-i*9.5,x=i%2?7.5:-7.5;s+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="${(6.6-i*.5).toFixed(1)}" fill="${c}" stroke="${d}" stroke-width=".7"/>`}return s}
+};
+const LEAF=`<path d="M0,0C11,-12 11,-36 0,-50C-11,-36-11,-12 0,0Z" fill="#2f6b45" stroke="#21502f" stroke-width="1"/><path d="M0,-2L0,-44" stroke="#4f8a60" stroke-width="1"/>`;
+
+/* ---------- arrangement ---------- */
+function layout(){
+ const st=S.stems,foc=[],fil=[],grn=[];
+ st.forEach((s,i)=>{const k=TT[s.t].k;(k==='f'?foc:k==='x'?fil:grn).push(i)});
+ let order;
+ const key=i=>st[i].t+st[i].c;
+ if(S.mix==='bal'){
+  const g={};foc.forEach(i=>(g[key(i)]=g[key(i)]||[]).push(i));
+  const arr=Object.values(g).sort((a,b)=>b.length-a.length);order=[];
+  for(let k=0;order.length<foc.length;k++)arr.forEach(a=>{if(a[k]!==undefined)order.push(a[k])});
+ } else order=[...foc].sort((a,b)=>key(a).localeCompare(key(b)));
+ const C=17,GA=2.39996;
+ let pts=order.map((_,j)=>{const r=C*Math.sqrt(j+.5),a=j*GA+S.seed;return [Math.cos(a)*r,Math.sin(a)*r]});
+ if(S.mix==='grp'&&pts.length>2){
+  const ang=p=>(Math.atan2(p[1],p[0])-S.seed+Math.PI*4)%(Math.PI*2);
+  pts=[...pts].sort((a,b)=>ang(a)-ang(b));
+ }
+ const tf=([x,y],i)=>{
+  if(S.style==='fan')return [x*1.3,y<0?y*1.35:y*.45];
+  if(S.style==='wild'){const r=rng(st[i].s*31+S.seed*7);return [x*1.08+(r()-.5)*18,y*1.08+(r()-.5)*18]}
+  return [x,y]};
+ const cx=200,cy=S.style==='fan'?190:178;
+ const out=[];let R=0;
+ order.forEach((i,j)=>{const [x,y]=tf(pts[j],i);R=Math.max(R,Math.hypot(x,y));out.push({i,x,y})});
+ const Rf=Math.max(R,10);
+ out.forEach(o=>{const r=rng(st[o.i].s*13+S.seed);o.rot=(r()-.5)*40;o.sc=1.15*TT[st[o.i].t].sc*(1-.14*Math.hypot(o.x,o.y)/(Rf+1))});
+ const fills=fil.map((i,j)=>{const n=Math.max(foc.length,1),f=fil.length;let r=C*Math.sqrt((j+.5)*n/f+.3),a=j*GA+S.seed+1.3;r=Math.min(r,Rf+6);let [x,y]=tf([Math.cos(a)*r,Math.sin(a)*r],i);return {i,x,y,rot:0,sc:1.1}});
+ fills.forEach(o=>R=Math.max(R,Math.hypot(o.x,o.y)));
+ const head=R+25;
+ const gr=grn.map((i,k)=>{const n=grn.length,a=(n===1?-90:-205+230*(k+.5)/n)*Math.PI/180,rr=head-8;return {i,x:Math.cos(a)*rr*(S.style==='fan'?1.15:1),y:Math.sin(a)*rr,rot:a*180/Math.PI+90,sc:1}});
+ return {cx,cy,head,out,fills,gr};
+}
+
+function bouquetSVG(withSel){
+ if(!S.stems.length)return `<text x="200" y="230" text-anchor="middle" font-size="18" fill="currentColor" opacity=".55" font-family="IBM Plex Sans Arabic">البوكيه فاضي</text><text x="200" y="258" text-anchor="middle" font-size="15" fill="currentColor" opacity=".45" font-family="IBM Plex Sans Arabic">ابدأ بإضافة وردة من القائمة</text>`;
+ const L=layout(),{cx,cy,head}=L,W=head+24,ft=cy+Math.min(head*.42,60)+6,tie=378;
+ const w=S.wrap,wd=shade(w,-.16),wl=shade(w,.18);
+ let s='';
+ // back paper
+ s+=`<path d="M${cx-W-8},${ft+6}L${cx-W+2},${cy-head-14}L${cx-head*.4},${cy-head+4}L${cx},${cy-head-30}L${cx+head*.4},${cy-head+4}L${cx+W-2},${cy-head-14}L${cx+W+8},${ft+6}Z" fill="${wd}" stroke="${shade(w,-.28)}" stroke-width="1" stroke-linejoin="round"/>`;
+ // leaf collar
+ const nl=Math.round(head/10)+5;
+ for(let k=0;k<nl;k++){const a=-212+244*(k+.5)/nl,ar=a*Math.PI/180,rr=head-14;s+=`<g transform="translate(${(cx+Math.cos(ar)*rr).toFixed(1)},${(cy+Math.sin(ar)*rr).toFixed(1)}) rotate(${(a+90).toFixed(1)}) scale(${(.75+(k%3)*.12).toFixed(2)})">${LEAF}</g>`}
+ // stem ends at bottom
+ for(let k=-3;k<=3;k++)s+=`<line x1="${cx+k*4}" y1="380" x2="${cx+k*6}" y2="476" stroke="#4d7a3e" stroke-width="3" stroke-linecap="round"/>`;
+ const g=(o)=>{const t=S.stems[o.i],r=rng(t.s*97);return `<g class="st" data-i="${o.i}" transform="translate(${(cx+o.x).toFixed(1)},${(cy+o.y).toFixed(1)}) rotate(${o.rot.toFixed(1)}) scale(${o.sc.toFixed(3)})">${F[t.t](t.c,r)}${withSel&&o.i===sel?`<circle r="27" fill="none" stroke="#e0365a" stroke-width="2.5" stroke-dasharray="5 4"/>`:''}</g>`};
+ s+=L.gr.map(g).join('')+L.fills.map(g).join('')+[...L.out].sort((a,b)=>a.y-b.y).map(g).join('');
+ // front paper
+ s+=`<path d="M${cx-W},${ft}Q${cx},${ft+36} ${cx+W},${ft}L${cx+21},${tie}L${cx+48},470L${cx-48},470L${cx-21},${tie}Z" fill="${w}" stroke="${shade(w,-.25)}" stroke-width="1.2" stroke-linejoin="round"/>`;
+ s+=`<path d="M${cx-W},${ft}Q${cx-W*.35},${ft+30} ${cx-4},${ft+27}L${cx-21},${tie}Z" fill="${wl}" opacity=".55"/>`;
+ s+=`<path d="M${cx+W},${ft}L${cx+W*.55},${ft+22}L${cx+21},${tie}Z" fill="${wd}" opacity=".5"/>`;
+ // ribbon
+ const rb=S.rib,rd=shade(rb,-.25);
+ s+=`<g transform="translate(${cx},${tie+2})"><rect x="-24" y="-5" width="48" height="10" rx="3" fill="${rb}" stroke="${rd}"/><path d="M-3,0C-26,-26-44,2-4,4Z" fill="${rb}" stroke="${rd}"/><path d="M3,0C26,-26 44,2 4,4Z" fill="${rb}" stroke="${rd}"/><path d="M-3,3L-16,38L-8,34L-1,40Z" fill="${rb}" stroke="${rd}"/><path d="M3,3L16,38L8,34L1,40Z" fill="${rb}" stroke="${rd}"/><circle r="6" fill="${rd}"/></g>`;
+ // card tag
+ const cd=CARDS.find(c=>c.id===S.card.d),ff=FONTS.find(f=>f[0]===S.card.f)[3];
+ const to=(S.card.to||'').trim().slice(0,10);
+ s+=`<path d="M${cx+4},${tie+4}Q${cx+30},${tie+16} ${cx+52},${tie+22}" stroke="#8a7a6a" stroke-width="1" fill="none"/><g transform="translate(${cx+82},${tie+40}) rotate(-8)"><rect x="-34" y="-22" width="68" height="46" rx="3" fill="${cd.bg}" stroke="${cd.bd}" stroke-width="1.5"/><text y="6" text-anchor="middle" font-size="13" fill="${cd.ink}" font-family='${ff}'>${to?'إلى '+esc(to):'…'}</text></g>`;
+ return s;
+}
+
+/* ---------- render ---------- */
+const flowerIcon=(t,c)=>`<svg viewBox="-32 -32 64 64" aria-hidden="true"><g transform="scale(1.2)">${F[t](c,rng(3))}</g></svg>`;
+function renderPal(){
+ $('#pal').innerHTML=T.map(t=>{const c=S.pick[t.id]||t.cs[0][0],n=S.stems.filter(s=>s.t===t.id).length;
+  return `<div class="fl${n?' has':''}" data-t="${t.id}">${flowerIcon(t.id,c)}<b>${t.n}</b><small>${fmt(t.p)} للوردة · ${esc(cname(t.id,c))}</small>
+  <div class="sw" role="radiogroup" aria-label="لون ${t.n}">${t.cs.map(([h,nm])=>`<label title="${nm}"><input type="radio" name="c-${t.id}" value="${h}"${h===c?' checked':''} aria-label="${nm}"><span style="background:${h}"></span></label>`).join('')}</div>
+  <div class="qty"><button type="button" data-a="dec" aria-label="شيل ${t.n}">−</button><output>${num(n)}</output><button type="button" data-a="inc" aria-label="ضيف ${t.n}">+</button></div></div>`}).join('');
+}
+function opts(el,name,list,cur,fn){$(el).innerHTML=list.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o[0]}"${o[0]===cur?' checked':''}><span>${fn?fn(o):`<b>${o[1]}</b><small>${o[2]||''}</small>`}</span></label>`).join('')}
+function swatches(el,name,list,cur){$(el).innerHTML=list.map(([h,n,p])=>`<label title="${n}"><input type="radio" name="${name}" value="${h}"${h===cur?' checked':''} aria-label="${n}"><span style="background:${h}"></span></label>`).join('')}
+
+function renderStatic(){
+ $('#presets').innerHTML=Object.keys(PRESETS).map(k=>`<button class="chip" type="button" data-p="${k}">${k}</button>`).join('');
+ opts('#styleOpts','style',STYLES,S.style);
+ opts('#mixOpts','mix',MIXES,S.mix);
+ swatches('#wrapSw','wrap',WRAPS,S.wrap);
+ swatches('#ribSw','rib',RIBS,S.rib);
+ opts('#cardOpts','cardd',CARDS.map(c=>[c.id,c.n,c.p?('+'+fmt(c.p)):'مجاني',c]),S.card.d,o=>{const c=o[3];return `<svg viewBox="0 0 140 90" aria-hidden="true"><rect x="1" y="1" width="138" height="88" rx="6" fill="${c.bg}" stroke="${c.bd}" stroke-width="2"/>${c.id==='classic'?`<rect x="7" y="7" width="126" height="76" rx="3" fill="none" stroke="${c.bd}"/>`:''}${c.id==='bloom'?`<g transform="translate(122,16) scale(.45)">${F.rose('#e8436a')}</g><g transform="translate(108,10) scale(.3)">${F.rose('#f7a8c0')}</g>`:''}<path d="M30,45h80M40,56h60" stroke="${c.ink}" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><b>${o[1]}</b><small>${o[2]}</small>`});
+ opts('#fontOpts','font',FONTS,S.card.f,o=>`<b style="font-family:${o[3]};font-size:22px;font-weight:400">${o[1]}</b><small>${o[2]}</small>`);
+ $('#sugg').innerHTML=SUGG.map(([k])=>`<button class="chip" type="button" data-s="${k}">${k}</button>`).join('');
+ $('#dArea').innerHTML=AREAS.map(([n,f],i)=>`<option value="${i}">${n} — توصيل ${fmt(f)}</option>`).join('');
+ opts('#slotOpts','slot',SLOTS.map(s=>[s[0],s[1],s[2]?'+'+fmt(s[2]):'بدون رسوم إضافية']),S.del.slot);
+ $('#payList').innerHTML=PAYS.map(([a,b])=>`<div class="pay">${a}<small>${b}</small></div>`).join('');
+ const t=today();$('#dDate').min=t;if(!S.del.date||S.del.date<t)S.del.date=t;
+ $('#dDate').value=S.del.date;$('#dArea').value=S.del.area;$('#dSurprise').checked=S.del.surprise;
+ $('#cTo').value=S.card.to;$('#cMsg').value=S.card.msg;$('#cFrom').value=S.card.from;$('#cAnon').checked=S.card.anon;$('#cHide').checked=S.card.hide;
+}
+
+function sizeLabel(n){return n<3?'أقل من الحد الأدنى':n<=11?'صغير':n<=24?'متوسط':n<=40?'كبير':'فاخر'}
+function prices(){
+ const st=S.stems.reduce((a,s)=>a+TT[s.t].p,0),wr=WRAPS.find(w=>w[0]===S.wrap)[2],cd=CARDS.find(c=>c.id===S.card.d).p,ar=AREAS[S.del.area][1],sl=SLOTS.find(s=>s[0]===S.del.slot)[2];
+ return {st,wr,cd,ar,sl,tot:st+wr+cd+ar+sl};
+}
+function renderBouquet(){
+ const svg=bouquetSVG(true);$('#bq').innerHTML=svg;$('#snap').innerHTML=bouquetSVG(false);
+ const n=S.stems.length;
+ $('#countBadge').innerHTML=`<b>${num(n)}</b> وردة · ${sizeLabel(n)}`;
+ $('#undo').disabled=!hist.length;$('#clear').disabled=!n;
+ // hints
+ const foc=S.stems.filter(s=>TT[s.t].k==='f'),cols=new Set(foc.map(s=>s.c)),hasFill=S.stems.some(s=>TT[s.t].k!=='f');
+ let h='';
+ if(!n)h='اختار بوكيه جاهز من فوق تبدأ منه، أو ضيف الورد واحدة واحدة.';
+ else if(n<3)h=`ضيف <b>${num(3-n)}</b> كمان عشان توصل للحد الأدنى.`;
+ else if(!hasFill)h='نصيحة: ضيف <b>جبسوفيليا</b> أو <b>أوكالبتوس</b> عشان البوكيه يبان أملى وأنعم.';
+ else if(cols.size>3)h='ألوان كتير؟ جرّب تثبت على <b>لونين أو تلاتة</b> عشان الشكل يبقى أشيك.';
+ else if(n>=60)h='وصلت للحد الأقصى (٦٠ وردة).';
+ else h='شكله حلو! جرّب <b>رتّب تاني</b> أو غيّر شكل الترتيب من "التنسيق".';
+ $('#hint').innerHTML=h;
+ // selection bar
+ const sb=$('#selbar');
+ if(sel>=0&&S.stems[sel]){const s=S.stems[sel],t=TT[s.t];sb.classList.add('on');$('#selName').textContent=t.n+' '+cname(s.t,s.c);
+  $('#selSw').innerHTML=t.cs.map(([h2,nm])=>`<label title="${nm}"><input type="radio" name="selc" value="${h2}"${h2===s.c?' checked':''} aria-label="${nm}"><span style="background:${h2}"></span></label>`).join('');
+ } else {sb.classList.remove('on');sel=-1}
+}
+function renderCard(){
+ const c=CARDS.find(x=>x.id===S.card.d),f=FONTS.find(x=>x[0]===S.card.f)[3],p=$('#cardPrev');
+ p.style.background=c.bg;p.style.color=c.ink;p.style.border=`1.5px solid ${c.bd}`;p.style.fontFamily=f;
+ p.querySelectorAll('svg').forEach(x=>x.remove());
+ if(c.id==='classic')p.insertAdjacentHTML('beforeend',`<svg style="inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)" preserveAspectRatio="none" viewBox="0 0 100 100"><rect x=".5" y=".5" width="99" height="99" fill="none" stroke="${c.bd}" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`);
+ if(c.id==='bloom')p.insertAdjacentHTML('beforeend',`<svg style="top:-14px;left:-14px;width:96px;height:80px" viewBox="-40 -30 80 70"><g transform="scale(.9)">${F.rose('#e8436a')}</g><g transform="translate(26,8) scale(.6)">${F.rose('#f7a8c0')}</g><g transform="translate(-8,26) rotate(40) scale(.5)">${LEAF}</g></svg>`);
+ if(c.id==='noir')p.insertAdjacentHTML('beforeend',`<svg style="inset:10px;width:calc(100% - 20px);height:calc(100% - 20px)" preserveAspectRatio="none" viewBox="0 0 100 100"><rect x=".5" y=".5" width="99" height="99" fill="none" stroke="${c.bd}" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg>`);
+ $('#cpTo').textContent=S.card.to?'إلى '+S.card.to:'';
+ $('#cpMsg').textContent=S.card.msg||'اكتب رسالتك هنا…';
+ $('#cpFrom').textContent=S.card.anon?'من شخص بيحبك':(S.card.from?'من '+S.card.from:'');
+ $('#cCount').textContent=num((S.card.msg||'').length)+' / ٢٠٠ حرف';
+}
+function renderSum(){
+ const p=prices(),n=S.stems.length;
+ const counts={};S.stems.forEach(s=>{const k=TT[s.t].n;counts[k]=(counts[k]||0)+1});
+ const rows=[[`الورد (${Object.entries(counts).map(([k,v])=>num(v)+' '+k).join('، ')||'—'})`,p.st],['ورق التغليف',p.wr],['الكارت',p.cd],['التوصيل — '+AREAS[S.del.area][0],p.ar]];
+ if(p.sl)rows.push(['فترة منتصف الليل',p.sl]);
+ $('#sumList').innerHTML=rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${b?fmt(b):'مجاني'}</dd>`).join('');
+ $('#total').textContent=fmt(p.tot);
+ $('#order').disabled=n<3;
+ const sl=SLOTS.find(s=>s[0]===S.del.slot);
+ const d=new Date(S.del.date+'T12:00');
+ $('#chatSlot').textContent=(S.del.date===today()?'النهارده':d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'}))+' من '+sl[1];
+}
+function renderTabs(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+S.tab));
+}
+function all(){renderPal();renderBouquet();renderCard();renderSum();renderTabs();
+ document.querySelectorAll('#presets .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+ $('#cartN').textContent=num(S.cart);}
+
+/* ---------- events ---------- */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+$('#pal').addEventListener('change',e=>{const f=e.target.closest('.fl');if(!f)return;S.pick[f.dataset.t]=e.target.value;renderPal()});
+$('#pal').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;const t=b.closest('.fl').dataset.t,c=S.pick[t]||TT[t].cs[0][0];
+ if(b.dataset.a==='inc'){if(S.stems.length>=60){toast('الحد الأقصى ٦٠ وردة');return}push();S.stems.push(mk(t,c))}
+ else{let i=-1;for(let k=S.stems.length-1;k>=0;k--)if(S.stems[k].t===t&&S.stems[k].c===c){i=k;break}
+  if(i<0)for(let k=S.stems.length-1;k>=0;k--)if(S.stems[k].t===t){i=k;break}
+  if(i<0)return;push();S.stems.splice(i,1)}
+ sel=-1;renderPal();renderBouquet();renderSum();
+});
+$('#bq').addEventListener('click',e=>{const g=e.target.closest('.st');sel=g?+g.dataset.i:-1;renderBouquet()});
+$('#selSw').addEventListener('change',e=>{if(sel<0)return;push();S.stems[sel].c=e.target.value;renderPal();renderBouquet()});
+$('#selDel').addEventListener('click',()=>{if(sel<0)return;push();S.stems.splice(sel,1);sel=-1;renderPal();renderBouquet();renderSum()});
+$('#selX').addEventListener('click',()=>{sel=-1;renderBouquet()});
+$('#undo').addEventListener('click',()=>{if(!hist.length)return;S.stems=JSON.parse(hist.pop());sel=-1;renderPal();renderBouquet();renderSum()});
+$('#clear').addEventListener('click',()=>{push();S.stems=[];sel=-1;renderPal();renderBouquet();renderSum()});
+$('#shuffle').addEventListener('click',()=>{S.seed=(S.seed+1)%97;sel=-1;renderBouquet()});
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;loadPreset(b.dataset.p);b.setAttribute('aria-pressed','true');wrapLbl();$('#wrapSw').querySelector(`[value="${S.wrap}"]`).checked=true;$('#ribSw').querySelector(`[value="${S.rib}"]`).checked=true});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.tab=b.dataset.tab;renderTabs()});
+$('#tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const ids=['flowers','style','card','deliver'];let i=ids.indexOf(S.tab);i=(i+(e.key==='ArrowLeft'?1:-1)+4)%4;S.tab=ids[i];renderTabs();$(`#tabs [data-tab="${S.tab}"]`).focus()});
+document.addEventListener('change',e=>{
+ const n=e.target.name,v=e.target.value;
+ if(n==='style'){S.style=v;renderBouquet()}
+ else if(n==='mix'){S.mix=v;renderBouquet()}
+ else if(n==='wrap'){S.wrap=v;renderBouquet();renderSum();wrapLbl()}
+ else if(n==='rib'){S.rib=v;renderBouquet()}
+ else if(n==='cardd'){S.card.d=v;renderCard();renderBouquet();renderSum()}
+ else if(n==='font'){S.card.f=v;renderCard();renderBouquet()}
+ else if(n==='slot'){S.del.slot=v;renderSum()}
+ else if(e.target.id==='dArea'){S.del.area=+v;renderSum()}
+ else if(e.target.id==='dDate'){S.del.date=v||today();renderSum()}
+ else if(e.target.id==='dSurprise'){S.del.surprise=e.target.checked}
+ else if(e.target.id==='cAnon'){S.card.anon=e.target.checked;$('#cFrom').disabled=S.card.anon;renderCard()}
+ else if(e.target.id==='cHide'){S.card.hide=e.target.checked}
+});
+document.addEventListener('input',e=>{
+ const id=e.target.id;
+ if(id==='cTo'){S.card.to=e.target.value;renderCard();renderBouquet()}
+ else if(id==='cMsg'){S.card.msg=e.target.value;renderCard()}
+ else if(id==='cFrom'){S.card.from=e.target.value;renderCard()}
+});
+$('#sugg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.card.msg=SUGG.find(s=>s[0]===b.dataset.s)[1];$('#cMsg').value=S.card.msg;renderCard()});
+$('#order').addEventListener('click',()=>{S.cart++;$('#cartN').textContent=num(S.cart);toast('اتضاف للسلة. ده نموذج أولي، خطوة الدفع لسه هتتبني.')});
+$('#cartBtn').addEventListener('click',()=>toast('السلة والدفع هيتبنوا في المرحلة الجاية.'));
+
+function wrapLbl(){const w=WRAPS.find(x=>x[0]===S.wrap);$('#wrapName').textContent=w[1]+(w[2]?' · +'+fmt(w[2]):' · مجاني')}
+/* ---------- boot ---------- */
+function start(d){
+ if(d&&Array.isArray(d.stems)){S=Object.assign(S,d);uid=Math.max(1,...S.stems.map(s=>s.s+1))}
+ else{S.stems=PRESETS['ربيعي ملوّن'].stems.map(([t,c])=>mk(t,c));S.wrap='#f4c3cc';S.rib='#f6f1e7'}
+ renderStatic();$('#cFrom').disabled=S.card.anon;
+ wrapLbl();
+ all();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
