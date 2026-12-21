@@ -65,3 +65,12 @@ export function fmtTime(ts: string): string {
 
 export const field =
   "min-h-11 w-full rounded-xl border border-line bg-white px-3 text-[15px] outline-none transition focus:border-primary focus:ring-2 focus:ring-ring";
+
+/** Uploads an image (already shrunk) to a public bucket and returns its public URL. */
+export async function uploadPublicImage(bucket: "bouquet-photos" | "product-images", folder: string, blob: Blob): Promise<string | null> {
+  const db = adminDb();
+  const path = `${folder}/${crypto.randomUUID()}.jpg`;
+  const { error } = await db.storage.from(bucket).upload(path, blob, { contentType: blob.type || "image/jpeg", upsert: false });
+  if (error) return null;
+  return db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}

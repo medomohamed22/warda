@@ -7,7 +7,7 @@ import { getDict } from "@/i18n/dict";
 import type { PaymentInfo } from "@/lib/catalog";
 import PayBox from "./PayBox";
 
-type Saved = { order_no: string; total: number; payment: string; phone?: string };
+type Saved = { order_no: string; total: number; payment: string; phone?: string; track_token?: string };
 const read = () => {
   try {
     return sessionStorage.getItem("warda-last-order") ?? "";
@@ -62,7 +62,14 @@ export default function OrderPlaced({ lang, info }: { lang: Lang; info: PaymentI
           </li>
         ))}
       </ol>
-      <Link href={`/${lang}`} className="mt-8 inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold">{t.back}</Link>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {mine.track_token && (
+          <Link href={`/${lang}/track?t=${mine.track_token}`} className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-bold text-white">
+            {getDict(lang).track.cta}
+          </Link>
+        )}
+        <Link href={`/${lang}`} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold">{t.back}</Link>
+      </div>
     </div>
   );
 }

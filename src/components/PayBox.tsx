@@ -6,27 +6,12 @@ import { confirmProof } from "@/app/[lang]/pay/actions";
 import { money, type Lang } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
 import type { PaymentInfo } from "@/lib/catalog";
+import { shrink } from "@/lib/shrink";
 
 type State = "idle" | "uploading" | "done" | "error";
 
 /** Storage path inside the order's folder; the folder name is what the upload policy checks. */
 const proofPath = (orderNo: string, ext: string) => `${orderNo}/${crypto.randomUUID()}.${ext}`;
-
-/** Shrinks a phone photo to a ~1600px JPEG so uploads stay small on mobile data. Falls back to the original file. */
-async function shrink(file: File): Promise<Blob> {
-  try {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
-    canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.82));
-    return blob ?? file;
-  } catch {
-    return file;
-  }
-}
 
 export default function PayBox({ lang, orderNo, phone, total, info, hasProof = false }: { lang: Lang; orderNo: string; phone: string; total: number; info: PaymentInfo; hasProof?: boolean }) {
   const t = getDict(lang).pay;

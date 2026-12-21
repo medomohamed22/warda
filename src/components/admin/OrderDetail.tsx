@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { adminDb, egp, field, fmtDate, fmtTime, PAY_STATUS_LABEL, PAYMENT_LABEL, STATUS_LABEL, STATUS_STYLE, STATUSES, waLink, type Status } from "@/lib/admin";
+import { adminDb, uploadPublicImage, egp, field, fmtDate, fmtTime, PAY_STATUS_LABEL, PAYMENT_LABEL, STATUS_LABEL, STATUS_STYLE, STATUSES, waLink, type Status } from "@/lib/admin";
+import { shrink } from "@/lib/shrink";
 import type { Names, Order } from "./Orders";
+import WhatsAppMessages from "./WhatsAppMessages";
 
 // The usual path an order takes; "next step" moves along it.
 const FLOW: Status[] = ["new", "confirmed", "preparing", "photo_sent", "out_for_delivery", "delivered"];
@@ -13,6 +15,28 @@ export default function OrderDetail({ order, names, onClose, onChange }: { order
   const [error, setError] = useState("");
   const [note, setNote] = useState(order.admin_note ?? "");
   const [proofUrl, setProofUrl] = useState<string | null>(null);
+  const photoInput = useRef<HTMLInputElement>(null);
+  const [photoBusy, setPhotoBusy] = useState(false);
+
+  async function onPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setPhotoBusy(true);
+    setError("");
+    const url = await uploadPublicImage("bouquet-photos", order.order_no, await shrink(file, 1600));
+    if (!url) {
+      setPhotoBusy(false);
+      return setError("الصورة مارفعتش. جرّب صورة تانية (JPG أو PNG).");
+    }
+    // Uploading the photo also moves an early-stage order to "photo sent".
+    const early = order.status === "new" || order.status === "confirmed" || order.status === "preparing";
+    const patch = { photo_url: url, photo_at: new Date().toISOString(), ...(early ? { status: "photo_sent" as Status } : {}) };
+    const { error } = await adminDb().from("orders").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", order.id);
+    setPhotoBusy(false);
+    if (error) setError("الصورة اترفعت بس ماتحفظتش على الطلب. جرّب تاني.");
+    else onChange({ ...order, photo_url: url, ...(early ? { status: "photo_sent" as Status } : {}) });
+  }
 
   useEffect(() => {
     if (!order.payment_proof) return;
@@ -81,6 +105,24 @@ export default function OrderDetail({ order, names, onClose, onChange }: { order
                 </button>
               ))}
             </div>
+          </Box>
+
+          <Box title="صورة البوكيه">
+            <input ref={photoInput} type="file" accept="image/*" onChange={onPhoto} className="hidden" />
+            {order.photo_url && (
+              <a href={order.photo_url} target="_blank" rel="noreferrer" className="mb-3 block">
+                {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
+                <img src={order.photo_url} alt="صورة البوكيه" className="max-h-72 w-full rounded-xl bg-tile object-contain" />
+              </a>
+            )}
+            <button disabled={photoBusy} onClick={() => photoInput.current?.click()} className="min-h-11 w-full rounded-full border border-ink px-4 text-sm font-bold disabled:opacity-60">
+              {photoBusy ? "جاري الرفع…" : order.photo_url ? "غيّر الصورة" : "ارفع صورة البوكيه"}
+            </button>
+            <p className="mt-2 text-xs text-mute">الصورة بتظهر للعميل في صفحة تتبّع الطلب، وتقدر تبعتها له من «رسايل واتساب».</p>
+          </Box>
+
+          <Box title="رسايل واتساب للعميل">
+            <WhatsAppMessages order={order} />
           </Box>
 
           <Box title="الدفع">

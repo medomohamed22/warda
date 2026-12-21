@@ -4,6 +4,9 @@ import { Cairo } from "next/font/google";
 import BottomNav from "@/components/BottomNav";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppFab from "@/components/WhatsAppFab";
+import { getDict } from "@/i18n/dict";
+import { getContactInfo } from "@/lib/catalog";
 import { LOCALES, dirOf, isLang } from "@/i18n/config";
 import "../globals.css";
 
@@ -30,6 +33,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
+  const contact = await getContactInfo();
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${cairo.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
@@ -37,6 +41,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <main className="flex-1">{children}</main>
         <Footer lang={lang} />
         <BottomNav lang={lang} />
+        <WhatsAppFab number={contact.whatsapp} label={getDict(lang).pages.whatsapp} text={lang === "ar" ? "أهلاً وردة 🌹" : "Hi Warda 🌹"} />
       </body>
     </html>
   );

@@ -55,9 +55,27 @@ export default function Settings() {
     { key: "instapay_name", label: "اسم الحساب اللي هيظهر للعميل", hint: "", ltr: false },
     { key: "instapay_link", label: "رابط الدفع (اختياري)", hint: "رابط ipn.eg من تطبيق InstaPay", ltr: true },
   ];
+  const CONTACT_FIELDS = [
+    { key: "whatsapp_number", label: "رقم واتساب المحل", hint: "01xxxxxxxxx — فاضي = زرار واتساب مش هيظهر", ltr: true },
+    { key: "contact_email", label: "إيميل التواصل (اختياري)", hint: "بيظهر في صفحة «تواصل معنا»", ltr: true },
+    { key: "instagram", label: "إنستجرام (اختياري)", hint: "اسم الحساب من غير @", ltr: true },
+  ];
 
   return (
     <div className="grid gap-6">
+      <Section title="بيانات التواصل" hint="بتظهر في صفحة «تواصل معنا»، ورقم واتساب بيظهر كزرار عائم في الموقع.">
+        {CONTACT_FIELDS.map((f) => (
+          <TextLine
+            key={f.key}
+            label={f.label}
+            hint={f.hint}
+            ltr={f.ltr}
+            value={d.shop[f.key] ?? ""}
+            onSave={(v) => save("shop_settings", "key", f.key, { value: v }, (x) => ({ ...x, shop: { ...x.shop, [f.key]: v } }))}
+          />
+        ))}
+      </Section>
+
       <Section title="بيانات الدفع بـ InstaPay" hint="دي البيانات اللي العميل بيحوّل عليها بعد ما يأكد الطلب.">
         {SHOP_FIELDS.map((f) => (
           <TextLine

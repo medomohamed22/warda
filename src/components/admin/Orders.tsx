@@ -35,12 +35,14 @@ export type Order = {
   delivery_fee: number;
   total: number;
   admin_note: string | null;
+  photo_url: string | null;
+  track_token: string;
   payment_proof: string | null;
   payment_proof_at: string | null;
   lang: string;
   created_at: string;
   area: { name_ar: string; city_ar: string } | null;
-  slot: { label_ar: string } | null;
+  slot: { label_ar: string; label_en: string | null } | null;
   order_items: OrderItem[];
 };
 
@@ -57,7 +59,7 @@ const FILTERS = [
 type Filter = (typeof FILTERS)[number]["id"];
 
 const SELECT =
-  "id,order_no,status,recipient_name,recipient_phone,recipient_is_sender,sender_name,sender_phone,address,unknown_address,surprise,delivery_date,payment_method,payment_status,payment_proof,payment_proof_at,subtotal,delivery_fee,total,admin_note,lang,created_at,area:delivery_areas(name_ar,city_ar),slot:delivery_slots(label_ar),order_items(id,kind,name_ar,size_slug,details,card,addons,qty,unit_price)";
+  "id,order_no,status,recipient_name,recipient_phone,recipient_is_sender,sender_name,sender_phone,address,unknown_address,surprise,delivery_date,payment_method,payment_status,payment_proof,payment_proof_at,subtotal,delivery_fee,total,admin_note,photo_url,track_token,lang,created_at,area:delivery_areas(name_ar,city_ar),slot:delivery_slots(label_ar,label_en),order_items(id,kind,name_ar,size_slug,details,card,addons,qty,unit_price)";
 
 function addDays(iso: string, n: number) {
   const d = new Date(`${iso}T00:00:00Z`);

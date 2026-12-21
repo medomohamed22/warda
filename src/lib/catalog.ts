@@ -150,17 +150,53 @@ export async function placeOrder(payload: unknown): Promise<{ ok: true; order: O
   if (res.error) return { ok: false, error: res.error.message };
   return { ok: true, order: res.data as OrderResult };
 }
-export type OrderResult = { order_no: string; subtotal: number; delivery_fee: number; total: number; delivery_date: string; slot: string };
+export type OrderResult = { order_no: string; subtotal: number; delivery_fee: number; total: number; delivery_date: string; slot: string; track_token: string };
 
 export type PaymentInfo = { address: string; name: string; link: string };
+export type ContactInfo = { whatsapp: string; email: string; instagram: string };
 
-export async function getPaymentInfo(): Promise<PaymentInfo> {
+async function getShopSettings(): Promise<Record<string, string>> {
   "use cache";
   cacheLife("hours");
   cacheTag("catalog");
   const rows = must<{ key: string; value: string }[]>(await db().from("shop_settings").select("key,value"));
-  const get = (k: string) => rows.find((r) => r.key === k)?.value ?? "";
-  return { address: get("instapay_address"), name: get("instapay_name"), link: get("instapay_link") };
+  return Object.fromEntries(rows.map((r) => [r.key, r.value.trim()]));
+}
+
+export async function getPaymentInfo(): Promise<PaymentInfo> {
+  const s = await getShopSettings();
+  return { address: s.instapay_address ?? "", name: s.instapay_name ?? "", link: s.instapay_link ?? "" };
+}
+
+/** Shop contact details; an empty value means "don't show it". WhatsApp is digits in international form (20…). */
+export async function getContactInfo(): Promise<ContactInfo> {
+  const s = await getShopSettings();
+  const wa = (s.whatsapp_number ?? "").replace(/\D/g, "");
+  return { whatsapp: wa.startsWith("0") ? `2${wa}` : wa, email: s.contact_email ?? "", instagram: (s.instagram ?? "").replace(/^@/, "") };
+}
+
+export type Tracking = {
+  order_no: string;
+  status: string;
+  delivery_date: string;
+  slot_ar: string | null;
+  slot_en: string | null;
+  area_ar: string | null;
+  area_en: string | null;
+  payment_method: string;
+  payment_status: string;
+  has_proof: boolean;
+  total: number;
+  photo_url: string | null;
+  track_token: string;
+  items: { name_ar: string; name_en: string; qty: number }[];
+};
+
+/** Server-only: an order's public tracking view, by its token or by order number + checkout phone. */
+export async function trackOrder(args: { token?: string; orderNo?: string; phone?: string }): Promise<Tracking | null> {
+  const res = await db().rpc("track_order", { p_token: args.token ?? null, p_order_no: args.orderNo ?? null, p_phone: args.phone ?? null });
+  if (res.error) throw new Error(res.error.message);
+  return res.data as Tracking | null;
 }
 
 /** Server-only: order lookup for the payment page (order number + checkout phone). */

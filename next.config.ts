@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 96, 160, 256],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2678400,
+    // Product and bouquet photos uploaded from the admin panel.
+    remotePatterns: [new URL("https://ipsymzuxqazpzjngejxp.supabase.co/storage/v1/object/public/**")],
   },
   turbopack: {
     rules: {
